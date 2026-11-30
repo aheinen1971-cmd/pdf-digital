@@ -1,6 +1,10 @@
-# PDF Digital 1.87.0 für Windows
+# PDF Digital 1.88.0 für Windows
 
 **Alles finden und bearbeiten**
+
+### Neu in 1.88.0: Ganze Seite
+
+Mit „Ganze Seite“ im Bereich Ansicht die komplette PDF-Seite passend ins Fenster bringen. „Seitenbreite“ bleibt daneben verfügbar. Hochformat, Querformat und gedrehte Seiten werden berücksichtigt. In allen 20 Oberflächensprachen geprüft.
 
 ### Neu in 1.87.0: Mausrad-Zoom
 
@@ -218,7 +222,7 @@ speichert und druckt ohne Demo-Wasserzeichen.
 
 ## Starten
 
-1. Windows-ZIP vollständig entpacken und `PDF-Werkbank-1.87.0.exe` starten.
+1. Windows-ZIP vollständig entpacken und `PDF-Werkbank-1.88.0.exe` starten.
 2. Beim ersten Start den Download der Laufzeitpakete bestätigen. Der
    Starter lädt rund 200 MB aus den in `DEPENDENCIES.tsv` dokumentierten
    Originalquellen und prüft jede Datei mit SHA-256. Die Einrichtung
