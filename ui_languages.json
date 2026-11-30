@@ -1439,7 +1439,8 @@
     "Das bearbeitete Dokument als PDF-Datei speichern. Den Zielnamen im Speicherdialog prüfen.": "Save the edited document as a PDF file. Check the destination name in the save dialog.",
     "Nach einer neuen Programmversion suchen und die Aktualisierung vorbereiten.": "Check for a new program version and prepare the update.",
     "Den ausgewählten gespeicherten Ablauf öffnen.": "Open the selected saved workflow.",
-    "Bereich: {0}": "Section: {0}"
+    "Bereich: {0}": "Section: {0}",
+    "Ganze Seite": "Whole page"
   },
   "fr": {
     "A4 quer, mittig falten. Beim beidseitigen Druck an der kurzen Kante wenden.": "A4 paysage, plié au milieu. Lors de l'impression recto verso, tournez sur le bord court.",
@@ -2881,7 +2882,8 @@
     "Das bearbeitete Dokument als PDF-Datei speichern. Den Zielnamen im Speicherdialog prüfen.": "Enregistrer le document modifié dans un fichier PDF. Vérifier le nom de destination dans la boîte de dialogue.",
     "Nach einer neuen Programmversion suchen und die Aktualisierung vorbereiten.": "Rechercher une nouvelle version du programme et préparer la mise à jour.",
     "Den ausgewählten gespeicherten Ablauf öffnen.": "Ouvrir le processus enregistré sélectionné.",
-    "Bereich: {0}": "Rubrique : {0}"
+    "Bereich: {0}": "Rubrique : {0}",
+    "Ganze Seite": "Page entière"
   },
   "es-ES": {
     "A4 quer, mittig falten. Beim beidseitigen Druck an der kurzen Kante wenden.": "A4 horizontal, plegado por la mitad. Al imprimir por ambas caras, gire por el borde corto.",
@@ -4323,7 +4325,8 @@
     "Das bearbeitete Dokument als PDF-Datei speichern. Den Zielnamen im Speicherdialog prüfen.": "Guardar el documento editado como archivo PDF. Revisar el nombre de destino en el diálogo de guardado.",
     "Nach einer neuen Programmversion suchen und die Aktualisierung vorbereiten.": "Buscar una nueva versión del programa y preparar la actualización.",
     "Den ausgewählten gespeicherten Ablauf öffnen.": "Abrir el flujo de trabajo guardado seleccionado.",
-    "Bereich: {0}": "Sección: {0}"
+    "Bereich: {0}": "Sección: {0}",
+    "Ganze Seite": "Página completa"
   },
   "nl": {
     "A4 quer, mittig falten. Beim beidseitigen Druck an der kurzen Kante wenden.": "A4 liggend, vouw in het midden. Als u dubbelzijdig afdrukt, draai dan aan de korte kant.",
@@ -5765,7 +5768,8 @@
     "Das bearbeitete Dokument als PDF-Datei speichern. Den Zielnamen im Speicherdialog prüfen.": "Het bewerkte document als PDF-bestand opslaan. Controleer de doelnaam in het opslagvenster.",
     "Nach einer neuen Programmversion suchen und die Aktualisierung vorbereiten.": "Naar een nieuwe programmaversie zoeken en de update voorbereiden.",
     "Den ausgewählten gespeicherten Ablauf öffnen.": "De geselecteerde opgeslagen workflow openen.",
-    "Bereich: {0}": "Onderdeel: {0}"
+    "Bereich: {0}": "Onderdeel: {0}",
+    "Ganze Seite": "Hele pagina"
   },
   "it": {
     "A4 quer, mittig falten. Beim beidseitigen Druck an der kurzen Kante wenden.": "A4 orizzontale, piega al centro. Quando si stampa su entrambi i lati, girare dal lato corto.",
@@ -7207,7 +7211,8 @@
     "Das bearbeitete Dokument als PDF-Datei speichern. Den Zielnamen im Speicherdialog prüfen.": "Salvare il documento modificato come file PDF. Controllare il nome di destinazione nella finestra di salvataggio.",
     "Nach einer neuen Programmversion suchen und die Aktualisierung vorbereiten.": "Cercare una nuova versione del programma e preparare l’aggiornamento.",
     "Den ausgewählten gespeicherten Ablauf öffnen.": "Aprire il flusso di lavoro salvato selezionato.",
-    "Bereich: {0}": "Sezione: {0}"
+    "Bereich: {0}": "Sezione: {0}",
+    "Ganze Seite": "Pagina intera"
   },
   "pt-PT": {
     "A4 quer, mittig falten. Beim beidseitigen Druck an der kurzen Kante wenden.": "Paisagem A4, dobra-se ao meio. Ao imprimir em ambos os lados, vire na margem curta.",
@@ -8649,7 +8654,8 @@
     "Das bearbeitete Dokument als PDF-Datei speichern. Den Zielnamen im Speicherdialog prüfen.": "Guardar o documento editado como ficheiro PDF. Verifique o nome de destino na janela de gravação.",
     "Nach einer neuen Programmversion suchen und die Aktualisierung vorbereiten.": "Procurar uma nova versão do programa e preparar a atualização.",
     "Den ausgewählten gespeicherten Ablauf öffnen.": "Abrir o fluxo de trabalho guardado selecionado.",
-    "Bereich: {0}": "Secção: {0}"
+    "Bereich: {0}": "Secção: {0}",
+    "Ganze Seite": "Página inteira"
   },
   "pl": {
     "A4 quer, mittig falten. Beim beidseitigen Druck an der kurzen Kante wenden.": "A4 poziomy, składany na środku. W przypadku drukowania po obu stronach obróć przy krótszej krawędzi.",
@@ -10091,7 +10097,8 @@
     "Das bearbeitete Dokument als PDF-Datei speichern. Den Zielnamen im Speicherdialog prüfen.": "Zapisz edytowany dokument jako plik PDF. Sprawdź nazwę docelową w oknie zapisu.",
     "Nach einer neuen Programmversion suchen und die Aktualisierung vorbereiten.": "Sprawdź dostępność nowej wersji programu i przygotuj aktualizację.",
     "Den ausgewählten gespeicherten Ablauf öffnen.": "Otwórz wybrany zapisany proces.",
-    "Bereich: {0}": "Sekcja: {0}"
+    "Bereich: {0}": "Sekcja: {0}",
+    "Ganze Seite": "Cała strona"
   },
   "cs": {
     "A4 quer, mittig falten. Beim beidseitigen Druck an der kurzen Kante wenden.": "A4 na šířku, přeložení uprostřed. Při tisku na obě strany otočte na kratší straně.",
@@ -11533,7 +11540,8 @@
     "Das bearbeitete Dokument als PDF-Datei speichern. Den Zielnamen im Speicherdialog prüfen.": "Uložit upravený dokument jako soubor PDF. Zkontrolujte cílový název v dialogu uložení.",
     "Nach einer neuen Programmversion suchen und die Aktualisierung vorbereiten.": "Vyhledat novou verzi programu a připravit aktualizaci.",
     "Den ausgewählten gespeicherten Ablauf öffnen.": "Otevřít vybraný uložený postup.",
-    "Bereich: {0}": "Sekce: {0}"
+    "Bereich: {0}": "Sekce: {0}",
+    "Ganze Seite": "Celá stránka"
   },
   "da": {
     "A4 quer, mittig falten. Beim beidseitigen Druck an der kurzen Kante wenden.": "A4 landskab, fold på midten. Når du udskriver på begge sider, skal du dreje ved den korte kant.",
@@ -12975,7 +12983,8 @@
     "Das bearbeitete Dokument als PDF-Datei speichern. Den Zielnamen im Speicherdialog prüfen.": "Gem det redigerede dokument som en PDF-fil. Kontrollér målnavnet i dialogen.",
     "Nach einer neuen Programmversion suchen und die Aktualisierung vorbereiten.": "Søg efter en ny programversion, og forbered opdateringen.",
     "Den ausgewählten gespeicherten Ablauf öffnen.": "Åbn den valgte gemte arbejdsgang.",
-    "Bereich: {0}": "Område: {0}"
+    "Bereich: {0}": "Område: {0}",
+    "Ganze Seite": "Hele siden"
   },
   "sv-SE": {
     "A4 quer, mittig falten. Beim beidseitigen Druck an der kurzen Kante wenden.": "A4 liggande, vik på mitten. Vid utskrift på båda sidor, vänd på kortsidan.",
@@ -14417,7 +14426,8 @@
     "Das bearbeitete Dokument als PDF-Datei speichern. Den Zielnamen im Speicherdialog prüfen.": "Spara det redigerade dokumentet som en PDF-fil. Kontrollera målnamnet i dialogrutan.",
     "Nach einer neuen Programmversion suchen und die Aktualisierung vorbereiten.": "Sök efter en ny programversion och förbered uppdateringen.",
     "Den ausgewählten gespeicherten Ablauf öffnen.": "Öppna det valda sparade arbetsflödet.",
-    "Bereich: {0}": "Avsnitt: {0}"
+    "Bereich: {0}": "Avsnitt: {0}",
+    "Ganze Seite": "Hela sidan"
   },
   "nb-NO": {
     "A4 quer, mittig falten. Beim beidseitigen Druck an der kurzen Kante wenden.": "A4 liggende, brett på midten. Når du skriver ut på begge sider, snu på kortsiden.",
@@ -15859,7 +15869,8 @@
     "Das bearbeitete Dokument als PDF-Datei speichern. Den Zielnamen im Speicherdialog prüfen.": "Lagre det redigerte dokumentet som en PDF-fil. Kontroller målnavnet i lagringsdialogen.",
     "Nach einer neuen Programmversion suchen und die Aktualisierung vorbereiten.": "Se etter en ny programversjon og klargjør oppdateringen.",
     "Den ausgewählten gespeicherten Ablauf öffnen.": "Åpne den valgte lagrede arbeidsflyten.",
-    "Bereich: {0}": "Område: {0}"
+    "Bereich: {0}": "Område: {0}",
+    "Ganze Seite": "Hele siden"
   },
   "fi": {
     "A4 quer, mittig falten. Beim beidseitigen Druck an der kurzen Kante wenden.": "A4 vaaka, taita keskellä. Kun tulostat molemmille puolille, käännä lyhyestä reunasta.",
@@ -17301,7 +17312,8 @@
     "Das bearbeitete Dokument als PDF-Datei speichern. Den Zielnamen im Speicherdialog prüfen.": "Tallenna muokattu asiakirja PDF-tiedostona. Tarkista kohdenimi tallennusikkunassa.",
     "Nach einer neuen Programmversion suchen und die Aktualisierung vorbereiten.": "Etsi uusi ohjelmaversio ja valmistele päivitys.",
     "Den ausgewählten gespeicherten Ablauf öffnen.": "Avaa valittu tallennettu työnkulku.",
-    "Bereich: {0}": "Osio: {0}"
+    "Bereich: {0}": "Osio: {0}",
+    "Ganze Seite": "Koko sivu"
   },
   "tr": {
     "A4 quer, mittig falten. Beim beidseitigen Druck an der kurzen Kante wenden.": "A4 yatay, ortadan katlayın. Her iki tarafa yazdırırken kısa kenardan çevirin.",
@@ -18743,7 +18755,8 @@
     "Das bearbeitete Dokument als PDF-Datei speichern. Den Zielnamen im Speicherdialog prüfen.": "Düzenlenen belgeyi PDF dosyası olarak kaydedin. Kaydetme penceresinde hedef adı kontrol edin.",
     "Nach einer neuen Programmversion suchen und die Aktualisierung vorbereiten.": "Programın yeni sürümünü arayın ve güncellemeyi hazırlayın.",
     "Den ausgewählten gespeicherten Ablauf öffnen.": "Seçili kayıtlı iş akışını açın.",
-    "Bereich: {0}": "Bölüm: {0}"
+    "Bereich: {0}": "Bölüm: {0}",
+    "Ganze Seite": "Tüm sayfa"
   },
   "uk": {
     "A4 quer, mittig falten. Beim beidseitigen Druck an der kurzen Kante wenden.": "А4 альбомна, згин посередині. Друкуючи з обох сторін, повертайте коротким краєм.",
@@ -20185,7 +20198,8 @@
     "Das bearbeitete Dokument als PDF-Datei speichern. Den Zielnamen im Speicherdialog prüfen.": "Зберегти змінений документ як PDF. Перевірте назву цільового файлу у вікні збереження.",
     "Nach einer neuen Programmversion suchen und die Aktualisierung vorbereiten.": "Знайти нову версію програми та підготувати оновлення.",
     "Den ausgewählten gespeicherten Ablauf öffnen.": "Відкрити вибраний збережений процес.",
-    "Bereich: {0}": "Розділ: {0}"
+    "Bereich: {0}": "Розділ: {0}",
+    "Ganze Seite": "Уся сторінка"
   },
   "el": {
     "A4 quer, mittig falten. Beim beidseitigen Druck an der kurzen Kante wenden.": "Τοπίο Α4, διπλώστε στη μέση. Όταν εκτυπώνετε και στις δύο όψεις, περιστρέψτε τη στη μικρή πλευρά.",
@@ -21627,7 +21641,8 @@
     "Das bearbeitete Dokument als PDF-Datei speichern. Den Zielnamen im Speicherdialog prüfen.": "Αποθήκευση του επεξεργασμένου εγγράφου ως PDF. Ελέγξτε το όνομα προορισμού στο παράθυρο αποθήκευσης.",
     "Nach einer neuen Programmversion suchen und die Aktualisierung vorbereiten.": "Αναζήτηση νέας έκδοσης και προετοιμασία ενημέρωσης.",
     "Den ausgewählten gespeicherten Ablauf öffnen.": "Άνοιγμα της επιλεγμένης αποθηκευμένης ροής εργασίας.",
-    "Bereich: {0}": "Ενότητα: {0}"
+    "Bereich: {0}": "Ενότητα: {0}",
+    "Ganze Seite": "Ολόκληρη σελίδα"
   },
   "ja": {
     "A4 quer, mittig falten. Beim beidseitigen Druck an der kurzen Kante wenden.": "A4横、真ん中で折ります。両面に印刷する場合は短辺を回転させてください。",
@@ -23069,7 +23084,8 @@
     "Das bearbeitete Dokument als PDF-Datei speichern. Den Zielnamen im Speicherdialog prüfen.": "編集した文書をPDFファイルとして保存します。保存画面で保存先の名前を確認してください。",
     "Nach einer neuen Programmversion suchen und die Aktualisierung vorbereiten.": "プログラムの新しいバージョンを確認し、更新を準備します。",
     "Den ausgewählten gespeicherten Ablauf öffnen.": "選択した保存済みの処理手順を開きます。",
-    "Bereich: {0}": "分類：{0}"
+    "Bereich: {0}": "分類：{0}",
+    "Ganze Seite": "ページ全体"
   },
   "ko": {
     "A4 quer, mittig falten. Beim beidseitigen Druck an der kurzen Kante wenden.": "A4 가로로 가운데를 접습니다. 양면에 인쇄하는 경우 짧은 가장자리를 뒤집으십시오.",
@@ -24511,7 +24527,8 @@
     "Das bearbeitete Dokument als PDF-Datei speichern. Den Zielnamen im Speicherdialog prüfen.": "편집한 문서를 PDF 파일로 저장합니다. 저장 창에서 대상 이름을 확인하세요.",
     "Nach einer neuen Programmversion suchen und die Aktualisierung vorbereiten.": "프로그램의 새 버전을 확인하고 업데이트를 준비합니다.",
     "Den ausgewählten gespeicherten Ablauf öffnen.": "선택한 저장된 작업 흐름을 엽니다.",
-    "Bereich: {0}": "분류: {0}"
+    "Bereich: {0}": "분류: {0}",
+    "Ganze Seite": "전체 페이지"
   },
   "ar": {
     "A4 quer, mittig falten. Beim beidseitigen Druck an der kurzen Kante wenden.": "منظر طبيعي مقاس A4، مطوي من المنتصف. عند الطباعة على كلا الجانبين، قم بالتدوير عند الحافة القصيرة.",
@@ -25953,7 +25970,8 @@
     "Das bearbeitete Dokument als PDF-Datei speichern. Den Zielnamen im Speicherdialog prüfen.": "حفظ المستند المعدّل كملف PDF. تحقق من اسم الوجهة في نافذة الحفظ.",
     "Nach einer neuen Programmversion suchen und die Aktualisierung vorbereiten.": "البحث عن إصدار جديد للبرنامج وتجهيز التحديث.",
     "Den ausgewählten gespeicherten Ablauf öffnen.": "فتح سير العمل المحفوظ المحدد.",
-    "Bereich: {0}": "القسم: {0}"
+    "Bereich: {0}": "القسم: {0}",
+    "Ganze Seite": "الصفحة كاملة"
   },
   "he": {
     "A4 quer, mittig falten. Beim beidseitigen Druck an der kurzen Kante wenden.": "A4 לרוחב, קיפול באמצע. בעת הדפסה על שני הצדדים, הפוך בקצה הקצר.",
@@ -27395,6 +27413,7 @@
     "Das bearbeitete Dokument als PDF-Datei speichern. Den Zielnamen im Speicherdialog prüfen.": "שמירת המסמך הערוך כקובץ PDF. בדקו את שם היעד בחלון השמירה.",
     "Nach einer neuen Programmversion suchen und die Aktualisierung vorbereiten.": "בדיקת גרסה חדשה של התוכנית והכנת העדכון.",
     "Den ausgewählten gespeicherten Ablauf öffnen.": "פתיחת תהליך העבודה השמור שנבחר.",
-    "Bereich: {0}": "קטגוריה: {0}"
+    "Bereich: {0}": "קטגוריה: {0}",
+    "Ganze Seite": "עמוד שלם"
   }
 }

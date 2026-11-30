@@ -1165,7 +1165,7 @@ class Window(QMainWindow):
                          ("Sitzung fortsetzen", self.session_options),
                          ("Lesestellen", self.reading_places), ("Vorlesen", self.read_aloud),
                          ("Zu Seite springen", self.jump_to_page),
-                         ("Seitenbreite", self.fit_width), ("Miniaturen", self.toggle_thumbs), ("Hilfsraster", self.configure_grid),
+                         ("Seitenbreite", self.fit_width), ("Ganze Seite", self.fit_page), ("Miniaturen", self.toggle_thumbs), ("Hilfsraster", self.configure_grid),
                          ("Dunkelmodus", self.choose_appearance), ("Sprache", self.choose_language)]),
             ("Kommentar", [("Lesen", lambda: self.set_mode("Lesen")), ("Text markieren", lambda: self.set_mode("Markieren")),
                             ("Notiz setzen", lambda: self.set_mode("Notiz")), ("Kommentarübersicht", self.review_comments)]),
@@ -2193,6 +2193,16 @@ class Window(QMainWindow):
             page = self.current.doc[self.current.page]
             self.zoom = max(0.1, (self.scroll.viewport().width() - 26) / page.rect.width)
             self.render()
+
+    def fit_page(self):
+        if self.current:
+            page = self.current.doc[self.current.page]
+            viewport = self.scroll.viewport()
+            self.zoom = max(0.01, min((viewport.width() - 26) / page.rect.width,
+                                      (viewport.height() - 26) / page.rect.height))
+            self.render()
+            self.scroll.horizontalScrollBar().setValue(0)
+            self.scroll.verticalScrollBar().setValue(0)
 
     def toggle_thumbs(self):
         hidden = not self.thumbs.isHidden()
