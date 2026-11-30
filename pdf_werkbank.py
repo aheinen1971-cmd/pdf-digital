@@ -944,6 +944,35 @@ class Canvas(QLabel):
         self.band = QRubberBand(QRubberBand.Shape.Rectangle, self)
         self.setFocusPolicy(Qt.FocusPolicy.ClickFocus)
         self.setMouseTracking(True)
+        self.wheel_remainder = 0
+
+    def wheelEvent(self, event):
+        # Only the document consumes vertical wheel movement; sidebars still scroll.
+        if not self.window.current or self.origin is not None:
+            event.ignore()
+            return
+        delta = event.angleDelta().y()
+        if not delta:
+            event.ignore()
+            return
+        if self.wheel_remainder * delta < 0:
+            self.wheel_remainder = 0
+        self.wheel_remainder += delta
+        steps = int(self.wheel_remainder / 120)
+        self.wheel_remainder -= steps * 120
+        if steps:
+            viewport = self.window.scroll.viewport()
+            point = event.position().toPoint()
+            anchor = self.mapTo(viewport, point)
+            old_scale = self.window.scale
+            self.window.change_zoom(0.1 * steps)
+            ratio = self.window.scale / old_scale
+            mapped = self.mapTo(viewport, QPoint(round(point.x() * ratio), round(point.y() * ratio)))
+            horizontal_direction = -1 if self.window.scroll.isRightToLeft() else 1
+            for bar, offset in ((self.window.scroll.horizontalScrollBar(), (mapped.x() - anchor.x()) * horizontal_direction),
+                                (self.window.scroll.verticalScrollBar(), mapped.y() - anchor.y())):
+                bar.setValue(bar.value() + offset)
+        event.accept()
 
     def paintEvent(self, event):
         super().paintEvent(event)
