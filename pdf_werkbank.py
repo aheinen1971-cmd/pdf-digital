@@ -1186,6 +1186,7 @@ class Window(QMainWindow):
             ("Ansicht", [("Verkleinern", lambda: self.change_zoom(-0.2)), ("Vergrößern", lambda: self.change_zoom(0.2)),
                          ("Sitzung fortsetzen", self.session_options),
                          ("Lesestellen", self.reading_places), ("Vorlesen", self.read_aloud),
+                         ("Wörterbuch verwalten", self.manage_ocr_dictionary),
                          ("Zu Seite springen", self.jump_to_page),
                          ("Seitenbreite", self.fit_width), ("Ganze Seite", self.fit_page), ("Miniaturen", self.toggle_thumbs), ("Hilfsraster", self.configure_grid),
                          ("Dunkelmodus", self.choose_appearance), ("Sprache", self.choose_language)]),
@@ -9357,6 +9358,10 @@ class Window(QMainWindow):
                 dialog.exec()
         except Exception as exc:
             self.error(exc)
+
+    def manage_ocr_dictionary(self):
+        from ocr_review_state import show_vocabulary
+        show_vocabulary(self)
 
     def read_aloud(self):
         if self.current:

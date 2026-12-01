@@ -1,10 +1,169 @@
-"""Opt-in local OCR review metadata. Never stores document paths or recognized text."""
+"""Local OCR checkpoints and explicit personal vocabulary; no document paths."""
 import hashlib
 import json
 from datetime import datetime, timezone
 
 KEY = 'ocr/review-checkpoints-v1'
 WORDS_KEY = 'ocr/personal-words-v1'
+
+def vocabulary_rows(rows):
+    """Validate and normalize bounded, language-separated local vocabulary."""
+    import unicodedata
+    from ocr_languages import LANGUAGES
+    if not isinstance(rows, dict) or len(rows) > 200:
+        raise ValueError('Invalid vocabulary')
+    result = {}
+    for language, words in rows.items():
+        if not isinstance(language, str) or not language or len(language) > 200 or any(c not in LANGUAGES for c in language.split('+')):
+            raise ValueError('Invalid OCR language')
+        if not isinstance(words, list) or len(words) > 10000:
+            raise ValueError('Invalid vocabulary')
+        key = '+'.join(sorted(set(language.split('+'))))
+        values = set(result.get(key, []))
+        for word in words:
+            if not isinstance(word, str):
+                raise ValueError('Invalid word')
+            word = unicodedata.normalize('NFC', word.strip())
+            if not word or len(word) > 200 or any(unicodedata.category(c).startswith('C') for c in word):
+                raise ValueError('Invalid word')
+            values.add(word)
+        if len(values) > 10000:
+            raise ValueError('Vocabulary full')
+        result[key] = sorted(values)
+    if len(json.dumps(result, ensure_ascii=False)) > 2000000:
+        raise ValueError('Vocabulary full')
+    return result
+
+def load_vocabulary():
+    raw = settings().value(WORDS_KEY, '{}', str)
+    if len(raw) > 2000000:
+        raise ValueError('Vocabulary full')
+    return vocabulary_rows(json.loads(raw))
+
+def save_vocabulary(rows):
+    rows = vocabulary_rows(rows)
+    s = settings(); before = s.value(WORDS_KEY, '{}', str)
+    s.setValue(WORDS_KEY, json.dumps(rows, ensure_ascii=False)); s.sync()
+    if s.status() != s.Status.NoError:
+        s.setValue(WORDS_KEY, before); s.sync()
+        raise OSError('Vocabulary storage failed')
+    return rows
+
+def import_vocabulary(path):
+    """Read a bounded JSON backup; no pickle, executable data, or network."""
+    with open(path, 'rb') as stream:
+        raw = stream.read(2000001)
+    if len(raw) > 2000000:
+        raise ValueError('Backup too large')
+    def unique(pairs):
+        result = {}
+        for key, value in pairs:
+            if key in result: raise ValueError('Duplicate key')
+            result[key] = value
+        return result
+    data = json.loads(raw.decode('utf-8-sig'), object_pairs_hook=unique)
+    if not isinstance(data, dict) or set(data) != {'format','version','languages'} or data['format'] != 'pdf-digital-vocabulary' or type(data['version']) is not int or data['version'] != 1:
+        raise ValueError('Invalid backup')
+    return vocabulary_rows(data['languages'])
+
+def merge_vocabulary(existing, incoming):
+    result = vocabulary_rows(existing)
+    incoming = vocabulary_rows(incoming)
+    added = duplicate = 0
+    for language, words in incoming.items():
+        old = set(result.get(language, [])); new = set(words)
+        added += len(new-old); duplicate += len(new & old)
+        result[language] = sorted(old | new)
+    return vocabulary_rows(result), added, duplicate
+
+def export_vocabulary(path, rows):
+    from PySide6.QtCore import QSaveFile, QIODevice
+    raw = json.dumps(dict(format='pdf-digital-vocabulary', version=1, languages=vocabulary_rows(rows)), ensure_ascii=False, indent=2).encode('utf-8')
+    if len(raw) > 2000000: raise ValueError('Backup too large')
+    target = QSaveFile(str(path))
+    if not target.open(QIODevice.OpenModeFlag.WriteOnly): raise OSError('Cannot write backup')
+    if target.write(raw) != len(raw):
+        target.cancelWriting(); raise OSError('Incomplete backup')
+    if not target.commit(): raise OSError('Cannot commit backup')
+
+def show_vocabulary(parent, language='eng'):
+    from PySide6.QtCore import Qt
+    from PySide6.QtWidgets import (QDialog,QVBoxLayout,QHBoxLayout,QComboBox,QLineEdit,QListWidget,
+        QPushButton,QDialogButtonBox,QInputDialog,QMessageBox,QFileDialog,QLabel,QPlainTextEdit)
+    from ocr_languages import LANGUAGES
+    tr=parent.ui
+    error='Das persönliche Wörterbuch konnte nicht gelesen oder gespeichert werden.'
+    try: rows=load_vocabulary()
+    except (ValueError,OSError,TypeError):parent.error(tr(error));return
+    dialog=QDialog(parent);dialog.setWindowTitle(tr('Wörterbuch verwalten'));dialog.setLayoutDirection(parent.layoutDirection());dialog.resize(720,550)
+    layout=QVBoxLayout(dialog);languages=QComboBox();languages.setObjectName('dictionaryLanguage');layout.addWidget(languages)
+    search=QLineEdit();search.setPlaceholderText(tr('Suchen'));search.setObjectName('dictionarySearch');layout.addWidget(search)
+    listing=QListWidget();listing.setObjectName('dictionaryWords');layout.addWidget(listing)
+    actions=QHBoxLayout();layout.addLayout(actions)
+    buttons={}
+    for key in ('Bearbeiten','Löschen','Wörterbuch exportieren','Wörterbuch importieren'):
+        button=QPushButton(tr(key));buttons[key]=button;actions.addWidget(button)
+    def fill():
+        old=listing.currentItem().text() if listing.currentItem() else None
+        listing.clear();needle=search.text().casefold()
+        for word in rows.get(languages.currentData(),[]):
+            if needle in word.casefold():listing.addItem(word)
+        for i in range(listing.count()):
+            if listing.item(i).text()==old:listing.setCurrentRow(i);break
+        selected()
+    def language_list(preferred):
+        languages.blockSignals(True);languages.clear()
+        for code in sorted(set(rows)|{preferred}):
+            languages.addItem(' + '.join(LANGUAGES.get(c,c) for c in code.split('+')),code)
+        languages.setCurrentIndex(languages.findData(preferred));languages.blockSignals(False);fill()
+    def selected():
+        for key in ('Bearbeiten','Löschen'):buttons[key].setEnabled(listing.currentItem() is not None)
+    def change(remove=False):
+        nonlocal rows
+        if listing.currentItem() is None:return
+        word=listing.currentItem().text();lang=languages.currentData()
+        if remove:
+            prompt=QMessageBox(dialog);prompt.setWindowTitle(tr('Löschen'));prompt.setTextFormat(Qt.TextFormat.PlainText)
+            prompt.setText(tr('Ausgewähltes Wort löschen?')+'\n'+word)
+            yes=prompt.addButton(tr('Ja'),QMessageBox.ButtonRole.YesRole);no=prompt.addButton(tr('Nein'),QMessageBox.ButtonRole.NoRole)
+            prompt.setDefaultButton(no);prompt.setEscapeButton(no);prompt.exec()
+            if prompt.clickedButton() is not yes:return
+            replacement=None
+        else:
+            prompt=QInputDialog(dialog);prompt.setWindowTitle(tr('Bearbeiten'));prompt.setLabelText(tr('Wort'));prompt.setTextValue(word)
+            prompt.setOkButtonText(tr('Übernehmen'));prompt.setCancelButtonText(tr('Abbrechen'))
+            if prompt.exec()!=QDialog.DialogCode.Accepted:return
+            replacement=prompt.textValue()
+        try:
+            latest=load_vocabulary();values=set(latest.get(lang,[]));values.discard(word)
+            if replacement is not None:values.add(replacement)
+            latest[lang]=list(values);rows=save_vocabulary(latest);fill()
+        except (ValueError,OSError,TypeError):parent.error(tr(error))
+    def export():
+        path,_=QFileDialog.getSaveFileName(dialog,tr('Wörterbuch exportieren'),'PDF-Digital-Woerterbuch.json','JSON (*.json)')
+        if not path:return
+        try:export_vocabulary(path,load_vocabulary())
+        except (ValueError,OSError,TypeError):parent.error(tr(error))
+    def import_file():
+        nonlocal rows
+        path,_=QFileDialog.getOpenFileName(dialog,tr('Wörterbuch importieren'),'','JSON (*.json)')
+        if not path:return
+        try:
+            incoming=import_vocabulary(path);merged,added,duplicates=merge_vocabulary(load_vocabulary(),incoming)
+            preview=QDialog(dialog);preview.setWindowTitle(tr('Wörterbuch importieren'));preview.setLayoutDirection(dialog.layoutDirection());preview.resize(640,480)
+            box=QVBoxLayout(preview);box.addWidget(QLabel(tr('{0} neue Wörter, {1} bereits vorhanden.').format(added,duplicates)))
+            text=QPlainTextEdit();text.setReadOnly(True);text.setPlainText('\n\n'.join(' + '.join(LANGUAGES[c] for c in code.split('+'))+'\n'+', '.join(words) for code,words in incoming.items()));box.addWidget(text)
+            controls=QDialogButtonBox();yes=controls.addButton(tr('Übernehmen'),QDialogButtonBox.ButtonRole.AcceptRole);no=controls.addButton(tr('Abbrechen'),QDialogButtonBox.ButtonRole.RejectRole)
+            yes.setAutoDefault(False);no.setDefault(True);controls.accepted.connect(preview.accept);controls.rejected.connect(preview.reject);box.addWidget(controls)
+            if preview.exec()!=QDialog.DialogCode.Accepted:return
+            rows=save_vocabulary(merge_vocabulary(load_vocabulary(),incoming)[0]);language_list(languages.currentData())
+        except (ValueError,OSError,TypeError,UnicodeError):parent.error(tr(error))
+    buttons['Bearbeiten'].clicked.connect(lambda:change(False));buttons['Löschen'].clicked.connect(lambda:change(True))
+    buttons['Wörterbuch exportieren'].clicked.connect(export);buttons['Wörterbuch importieren'].clicked.connect(import_file)
+    search.textChanged.connect(fill);languages.currentIndexChanged.connect(fill);listing.currentRowChanged.connect(selected)
+    close=QDialogButtonBox(QDialogButtonBox.StandardButton.Close);close.button(QDialogButtonBox.StandardButton.Close).setText(tr('Schließen'));close.rejected.connect(dialog.reject);layout.addWidget(close)
+    language_list('+'.join(sorted(set(language.split('+')))))
+    dialog.exec()
 
 def personal_words(language, word=None, remember=None):
     """Explicit, local, language-specific vocabulary; never edits OCR or scores.
@@ -54,7 +213,10 @@ def document_key(doc):
     return hashlib.sha256(doc.tobytes(no_new_id=True)).hexdigest()
 
 def word_key(words, language):
-    return hashlib.sha256(json.dumps([language, words],sort_keys=True,ensure_ascii=False).encode()).hexdigest()
+    # Line metadata is only for reading context. Keep 1.90 review checkpoints
+    # valid when the actual recognized words, boxes and scores are unchanged.
+    identity=[{key:word[key] for key in ('text','score','box')} for word in words]
+    return hashlib.sha256(json.dumps([language, identity],sort_keys=True,ensure_ascii=False).encode()).hexdigest()
 
 def settings():
     from PySide6.QtCore import QSettings

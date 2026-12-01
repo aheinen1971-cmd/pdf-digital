@@ -23,6 +23,8 @@ def validate(words, width, height):
             raise ValueError('Invalid box')
         if not (0 <= box[0] < box[2] <= width and 0 <= box[1] < box[3] <= height):
             raise ValueError('Invalid bounds')
+        if 'line' in word and (not isinstance(word['line'],list) or len(word['line'])!=3 or any(type(n) is not int or n<0 for n in word['line'])):
+            raise ValueError('Invalid line')
     return words
 
 
@@ -45,7 +47,7 @@ def worker(image, target, data, language):
                 continue
             left, top, width, height = map(int, fields[6:10])
             words.append(dict(text=fields[11].strip(), score=float(fields[10]),
-                              box=[left, top, left + width, top + height]))
+                              box=[left, top, left + width, top + height], line=list(map(int,fields[2:5]))))
     Path(target).write_text(json.dumps(words, ensure_ascii=False), encoding='utf-8')
 
 
@@ -78,6 +80,14 @@ def recognize(page, language, data, cancelled=lambda: False, timeout=180):
             if process.poll() is None:
                 process.kill()
                 process.wait(timeout=10)
+
+
+def recognized_line(words, index):
+    """Use native block/paragraph/line identity, never proximity across columns."""
+    if not 0 <= index < len(words) or 'line' not in words[index]:return ''
+    line=words[index]['line']
+    text=' '.join(word['text'] for word in words if word.get('line')==line)
+    return text if len(text)<=100000 else ''
 
 
 def correction_line(page, box, lines):
@@ -172,6 +182,10 @@ def show_review(parent, page, language, data, correction_lines=None, resume_reco
     speak_word.setObjectName('readReviewWord')
     vocabulary_row.addWidget(speak_word)
     layout.addLayout(vocabulary_row)
+    tools_row=QHBoxLayout()
+    manage=QPushButton(tr('Wörterbuch verwalten'));manage.setObjectName('manageVocabulary')
+    speak_line=QPushButton(tr('Zeile vorlesen'));speak_line.setObjectName('readReviewLine')
+    tools_row.addWidget(manage);tools_row.addWidget(speak_line);layout.addLayout(tools_row)
     vocabulary_note = QLabel(tr('Nur für diese OCR-Sprache. Kein Text wird geändert. Zum Entfernen das Häkchen lösen.'))
     vocabulary_note.setWordWrap(True)
     layout.addWidget(vocabulary_note)
@@ -297,6 +311,7 @@ def show_review(parent, page, language, data, correction_lines=None, resume_reco
         known_word.blockSignals(True)
         valid = 0 <= index < len(visible)
         speak_word.setEnabled(valid)
+        speak_line.setEnabled(valid and bool(recognized_line(words,visible_ids[index])))
         known_word.setEnabled(valid and vocabulary_ok)
         known_word.setChecked(valid and normalized_word(visible[index]) in vocabulary)
         known_word.blockSignals(False)
@@ -353,6 +368,22 @@ def show_review(parent, page, language, data, correction_lines=None, resume_reco
             from read_aloud import show_reader
             show_reader(dialog, visible[index]['text'])
     speak_word.clicked.connect(read_word)
+    def read_line():
+        index=table.currentRow()
+        if 0<=index<len(visible_ids):
+            text=recognized_line(words,visible_ids[index])
+            if text:
+                from read_aloud import show_reader
+                show_reader(dialog,text)
+    def manage_words():
+        nonlocal vocabulary,vocabulary_ok
+        from ocr_review_state import show_vocabulary
+        show_vocabulary(dialog,language)
+        try:vocabulary=personal_words(language);vocabulary_ok=True
+        except (ValueError,OSError,TypeError):vocabulary_ok=False
+        refresh()
+    speak_line.clicked.connect(read_line)
+    manage.clicked.connect(manage_words)
     only_open.toggled.connect(refresh)
     threshold.valueChanged.connect(refresh)
     table.currentCellChanged.connect(highlight)
