@@ -101,8 +101,30 @@ def show_vocabulary(parent, language='eng'):
     listing=QListWidget();listing.setObjectName('dictionaryWords');layout.addWidget(listing)
     actions=QHBoxLayout();layout.addLayout(actions)
     buttons={}
-    for key in ('Bearbeiten','Löschen','Wörterbuch exportieren','Wörterbuch importieren'):
+    history=[]
+    for key in ('Bearbeiten','Löschen','Rückgängig','Wörterbuch exportieren','Wörterbuch importieren'):
         button=QPushButton(tr(key));buttons[key]=button;actions.addWidget(button)
+    buttons['Rückgängig'].setEnabled(False)
+    buttons['Rückgängig'].setToolTip(tr('Änderungen in diesem Fenster rückgängig machen.'))
+    def commit(before,after):
+        nonlocal rows
+        rows=save_vocabulary(after)
+        if rows!=before:
+            history.append((before,rows))
+            # Keep memory bounded even for large imported dictionaries.
+            while len(history)>20 or sum(len(json.dumps(a))+len(json.dumps(b)) for a,b in history)>4000000:
+                if len(history)==1:break
+                history.pop(0)
+        buttons['Rückgängig'].setEnabled(bool(history))
+    def undo():
+        nonlocal rows
+        if not history:return
+        try:
+            before,after=history[-1]
+            if load_vocabulary()!=after:
+                parent.error(tr('Das Wörterbuch wurde inzwischen geändert. Rückgängig wurde nicht ausgeführt.'));return
+            rows=save_vocabulary(before);history.pop();buttons['Rückgängig'].setEnabled(bool(history));language_list(languages.currentData())
+        except (ValueError,OSError,TypeError):parent.error(tr(error))
     def fill():
         old=listing.currentItem().text() if listing.currentItem() else None
         listing.clear();needle=search.text().casefold()
@@ -137,7 +159,8 @@ def show_vocabulary(parent, language='eng'):
         try:
             latest=load_vocabulary();values=set(latest.get(lang,[]));values.discard(word)
             if replacement is not None:values.add(replacement)
-            latest[lang]=list(values);rows=save_vocabulary(latest);fill()
+            before={k:list(v) for k,v in latest.items()}
+            latest[lang]=list(values);commit(before,latest);fill()
         except (ValueError,OSError,TypeError):parent.error(tr(error))
     def export():
         path,_=QFileDialog.getSaveFileName(dialog,tr('Wörterbuch exportieren'),'PDF-Digital-Woerterbuch.json','JSON (*.json)')
@@ -156,9 +179,10 @@ def show_vocabulary(parent, language='eng'):
             controls=QDialogButtonBox();yes=controls.addButton(tr('Übernehmen'),QDialogButtonBox.ButtonRole.AcceptRole);no=controls.addButton(tr('Abbrechen'),QDialogButtonBox.ButtonRole.RejectRole)
             yes.setAutoDefault(False);no.setDefault(True);controls.accepted.connect(preview.accept);controls.rejected.connect(preview.reject);box.addWidget(controls)
             if preview.exec()!=QDialog.DialogCode.Accepted:return
-            rows=save_vocabulary(merge_vocabulary(load_vocabulary(),incoming)[0]);language_list(languages.currentData())
+            before=load_vocabulary();commit(before,merge_vocabulary(before,incoming)[0]);language_list(languages.currentData())
         except (ValueError,OSError,TypeError,UnicodeError):parent.error(tr(error))
     buttons['Bearbeiten'].clicked.connect(lambda:change(False));buttons['Löschen'].clicked.connect(lambda:change(True))
+    buttons['Rückgängig'].clicked.connect(undo)
     buttons['Wörterbuch exportieren'].clicked.connect(export);buttons['Wörterbuch importieren'].clicked.connect(import_file)
     search.textChanged.connect(fill);languages.currentIndexChanged.connect(fill);listing.currentRowChanged.connect(selected)
     close=QDialogButtonBox(QDialogButtonBox.StandardButton.Close);close.button(QDialogButtonBox.StandardButton.Close).setText(tr('Schließen'));close.rejected.connect(dialog.reject);layout.addWidget(close)

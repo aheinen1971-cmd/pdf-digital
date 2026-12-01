@@ -100,7 +100,7 @@ def correction_line(page, box, lines):
     return matches[0] if len(matches) == 1 else None
 
 
-def show_review(parent, page, language, data, correction_lines=None, resume_record=None, first_open=False):
+def show_review(parent, page, language, data, correction_lines=None, resume_record=None, first_open=False, next_open=False):
     from PySide6.QtCore import Qt, QRect
     from PySide6.QtGui import QImage, QPixmap, QPainter, QColor
     from PySide6.QtWidgets import (QApplication, QDialog, QVBoxLayout, QLabel, QSpinBox,
@@ -135,6 +135,7 @@ def show_review(parent, page, language, data, correction_lines=None, resume_reco
     dialog = ReviewDialog(parent)
     dialog.ui = tr
     dialog.error = parent.error
+    dialog._ocr_language = language
     dialog.setLayoutDirection(parent.layoutDirection())
     dialog.setWindowTitle(tr('Unsichere Wörter prüfen'))
     dialog.resize(1000, 700)
@@ -411,11 +412,18 @@ def show_review(parent, page, language, data, correction_lines=None, resume_reco
             reviewed_ids.update(saved['reviewed'])
             threshold.setValue(saved['threshold']); refresh()
             target = next((i for i in visible_ids if i not in reviewed_ids), -1) if first_open else saved['position']
+            if next_open:
+                ordered=[i for i in visible_ids if i>saved['position']]+[i for i in visible_ids if i<=saved['position']]
+                target=next((i for i in ordered if i not in reviewed_ids),-1)
             if target in visible_ids:
                 table.setCurrentCell(visible_ids.index(target), 0)
                 table.scrollToItem(table.item(table.currentRow(), 0))
             remember()
             checkpoint_status.setText(tr('Prüfstand geladen.'))
+            if next_open and target<0:
+                table.setCurrentCell(-1,-1)
+                highlight(-1)
+                checkpoint_status.setText(tr('Keine weiteren erfassten offenen Prüfungen.'))
         else:
             checkpoint_status.setText(tr('Kein passender Prüfstand. Dokument oder Erkennung können verändert sein.'))
     baseline=record()

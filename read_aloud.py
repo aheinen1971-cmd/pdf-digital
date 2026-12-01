@@ -6,6 +6,17 @@ from pathlib import Path
 NOTICE = 'Markiere Text in dieser Vorschau oder lies die ganze Seite vor. Wähle eine passende installierte Windows-Stimme. Keine Übertragung ins Internet.'
 UNAVAILABLE = 'Vorlesen nicht verfügbar. Prüfe die installierten Windows-Stimmen und die Audioausgabe.'
 
+def matching_voice(voices, language):
+    codes=dict(zip('deu eng fra spa nld ita por pol ces dan swe nor fin tur ukr ell jpn kor ara heb'.split(),
+                   'de en fr es nl it pt pl cs da sv nb fi tr uk el ja ko ar he'.split()))
+    for code in (language or '').split('+'):
+        wanted=codes.get(code)
+        if wanted:
+            for index,voice in enumerate(voices):
+                culture=voice.get('culture','').lower().replace('_','-').split('-')[0]
+                if culture==wanted or wanted=='nb' and culture=='no':return index
+    return -1
+
 
 def show_reader(parent, text):
     from PySide6.QtCore import QProcess, QTimer
@@ -25,6 +36,8 @@ def show_reader(parent, text):
     notice = QLabel(tr(NOTICE));notice.setWordWrap(True);layout.addWidget(notice)
     preview = QPlainTextEdit();preview.setPlainText(text);preview.setReadOnly(True);layout.addWidget(preview)
     voices = QComboBox();voices.setAccessibleName(tr('Stimme'));layout.addWidget(voices)
+    language=getattr(parent,'_ocr_language',None)
+    voice_notice=QLabel();voice_notice.setObjectName('voiceLanguageNotice');voice_notice.setWordWrap(True);layout.addWidget(voice_notice)
     speed = QSpinBox();speed.setRange(-5,5);speed.setPrefix(tr('Tempo') + ' ');layout.addWidget(speed)
     status = QLabel(tr('Stimmen werden geladen …'));layout.addWidget(status)
     row = QHBoxLayout();layout.addLayout(row)
@@ -63,7 +76,10 @@ def show_reader(parent, text):
                     for voice in data['voices']:
                         voices.addItem(voice['name']+' · '+voice['culture'],voice['name'])
                     if not voices.count():fail();return
-                    voices.setCurrentIndex(0)
+                    selected=matching_voice(data['voices'],language) if language else 0
+                    voices.setCurrentIndex(selected)
+                    if language and selected<0:
+                        voice_notice.setText(tr('Keine passende installierte Stimme. Bitte eine Stimme auswählen.'))
                     timer.start()
                 state=data.get('state','Ready')
                 if state=='Ready':preview.setExtraSelections([])
@@ -82,13 +98,14 @@ def show_reader(parent, text):
                 status.setText(tr({'Ready':'Bereit zum Vorlesen','Speaking':'Wird vorgelesen','Paused':'Vorlesen pausiert'}.get(state,'Bereit zum Vorlesen')))
                 voices.setEnabled(state=='Ready')
                 speed.setEnabled(state=='Ready')
-                buttons['Vorlesen'].setEnabled(voices.count()>0)
+                buttons['Vorlesen'].setEnabled(voices.currentIndex()>=0)
                 buttons['Pause'].setEnabled(state=='Speaking')
                 buttons['Fortsetzen'].setEnabled(state=='Paused')
                 buttons['Stoppen'].setEnabled(state in ('Speaking','Paused'))
             except (ValueError,KeyError,TypeError):fail()
     def start():
         nonlocal generation,selection_offset,spoken_length
+        if voices.currentIndex()<0:return
         selected=preview.textCursor().selectedText().replace('\u2029','\n')
         selection_offset=preview.textCursor().selectionStart() if selected else 0
         spoken=selected or text
@@ -96,6 +113,10 @@ def show_reader(parent, text):
         generation+=1;preview.setExtraSelections([])
         send('start',text=spoken,voice=voices.currentData(),rate=speed.value(),id=generation)
     buttons['Vorlesen'].clicked.connect(start)
+    def voice_selected(index):
+        buttons['Vorlesen'].setEnabled(index>=0 and not failed)
+        if index>=0:voice_notice.clear()
+    voices.currentIndexChanged.connect(voice_selected)
     buttons['Pause'].clicked.connect(lambda:send('pause'))
     buttons['Fortsetzen'].clicked.connect(lambda:send('resume'))
     buttons['Stoppen'].clicked.connect(lambda:send('stop'))

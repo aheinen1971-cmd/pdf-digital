@@ -1463,7 +1463,11 @@
     "Ausgewähltes Wort löschen?": "Delete selected word?",
     "{0} neue Wörter, {1} bereits vorhanden.": "{0} new words, {1} already present.",
     "Ja": "Yes",
-    "Nein": "No"
+    "Nein": "No",
+    "Änderungen in diesem Fenster rückgängig machen.": "Undo changes made in this window.",
+    "Das Wörterbuch wurde inzwischen geändert. Rückgängig wurde nicht ausgeführt.": "The dictionary has changed in the meantime. Undo was not performed.",
+    "Keine passende installierte Stimme. Bitte eine Stimme auswählen.": "No matching installed voice. Please select a voice.",
+    "Nächste offene Stelle": "Next unreviewed item"
   },
   "fr": {
     "A4 quer, mittig falten. Beim beidseitigen Druck an der kurzen Kante wenden.": "A4 paysage, plié au milieu. Lors de l'impression recto verso, tournez sur le bord court.",
@@ -2929,7 +2933,11 @@
     "Ausgewähltes Wort löschen?": "Supprimer le mot sélectionné ?",
     "{0} neue Wörter, {1} bereits vorhanden.": "{0} nouveaux mots, {1} déjà présents.",
     "Ja": "Oui",
-    "Nein": "Non"
+    "Nein": "Non",
+    "Änderungen in diesem Fenster rückgängig machen.": "Annuler les modifications effectuées dans cette fenêtre.",
+    "Das Wörterbuch wurde inzwischen geändert. Rückgängig wurde nicht ausgeführt.": "Le dictionnaire a été modifié entre-temps. L’annulation n’a pas été effectuée.",
+    "Keine passende installierte Stimme. Bitte eine Stimme auswählen.": "Aucune voix installée correspondante. Veuillez choisir une voix.",
+    "Nächste offene Stelle": "Élément suivant à vérifier"
   },
   "es-ES": {
     "A4 quer, mittig falten. Beim beidseitigen Druck an der kurzen Kante wenden.": "A4 horizontal, plegado por la mitad. Al imprimir por ambas caras, gire por el borde corto.",
@@ -4395,7 +4403,11 @@
     "Ausgewähltes Wort löschen?": "¿Eliminar la palabra seleccionada?",
     "{0} neue Wörter, {1} bereits vorhanden.": "{0} palabras nuevas, {1} ya presentes.",
     "Ja": "Sí",
-    "Nein": "No"
+    "Nein": "No",
+    "Änderungen in diesem Fenster rückgängig machen.": "Deshacer los cambios realizados en esta ventana.",
+    "Das Wörterbuch wurde inzwischen geändert. Rückgängig wurde nicht ausgeführt.": "El diccionario ha cambiado entretanto. No se ha deshecho la acción.",
+    "Keine passende installierte Stimme. Bitte eine Stimme auswählen.": "No hay una voz instalada adecuada. Selecciona una voz.",
+    "Nächste offene Stelle": "Siguiente elemento sin revisar"
   },
   "nl": {
     "A4 quer, mittig falten. Beim beidseitigen Druck an der kurzen Kante wenden.": "A4 liggend, vouw in het midden. Als u dubbelzijdig afdrukt, draai dan aan de korte kant.",
@@ -5861,7 +5873,11 @@
     "Ausgewähltes Wort löschen?": "Geselecteerd woord verwijderen?",
     "{0} neue Wörter, {1} bereits vorhanden.": "{0} nieuwe woorden, {1} al aanwezig.",
     "Ja": "Ja",
-    "Nein": "Nee"
+    "Nein": "Nee",
+    "Änderungen in diesem Fenster rückgängig machen.": "Wijzigingen in dit venster ongedaan maken.",
+    "Das Wörterbuch wurde inzwischen geändert. Rückgängig wurde nicht ausgeführt.": "Het woordenboek is ondertussen gewijzigd. Ongedaan maken is niet uitgevoerd.",
+    "Keine passende installierte Stimme. Bitte eine Stimme auswählen.": "Geen passende geïnstalleerde stem. Kies een stem.",
+    "Nächste offene Stelle": "Volgende niet-gecontroleerde plek"
   },
   "it": {
     "A4 quer, mittig falten. Beim beidseitigen Druck an der kurzen Kante wenden.": "A4 orizzontale, piega al centro. Quando si stampa su entrambi i lati, girare dal lato corto.",
@@ -7327,7 +7343,11 @@
     "Ausgewähltes Wort löschen?": "Eliminare la parola selezionata?",
     "{0} neue Wörter, {1} bereits vorhanden.": "{0} parole nuove, {1} già presenti.",
     "Ja": "Sì",
-    "Nein": "No"
+    "Nein": "No",
+    "Änderungen in diesem Fenster rückgängig machen.": "Annulla le modifiche apportate in questa finestra.",
+    "Das Wörterbuch wurde inzwischen geändert. Rückgängig wurde nicht ausgeführt.": "Il dizionario è stato modificato nel frattempo. L’annullamento non è stato eseguito.",
+    "Keine passende installierte Stimme. Bitte eine Stimme auswählen.": "Nessuna voce installata adatta. Seleziona una voce.",
+    "Nächste offene Stelle": "Prossimo elemento da verificare"
   },
   "pt-PT": {
     "A4 quer, mittig falten. Beim beidseitigen Druck an der kurzen Kante wenden.": "Paisagem A4, dobra-se ao meio. Ao imprimir em ambos os lados, vire na margem curta.",
@@ -8793,7 +8813,11 @@
     "Ausgewähltes Wort löschen?": "Eliminar a palavra selecionada?",
     "{0} neue Wörter, {1} bereits vorhanden.": "{0} palavras novas, {1} já existentes.",
     "Ja": "Sim",
-    "Nein": "Não"
+    "Nein": "Não",
+    "Änderungen in diesem Fenster rückgängig machen.": "Anular alterações feitas nesta janela.",
+    "Das Wörterbuch wurde inzwischen geändert. Rückgängig wurde nicht ausgeführt.": "O dicionário foi alterado entretanto. A ação não foi anulada.",
+    "Keine passende installierte Stimme. Bitte eine Stimme auswählen.": "Não há uma voz instalada adequada. Seleciona uma voz.",
+    "Nächste offene Stelle": "Próximo elemento por verificar"
   },
   "pl": {
     "A4 quer, mittig falten. Beim beidseitigen Druck an der kurzen Kante wenden.": "A4 poziomy, składany na środku. W przypadku drukowania po obu stronach obróć przy krótszej krawędzi.",
@@ -10259,7 +10283,11 @@
     "Ausgewähltes Wort löschen?": "Usunąć wybrane słowo?",
     "{0} neue Wörter, {1} bereits vorhanden.": "{0} nowych słów, {1} już istnieje.",
     "Ja": "Tak",
-    "Nein": "Nie"
+    "Nein": "Nie",
+    "Änderungen in diesem Fenster rückgängig machen.": "Cofnij zmiany wprowadzone w tym oknie.",
+    "Das Wörterbuch wurde inzwischen geändert. Rückgängig wurde nicht ausgeführt.": "Słownik został w międzyczasie zmieniony. Nie wykonano cofnięcia.",
+    "Keine passende installierte Stimme. Bitte eine Stimme auswählen.": "Brak pasującego zainstalowanego głosu. Wybierz głos.",
+    "Nächste offene Stelle": "Następne niesprawdzone miejsce"
   },
   "cs": {
     "A4 quer, mittig falten. Beim beidseitigen Druck an der kurzen Kante wenden.": "A4 na šířku, přeložení uprostřed. Při tisku na obě strany otočte na kratší straně.",
@@ -11725,7 +11753,11 @@
     "Ausgewähltes Wort löschen?": "Smazat vybrané slovo?",
     "{0} neue Wörter, {1} bereits vorhanden.": "{0} nových slov, {1} již existuje.",
     "Ja": "Ano",
-    "Nein": "Ne"
+    "Nein": "Ne",
+    "Änderungen in diesem Fenster rückgängig machen.": "Vrátit změny provedené v tomto okně.",
+    "Das Wörterbuch wurde inzwischen geändert. Rückgängig wurde nicht ausgeführt.": "Slovník byl mezitím změněn. Vrácení nebylo provedeno.",
+    "Keine passende installierte Stimme. Bitte eine Stimme auswählen.": "Není nainstalován odpovídající hlas. Vyberte hlas.",
+    "Nächste offene Stelle": "Další nezkontrolované místo"
   },
   "da": {
     "A4 quer, mittig falten. Beim beidseitigen Druck an der kurzen Kante wenden.": "A4 landskab, fold på midten. Når du udskriver på begge sider, skal du dreje ved den korte kant.",
@@ -13191,7 +13223,11 @@
     "Ausgewähltes Wort löschen?": "Slet det valgte ord?",
     "{0} neue Wörter, {1} bereits vorhanden.": "{0} nye ord, {1} findes allerede.",
     "Ja": "Ja",
-    "Nein": "Nej"
+    "Nein": "Nej",
+    "Änderungen in diesem Fenster rückgängig machen.": "Fortryd ændringer foretaget i dette vindue.",
+    "Das Wörterbuch wurde inzwischen geändert. Rückgängig wurde nicht ausgeführt.": "Ordbogen er blevet ændret i mellemtiden. Fortryd blev ikke udført.",
+    "Keine passende installierte Stimme. Bitte eine Stimme auswählen.": "Ingen passende installeret stemme. Vælg en stemme.",
+    "Nächste offene Stelle": "Næste ikke-kontrollerede sted"
   },
   "sv-SE": {
     "A4 quer, mittig falten. Beim beidseitigen Druck an der kurzen Kante wenden.": "A4 liggande, vik på mitten. Vid utskrift på båda sidor, vänd på kortsidan.",
@@ -14657,7 +14693,11 @@
     "Ausgewähltes Wort löschen?": "Ta bort det valda ordet?",
     "{0} neue Wörter, {1} bereits vorhanden.": "{0} nya ord, {1} finns redan.",
     "Ja": "Ja",
-    "Nein": "Nej"
+    "Nein": "Nej",
+    "Änderungen in diesem Fenster rückgängig machen.": "Ångra ändringar i detta fönster.",
+    "Das Wörterbuch wurde inzwischen geändert. Rückgängig wurde nicht ausgeführt.": "Ordlistan har ändrats under tiden. Ångra utfördes inte.",
+    "Keine passende installierte Stimme. Bitte eine Stimme auswählen.": "Ingen passande installerad röst. Välj en röst.",
+    "Nächste offene Stelle": "Nästa ogranskade ställe"
   },
   "nb-NO": {
     "A4 quer, mittig falten. Beim beidseitigen Druck an der kurzen Kante wenden.": "A4 liggende, brett på midten. Når du skriver ut på begge sider, snu på kortsiden.",
@@ -16123,7 +16163,11 @@
     "Ausgewähltes Wort löschen?": "Slette det valgte ordet?",
     "{0} neue Wörter, {1} bereits vorhanden.": "{0} nye ord, {1} finnes allerede.",
     "Ja": "Ja",
-    "Nein": "Nei"
+    "Nein": "Nei",
+    "Änderungen in diesem Fenster rückgängig machen.": "Angre endringer gjort i dette vinduet.",
+    "Das Wörterbuch wurde inzwischen geändert. Rückgängig wurde nicht ausgeführt.": "Ordlisten har blitt endret i mellomtiden. Angre ble ikke utført.",
+    "Keine passende installierte Stimme. Bitte eine Stimme auswählen.": "Ingen passende installert stemme. Velg en stemme.",
+    "Nächste offene Stelle": "Neste ukontrollerte sted"
   },
   "fi": {
     "A4 quer, mittig falten. Beim beidseitigen Druck an der kurzen Kante wenden.": "A4 vaaka, taita keskellä. Kun tulostat molemmille puolille, käännä lyhyestä reunasta.",
@@ -17589,7 +17633,11 @@
     "Ausgewähltes Wort löschen?": "Poistetaanko valittu sana?",
     "{0} neue Wörter, {1} bereits vorhanden.": "{0} uutta sanaa, {1} on jo olemassa.",
     "Ja": "Kyllä",
-    "Nein": "Ei"
+    "Nein": "Ei",
+    "Änderungen in diesem Fenster rückgängig machen.": "Kumoa tässä ikkunassa tehdyt muutokset.",
+    "Das Wörterbuch wurde inzwischen geändert. Rückgängig wurde nicht ausgeführt.": "Sanastoa on muutettu välissä. Kumoamista ei tehty.",
+    "Keine passende installierte Stimme. Bitte eine Stimme auswählen.": "Sopivaa asennettua ääntä ei ole. Valitse ääni.",
+    "Nächste offene Stelle": "Seuraava tarkistamaton kohta"
   },
   "tr": {
     "A4 quer, mittig falten. Beim beidseitigen Druck an der kurzen Kante wenden.": "A4 yatay, ortadan katlayın. Her iki tarafa yazdırırken kısa kenardan çevirin.",
@@ -19055,7 +19103,11 @@
     "Ausgewähltes Wort löschen?": "Seçili sözcük silinsin mi?",
     "{0} neue Wörter, {1} bereits vorhanden.": "{0} yeni sözcük, {1} zaten mevcut.",
     "Ja": "Evet",
-    "Nein": "Hayır"
+    "Nein": "Hayır",
+    "Änderungen in diesem Fenster rückgängig machen.": "Bu pencerede yapılan değişiklikleri geri al.",
+    "Das Wörterbuch wurde inzwischen geändert. Rückgängig wurde nicht ausgeführt.": "Sözlük bu sırada değiştirildi. Geri alma işlemi yapılmadı.",
+    "Keine passende installierte Stimme. Bitte eine Stimme auswählen.": "Uygun yüklü ses yok. Lütfen bir ses seçin.",
+    "Nächste offene Stelle": "Sonraki incelenmemiş yer"
   },
   "uk": {
     "A4 quer, mittig falten. Beim beidseitigen Druck an der kurzen Kante wenden.": "А4 альбомна, згин посередині. Друкуючи з обох сторін, повертайте коротким краєм.",
@@ -20521,7 +20573,11 @@
     "Ausgewähltes Wort löschen?": "Видалити вибране слово?",
     "{0} neue Wörter, {1} bereits vorhanden.": "Нових слів: {0}, уже наявних: {1}.",
     "Ja": "Так",
-    "Nein": "Ні"
+    "Nein": "Ні",
+    "Änderungen in diesem Fenster rückgängig machen.": "Скасувати зміни, внесені в цьому вікні.",
+    "Das Wörterbuch wurde inzwischen geändert. Rückgängig wurde nicht ausgeführt.": "Словник тим часом змінився. Скасування не виконано.",
+    "Keine passende installierte Stimme. Bitte eine Stimme auswählen.": "Немає відповідного встановленого голосу. Виберіть голос.",
+    "Nächste offene Stelle": "Наступне неперевірене місце"
   },
   "el": {
     "A4 quer, mittig falten. Beim beidseitigen Druck an der kurzen Kante wenden.": "Τοπίο Α4, διπλώστε στη μέση. Όταν εκτυπώνετε και στις δύο όψεις, περιστρέψτε τη στη μικρή πλευρά.",
@@ -21987,7 +22043,11 @@
     "Ausgewähltes Wort löschen?": "Διαγραφή επιλεγμένης λέξης;",
     "{0} neue Wörter, {1} bereits vorhanden.": "{0} νέες λέξεις, {1} υπάρχουν ήδη.",
     "Ja": "Ναι",
-    "Nein": "Όχι"
+    "Nein": "Όχι",
+    "Änderungen in diesem Fenster rückgängig machen.": "Αναίρεση αλλαγών σε αυτό το παράθυρο.",
+    "Das Wörterbuch wurde inzwischen geändert. Rückgängig wurde nicht ausgeführt.": "Το λεξικό άλλαξε στο μεταξύ. Η αναίρεση δεν εκτελέστηκε.",
+    "Keine passende installierte Stimme. Bitte eine Stimme auswählen.": "Δεν υπάρχει κατάλληλη εγκατεστημένη φωνή. Επιλέξτε μια φωνή.",
+    "Nächste offene Stelle": "Επόμενο μη ελεγμένο σημείο"
   },
   "ja": {
     "A4 quer, mittig falten. Beim beidseitigen Druck an der kurzen Kante wenden.": "A4横、真ん中で折ります。両面に印刷する場合は短辺を回転させてください。",
@@ -23453,7 +23513,11 @@
     "Ausgewähltes Wort löschen?": "選択した単語を削除しますか？",
     "{0} neue Wörter, {1} bereits vorhanden.": "新しい単語は{0}件、登録済みは{1}件です。",
     "Ja": "はい",
-    "Nein": "いいえ"
+    "Nein": "いいえ",
+    "Änderungen in diesem Fenster rückgängig machen.": "このウィンドウで行った変更を元に戻します。",
+    "Das Wörterbuch wurde inzwischen geändert. Rückgängig wurde nicht ausgeführt.": "辞書が別途変更されたため、元に戻す操作は行われませんでした。",
+    "Keine passende installierte Stimme. Bitte eine Stimme auswählen.": "対応する音声がインストールされていません。音声を選択してください。",
+    "Nächste offene Stelle": "次の未確認箇所"
   },
   "ko": {
     "A4 quer, mittig falten. Beim beidseitigen Druck an der kurzen Kante wenden.": "A4 가로로 가운데를 접습니다. 양면에 인쇄하는 경우 짧은 가장자리를 뒤집으십시오.",
@@ -24919,7 +24983,11 @@
     "Ausgewähltes Wort löschen?": "선택한 단어를 삭제할까요?",
     "{0} neue Wörter, {1} bereits vorhanden.": "새 단어 {0}개, 이미 있는 단어 {1}개.",
     "Ja": "예",
-    "Nein": "아니요"
+    "Nein": "아니요",
+    "Änderungen in diesem Fenster rückgängig machen.": "이 창에서 변경한 내용을 되돌립니다.",
+    "Das Wörterbuch wurde inzwischen geändert. Rückgängig wurde nicht ausgeführt.": "그사이에 사전이 변경되어 되돌리기를 실행하지 않았습니다.",
+    "Keine passende installierte Stimme. Bitte eine Stimme auswählen.": "해당하는 설치된 음성이 없습니다. 음성을 선택하세요.",
+    "Nächste offene Stelle": "다음 미확인 위치"
   },
   "ar": {
     "A4 quer, mittig falten. Beim beidseitigen Druck an der kurzen Kante wenden.": "منظر طبيعي مقاس A4، مطوي من المنتصف. عند الطباعة على كلا الجانبين، قم بالتدوير عند الحافة القصيرة.",
@@ -26385,7 +26453,11 @@
     "Ausgewähltes Wort löschen?": "هل تريد حذف الكلمة المحددة؟",
     "{0} neue Wörter, {1} bereits vorhanden.": "{0} كلمات جديدة، {1} موجودة بالفعل.",
     "Ja": "نعم",
-    "Nein": "لا"
+    "Nein": "لا",
+    "Änderungen in diesem Fenster rückgängig machen.": "التراجع عن التغييرات التي أُجريت في هذه النافذة.",
+    "Das Wörterbuch wurde inzwischen geändert. Rückgängig wurde nicht ausgeführt.": "تغيّر القاموس في هذه الأثناء. لم يُنفّذ التراجع.",
+    "Keine passende installierte Stimme. Bitte eine Stimme auswählen.": "لا يوجد صوت مثبت مناسب. يرجى اختيار صوت.",
+    "Nächste offene Stelle": "الموضع التالي غير المراجع"
   },
   "he": {
     "A4 quer, mittig falten. Beim beidseitigen Druck an der kurzen Kante wenden.": "A4 לרוחב, קיפול באמצע. בעת הדפסה על שני הצדדים, הפוך בקצה הקצר.",
@@ -27851,6 +27923,10 @@
     "Ausgewähltes Wort löschen?": "למחוק את המילה שנבחרה?",
     "{0} neue Wörter, {1} bereits vorhanden.": "{0} מילים חדשות, {1} כבר קיימות.",
     "Ja": "כן",
-    "Nein": "לא"
+    "Nein": "לא",
+    "Änderungen in diesem Fenster rückgängig machen.": "בטל שינויים שבוצעו בחלון זה.",
+    "Das Wörterbuch wurde inzwischen geändert. Rückgängig wurde nicht ausgeführt.": "המילון השתנה בינתיים. ביטול השינוי לא בוצע.",
+    "Keine passende installierte Stimme. Bitte eine Stimme auswählen.": "אין קול מותקן מתאים. יש לבחור קול.",
+    "Nächste offene Stelle": "המקום הבא שלא נבדק"
   }
 }

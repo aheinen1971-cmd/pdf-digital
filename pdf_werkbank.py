@@ -9395,11 +9395,17 @@ class Window(QMainWindow):
         selector.setPrefix(self.ui("Seite") + " ")
         layout.addWidget(selector)
         confidence_button = QPushButton(self.ui("Unsichere Wörter prüfen"))
-        def check_confidence():
+        review_language=None
+        def check_confidence(next_open=False):
+            nonlocal review_language
             from ocr_confidence import show_review
-            language, accepted = self.ask_ocr_language()
+            from ocr_review_state import document_key
+            remember()
+            language, accepted = (review_language,True) if next_open and review_language else self.ask_ocr_language()
             if accepted:
-                index = show_review(self, doc[selector.value() - 1], language, Path(__file__).with_name("tessdata"), lines)
+                review_language=language
+                saved=getattr(self,'_ocr_review_memory',{}).get((document_key(doc),selector.value()-1,language)) if next_open else None
+                index = show_review(self, doc[selector.value() - 1], language, Path(__file__).with_name("tessdata"), lines,resume_record=saved,next_open=bool(next_open))
                 if isinstance(index, int) and 0 <= index < len(lines):
                     rows.setCurrentCell(index, 0)
                     rows.scrollToItem(rows.item(index, 0))
@@ -9407,6 +9413,8 @@ class Window(QMainWindow):
                     rows.editItem(rows.item(index, 0))
         confidence_button.clicked.connect(check_confidence)
         layout.addWidget(confidence_button)
+        next_place=QPushButton(self.ui('Nächste offene Stelle'));next_place.setObjectName('ocrNextOpenWord')
+        next_place.clicked.connect(lambda:check_confidence(True));layout.addWidget(next_place)
         saved_button=QPushButton(self.ui("Gespeicherte Prüfstände"))
         def saved_reviews():
             from ocr_review_state import checkpoints

@@ -49,6 +49,9 @@ with TemporaryDirectory() as folder:
                     assert prompt.textValue()=='Allessa';prompt.setTextValue('Allessa corrected');return QDialog.DialogCode.Accepted
                 with patch.object(QInputDialog,'exec',edit):button(d,window,'Bearbeiten').click()
                 assert v.load_vocabulary()['eng']==['Allessa corrected','Alpha']
+                button(d,window,'Rückgängig').click();assert v.load_vocabulary()['eng']==['Allessa','Alpha']
+                words.setCurrentRow(0)
+                with patch.object(QInputDialog,'exec',edit):button(d,window,'Bearbeiten').click()
                 words.setCurrentRow(0)
                 original_message_exec=native_dialog_exec
                 def cancel_delete(prompt):
@@ -62,6 +65,9 @@ with TemporaryDirectory() as folder:
                     return original_message_exec(prompt)
                 with patch.object(QMessageBox,'exec',delete):button(d,window,'Löschen').click()
                 assert v.load_vocabulary()['eng']==['Alpha']
+                button(d,window,'Rückgängig').click();assert 'Allessa corrected' in v.load_vocabulary()['eng']
+                words.setCurrentRow(0)
+                with patch.object(QMessageBox,'exec',delete):button(d,window,'Löschen').click()
                 search.clear();languages.setCurrentIndex(languages.findData('deu'));assert words.item(0).text()=='Begriff'
                 with patch.object(QFileDialog,'getSaveFileName',return_value=(str(exported),'JSON')):button(d,window,'Wörterbuch exportieren').click()
                 assert v.import_vocabulary(exported)==v.load_vocabulary()
@@ -72,10 +78,17 @@ with TemporaryDirectory() as folder:
                 assert v.load_vocabulary()['eng']==['Allessa','Alpha','New name']
                 assert v.load_vocabulary()['deu']==['Begriff']
                 assert languages.findData('jpn')>=0
+                button(d,window,'Rückgängig').click();assert v.load_vocabulary()=={'eng':['Alpha'],'deu':['Begriff']}
+                with patch.object(QFileDialog,'getOpenFileName',return_value=(str(backup),'JSON')):button(d,window,'Wörterbuch importieren').click()
                 # Cancelled file chooser and failed import preserve all entries.
                 before=v.load_vocabulary()
                 with patch.object(QFileDialog,'getOpenFileName',return_value=('','')):button(d,window,'Wörterbuch importieren').click()
                 assert v.load_vocabulary()==before
+                changed=dict(before);changed['fra']=['external change'];v.save_vocabulary(changed)
+                errors=[]
+                with patch.object(window,'error',side_effect=errors.append):button(d,window,'Rückgängig').click()
+                assert errors and v.load_vocabulary()==changed
+                v.save_vocabulary(before)
                 d.show();app.processEvents()
                 if code in ('de','ar','ja'):assert d.grab().save(str(out/(code+'.png')))
                 return QDialog.DialogCode.Rejected
