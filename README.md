@@ -1,6 +1,10 @@
-# PDF Digital 1.91.0 für Windows
+# PDF Digital 1.92.0 für Windows
 
 **Alles finden und bearbeiten**
+
+### Neu in 1.92.0: Rückgängig, Stimmwahl und nächste offene Stelle
+
+Wörterbuchänderungen rückgängig machen: Bearbeiten, Löschen und Importieren lassen sich im aktuellen Verwaltungsfenster zurücknehmen; zwischenzeitliche Änderungen werden geschützt. Beim Vorlesen von OCR-Wörtern und -Zeilen wird eine passende installierte Windows-Stimme vorgeschlagen. Fehlt sie, erscheint ein Hinweis und die Stimme lässt sich manuell wählen. „Nächste offene Stelle“ öffnet aus der OCR-Korrektur das nächste ungeprüfte Wort derselben Seite, ohne Entwürfe zu verlieren oder Wörter automatisch als geprüft zu markieren. Alle 20 Oberflächensprachen geprüft; weiterhin offline, ohne Textuploads oder Stimmdownloads.
 
 ### Neu in 1.91.0: Wörterbuchverwaltung, Sicherung und Zeile vorlesen
 
@@ -234,7 +238,7 @@ speichert und druckt ohne Demo-Wasserzeichen.
 
 ## Starten
 
-1. Windows-ZIP vollständig entpacken und `PDF-Werkbank-1.91.0.exe` starten.
+1. Windows-ZIP vollständig entpacken und `PDF-Werkbank-1.92.0.exe` starten.
 2. Beim ersten Start den Download der Laufzeitpakete bestätigen. Der
    Starter lädt rund 200 MB aus den in `DEPENDENCIES.tsv` dokumentierten
    Originalquellen und prüft jede Datei mit SHA-256. Die Einrichtung
