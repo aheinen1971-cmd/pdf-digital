@@ -4,6 +4,51 @@ import json
 from datetime import datetime, timezone
 
 KEY = 'ocr/review-checkpoints-v1'
+WORDS_KEY = 'ocr/personal-words-v1'
+
+def personal_words(language, word=None, remember=None):
+    """Explicit, local, language-specific vocabulary; never edits OCR or scores.
+
+    Preserve case and punctuation: accepting one spelling must not approve a
+    different one. NFC only joins equivalent Unicode representations.
+    """
+    import unicodedata
+    s = settings()
+    before = s.value(WORDS_KEY, '{}', str)
+    if len(before) > 2000000:
+        raise ValueError('Vocabulary too large')
+    rows = json.loads(before)
+    if not isinstance(rows, dict) or len(rows) > 200:
+        raise ValueError('Invalid vocabulary')
+    for key, values in rows.items():
+        if not isinstance(key, str) or len(key) > 200 or not isinstance(values, list) or len(values) > 10000:
+            raise ValueError('Invalid vocabulary')
+        if any(not isinstance(v, str) or not v.strip() or len(v) > 200 for v in values):
+            raise ValueError('Invalid vocabulary')
+    key = '+'.join(sorted(set(language.split('+'))))
+    values = set(rows.get(key, []))
+    if remember is None:
+        return values
+    word = unicodedata.normalize('NFC', word.strip())
+    if not word or len(word) > 200 or any(unicodedata.category(c).startswith('C') for c in word):
+        raise ValueError('Invalid vocabulary word')
+    if remember:
+        values.add(word)
+    else:
+        values.discard(word)
+    if len(values) > 10000:
+        raise ValueError('Vocabulary full')
+    rows[key] = sorted(values)
+    raw = json.dumps(rows, ensure_ascii=False)
+    if len(raw) > 2000000:
+        raise ValueError('Vocabulary full')
+    s.setValue(WORDS_KEY, raw)
+    s.sync()
+    if s.status() != s.Status.NoError:
+        s.setValue(WORDS_KEY, before)
+        s.sync()
+        raise OSError('Vocabulary storage failed')
+    return values
 
 def document_key(doc):
     return hashlib.sha256(doc.tobytes(no_new_id=True)).hexdigest()

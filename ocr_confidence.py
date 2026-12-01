@@ -123,6 +123,8 @@ def show_review(parent, page, language, data, correction_lines=None, resume_reco
         def done(self, result):
             if confirm_close():super().done(result)
     dialog = ReviewDialog(parent)
+    dialog.ui = tr
+    dialog.error = parent.error
     dialog.setLayoutDirection(parent.layoutDirection())
     dialog.setWindowTitle(tr('Unsichere Wörter prüfen'))
     dialog.resize(1000, 700)
@@ -151,6 +153,32 @@ def show_review(parent, page, language, data, correction_lines=None, resume_reco
     navigation.addWidget(reviewed_box)
     navigation.addWidget(next_word)
     layout.addLayout(navigation)
+    from ocr_review_state import personal_words
+    import unicodedata
+    vocabulary_ok = True
+    try:
+        vocabulary = personal_words(language)
+    except (ValueError, OSError, TypeError):
+        vocabulary = set()
+        vocabulary_ok = False
+    vocabulary_row = QHBoxLayout()
+    known_word = QCheckBox(tr('Wort lokal merken'))
+    known_word.setObjectName('personalWord')
+    hide_known = QCheckBox(tr('Gemerkte Wörter ausblenden'))
+    hide_known.setObjectName('hidePersonalWords')
+    vocabulary_row.addWidget(known_word)
+    vocabulary_row.addWidget(hide_known)
+    speak_word = QPushButton(tr('Vorlesen'))
+    speak_word.setObjectName('readReviewWord')
+    vocabulary_row.addWidget(speak_word)
+    layout.addLayout(vocabulary_row)
+    vocabulary_note = QLabel(tr('Nur für diese OCR-Sprache. Kein Text wird geändert. Zum Entfernen das Häkchen lösen.'))
+    vocabulary_note.setWordWrap(True)
+    layout.addWidget(vocabulary_note)
+    if not vocabulary_ok:
+        vocabulary_note.setText(tr('Das persönliche Wörterbuch konnte nicht gelesen oder gespeichert werden.'))
+    def normalized_word(word):
+        return unicodedata.normalize('NFC', word['text'].strip())
     only_open = QCheckBox(tr('Nur offene Wörter anzeigen'))
     only_open.setObjectName('onlyOpenWords');layout.addWidget(only_open)
     checkpoint_row = QHBoxLayout()
@@ -231,7 +259,7 @@ def show_review(parent, page, language, data, correction_lines=None, resume_reco
         reviewed_box.setEnabled(valid)
         reviewed_box.setChecked(valid and visible_ids[index] in reviewed_ids)
         reviewed_box.blockSignals(False)
-        eligible=[i for i,w in enumerate(words) if w['score']<threshold.value()]
+        eligible=[i for i,w in enumerate(words) if w['score']<threshold.value() and (not hide_known.isChecked() or normalized_word(w) not in vocabulary)]
         count = sum(word_id in reviewed_ids for word_id in eligible)
         review_count.setText(tr('{0} von {1} geprüft').format(count, len(eligible)))
         next_word.setEnabled(any(word_id not in reviewed_ids for word_id in visible_ids))
@@ -266,6 +294,12 @@ def show_review(parent, page, language, data, correction_lines=None, resume_reco
     reviewed_box.setToolTip(tr('Als geprüft markieren')+' (Ctrl+M)')
     def highlight(index, *_):
         update_review()
+        known_word.blockSignals(True)
+        valid = 0 <= index < len(visible)
+        speak_word.setEnabled(valid)
+        known_word.setEnabled(valid and vocabulary_ok)
+        known_word.setChecked(valid and normalized_word(visible[index]) in vocabulary)
+        known_word.blockSignals(False)
         if correct is not None:
             match = correction_line(page, visible[index]['box'], correction_lines) if 0 <= index < len(visible) else None
             correct.setEnabled(match is not None)
@@ -288,7 +322,7 @@ def show_review(parent, page, language, data, correction_lines=None, resume_reco
     def refresh():
         old_index = table.currentRow()
         old_id = visible_ids[old_index] if 0 <= old_index < len(visible_ids) else None
-        visible_ids[:] = [i for i, word in enumerate(words) if word['score'] < threshold.value() and (not only_open.isChecked() or i not in reviewed_ids)]
+        visible_ids[:] = [i for i, word in enumerate(words) if word['score'] < threshold.value() and (not only_open.isChecked() or i not in reviewed_ids) and (not hide_known.isChecked() or normalized_word(word) not in vocabulary)]
         visible[:] = [words[i] for i in visible_ids]
         table.blockSignals(True)
         table.setRowCount(len(visible))
@@ -298,9 +332,27 @@ def show_review(parent, page, language, data, correction_lines=None, resume_reco
         index = visible_ids.index(old_id) if old_id in visible_ids else (0 if visible else -1)
         table.setCurrentCell(index, 0)
         table.blockSignals(False)
-        state.setText(tr('Markierte Wörter') + ': ' + str(len(visible)) if visible else tr('Keine offenen Wörter unter diesem Prüfwert.' if only_open.isChecked() and words else ('Keine Wörter unter diesem Prüfwert.' if words else 'Kein Text erkannt.')))
+        state.setText(tr('Markierte Wörter') + ': ' + str(len(visible)) if visible or hide_known.isChecked() else tr('Keine offenen Wörter unter diesem Prüfwert.' if only_open.isChecked() and words else ('Keine Wörter unter diesem Prüfwert.' if words else 'Kein Text erkannt.')))
         highlight(index)
         remember()
+    def remember_word(checked):
+        nonlocal vocabulary
+        index = table.currentRow()
+        if not 0 <= index < len(visible):
+            return
+        try:
+            vocabulary = personal_words(language, normalized_word(visible[index]), checked)
+        except (ValueError, OSError, TypeError):
+            parent.error(tr('Das persönliche Wörterbuch konnte nicht gelesen oder gespeichert werden.'))
+        refresh()
+    known_word.toggled.connect(remember_word)
+    hide_known.toggled.connect(refresh)
+    def read_word():
+        index = table.currentRow()
+        if 0 <= index < len(visible):
+            from read_aloud import show_reader
+            show_reader(dialog, visible[index]['text'])
+    speak_word.clicked.connect(read_word)
     only_open.toggled.connect(refresh)
     threshold.valueChanged.connect(refresh)
     table.currentCellChanged.connect(highlight)

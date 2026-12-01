@@ -1451,7 +1451,11 @@
     "Deine Bearbeitung bleibt geöffnet. Du kannst einen anderen Speicherort wählen.": "Your edited document stays open. You can choose another location.",
     "Anderen Speicherort wählen": "Choose another location",
     "Speicherort: {0}": "Location: {0}",
-    "Vorhandene Datei ersetzen? {0}": "Replace the existing file? {0}"
+    "Vorhandene Datei ersetzen? {0}": "Replace the existing file? {0}",
+    "Wort lokal merken": "Remember word locally",
+    "Gemerkte Wörter ausblenden": "Hide remembered words",
+    "Nur für diese OCR-Sprache. Kein Text wird geändert. Zum Entfernen das Häkchen lösen.": "For this OCR language only. No text is changed. Uncheck to remove.",
+    "Das persönliche Wörterbuch konnte nicht gelesen oder gespeichert werden.": "The personal dictionary could not be read or saved."
   },
   "fr": {
     "A4 quer, mittig falten. Beim beidseitigen Druck an der kurzen Kante wenden.": "A4 paysage, plié au milieu. Lors de l'impression recto verso, tournez sur le bord court.",
@@ -2905,7 +2909,11 @@
     "Deine Bearbeitung bleibt geöffnet. Du kannst einen anderen Speicherort wählen.": "Votre document modifié reste ouvert. Vous pouvez choisir un autre emplacement.",
     "Anderen Speicherort wählen": "Choisir un autre emplacement",
     "Speicherort: {0}": "Emplacement : {0}",
-    "Vorhandene Datei ersetzen? {0}": "Remplacer le fichier existant ? {0}"
+    "Vorhandene Datei ersetzen? {0}": "Remplacer le fichier existant ? {0}",
+    "Wort lokal merken": "Mémoriser le mot localement",
+    "Gemerkte Wörter ausblenden": "Masquer les mots mémorisés",
+    "Nur für diese OCR-Sprache. Kein Text wird geändert. Zum Entfernen das Häkchen lösen.": "Uniquement pour cette langue OCR. Aucun texte n’est modifié. Décochez pour supprimer.",
+    "Das persönliche Wörterbuch konnte nicht gelesen oder gespeichert werden.": "Le dictionnaire personnel n’a pas pu être lu ou enregistré."
   },
   "es-ES": {
     "A4 quer, mittig falten. Beim beidseitigen Druck an der kurzen Kante wenden.": "A4 horizontal, plegado por la mitad. Al imprimir por ambas caras, gire por el borde corto.",
@@ -4359,7 +4367,11 @@
     "Deine Bearbeitung bleibt geöffnet. Du kannst einen anderen Speicherort wählen.": "El documento editado permanece abierto. Puedes elegir otra ubicación.",
     "Anderen Speicherort wählen": "Elegir otra ubicación",
     "Speicherort: {0}": "Ubicación: {0}",
-    "Vorhandene Datei ersetzen? {0}": "¿Reemplazar el archivo existente? {0}"
+    "Vorhandene Datei ersetzen? {0}": "¿Reemplazar el archivo existente? {0}",
+    "Wort lokal merken": "Recordar palabra localmente",
+    "Gemerkte Wörter ausblenden": "Ocultar palabras recordadas",
+    "Nur für diese OCR-Sprache. Kein Text wird geändert. Zum Entfernen das Häkchen lösen.": "Solo para este idioma de OCR. No se modifica ningún texto. Desmarca para eliminar.",
+    "Das persönliche Wörterbuch konnte nicht gelesen oder gespeichert werden.": "No se pudo leer o guardar el diccionario personal."
   },
   "nl": {
     "A4 quer, mittig falten. Beim beidseitigen Druck an der kurzen Kante wenden.": "A4 liggend, vouw in het midden. Als u dubbelzijdig afdrukt, draai dan aan de korte kant.",
@@ -5813,7 +5825,11 @@
     "Deine Bearbeitung bleibt geöffnet. Du kannst einen anderen Speicherort wählen.": "Je bewerkte document blijft open. Je kunt een andere locatie kiezen.",
     "Anderen Speicherort wählen": "Andere locatie kiezen",
     "Speicherort: {0}": "Locatie: {0}",
-    "Vorhandene Datei ersetzen? {0}": "Bestaand bestand vervangen? {0}"
+    "Vorhandene Datei ersetzen? {0}": "Bestaand bestand vervangen? {0}",
+    "Wort lokal merken": "Woord lokaal onthouden",
+    "Gemerkte Wörter ausblenden": "Onthouden woorden verbergen",
+    "Nur für diese OCR-Sprache. Kein Text wird geändert. Zum Entfernen das Häkchen lösen.": "Alleen voor deze OCR-taal. Er wordt geen tekst gewijzigd. Vink uit om te verwijderen.",
+    "Das persönliche Wörterbuch konnte nicht gelesen oder gespeichert werden.": "Het persoonlijke woordenboek kon niet worden gelezen of opgeslagen."
   },
   "it": {
     "A4 quer, mittig falten. Beim beidseitigen Druck an der kurzen Kante wenden.": "A4 orizzontale, piega al centro. Quando si stampa su entrambi i lati, girare dal lato corto.",
@@ -7267,7 +7283,11 @@
     "Deine Bearbeitung bleibt geöffnet. Du kannst einen anderen Speicherort wählen.": "Il documento modificato rimane aperto. Puoi scegliere un’altra posizione.",
     "Anderen Speicherort wählen": "Scegli un’altra posizione",
     "Speicherort: {0}": "Posizione: {0}",
-    "Vorhandene Datei ersetzen? {0}": "Sostituire il file esistente? {0}"
+    "Vorhandene Datei ersetzen? {0}": "Sostituire il file esistente? {0}",
+    "Wort lokal merken": "Memorizza parola localmente",
+    "Gemerkte Wörter ausblenden": "Nascondi parole memorizzate",
+    "Nur für diese OCR-Sprache. Kein Text wird geändert. Zum Entfernen das Häkchen lösen.": "Solo per questa lingua OCR. Nessun testo viene modificato. Deseleziona per rimuovere.",
+    "Das persönliche Wörterbuch konnte nicht gelesen oder gespeichert werden.": "Impossibile leggere o salvare il dizionario personale."
   },
   "pt-PT": {
     "A4 quer, mittig falten. Beim beidseitigen Druck an der kurzen Kante wenden.": "Paisagem A4, dobra-se ao meio. Ao imprimir em ambos os lados, vire na margem curta.",
@@ -8721,7 +8741,11 @@
     "Deine Bearbeitung bleibt geöffnet. Du kannst einen anderen Speicherort wählen.": "O documento editado permanece aberto. Podes escolher outra localização.",
     "Anderen Speicherort wählen": "Escolher outra localização",
     "Speicherort: {0}": "Localização: {0}",
-    "Vorhandene Datei ersetzen? {0}": "Substituir o ficheiro existente? {0}"
+    "Vorhandene Datei ersetzen? {0}": "Substituir o ficheiro existente? {0}",
+    "Wort lokal merken": "Memorizar palavra localmente",
+    "Gemerkte Wörter ausblenden": "Ocultar palavras memorizadas",
+    "Nur für diese OCR-Sprache. Kein Text wird geändert. Zum Entfernen das Häkchen lösen.": "Apenas para este idioma de OCR. Nenhum texto é alterado. Desmarque para remover.",
+    "Das persönliche Wörterbuch konnte nicht gelesen oder gespeichert werden.": "Não foi possível ler ou guardar o dicionário pessoal."
   },
   "pl": {
     "A4 quer, mittig falten. Beim beidseitigen Druck an der kurzen Kante wenden.": "A4 poziomy, składany na środku. W przypadku drukowania po obu stronach obróć przy krótszej krawędzi.",
@@ -10175,7 +10199,11 @@
     "Deine Bearbeitung bleibt geöffnet. Du kannst einen anderen Speicherort wählen.": "Edytowany dokument pozostaje otwarty. Możesz wybrać inną lokalizację.",
     "Anderen Speicherort wählen": "Wybierz inną lokalizację",
     "Speicherort: {0}": "Lokalizacja: {0}",
-    "Vorhandene Datei ersetzen? {0}": "Zastąpić istniejący plik? {0}"
+    "Vorhandene Datei ersetzen? {0}": "Zastąpić istniejący plik? {0}",
+    "Wort lokal merken": "Zapamiętaj słowo lokalnie",
+    "Gemerkte Wörter ausblenden": "Ukryj zapamiętane słowa",
+    "Nur für diese OCR-Sprache. Kein Text wird geändert. Zum Entfernen das Häkchen lösen.": "Tylko dla tego języka OCR. Tekst nie zostanie zmieniony. Odznacz, aby usunąć.",
+    "Das persönliche Wörterbuch konnte nicht gelesen oder gespeichert werden.": "Nie można odczytać lub zapisać osobistego słownika."
   },
   "cs": {
     "A4 quer, mittig falten. Beim beidseitigen Druck an der kurzen Kante wenden.": "A4 na šířku, přeložení uprostřed. Při tisku na obě strany otočte na kratší straně.",
@@ -11629,7 +11657,11 @@
     "Deine Bearbeitung bleibt geöffnet. Du kannst einen anderen Speicherort wählen.": "Upravovaný dokument zůstává otevřený. Můžete vybrat jiné umístění.",
     "Anderen Speicherort wählen": "Vybrat jiné umístění",
     "Speicherort: {0}": "Umístění: {0}",
-    "Vorhandene Datei ersetzen? {0}": "Nahradit existující soubor? {0}"
+    "Vorhandene Datei ersetzen? {0}": "Nahradit existující soubor? {0}",
+    "Wort lokal merken": "Zapamatovat slovo místně",
+    "Gemerkte Wörter ausblenden": "Skrýt zapamatovaná slova",
+    "Nur für diese OCR-Sprache. Kein Text wird geändert. Zum Entfernen das Häkchen lösen.": "Pouze pro tento jazyk OCR. Text se nezmění. Zrušením zaškrtnutí slovo odeberete.",
+    "Das persönliche Wörterbuch konnte nicht gelesen oder gespeichert werden.": "Osobní slovník se nepodařilo načíst nebo uložit."
   },
   "da": {
     "A4 quer, mittig falten. Beim beidseitigen Druck an der kurzen Kante wenden.": "A4 landskab, fold på midten. Når du udskriver på begge sider, skal du dreje ved den korte kant.",
@@ -13083,7 +13115,11 @@
     "Deine Bearbeitung bleibt geöffnet. Du kannst einen anderen Speicherort wählen.": "Dit redigerede dokument forbliver åbent. Du kan vælge en anden placering.",
     "Anderen Speicherort wählen": "Vælg en anden placering",
     "Speicherort: {0}": "Placering: {0}",
-    "Vorhandene Datei ersetzen? {0}": "Erstat den eksisterende fil? {0}"
+    "Vorhandene Datei ersetzen? {0}": "Erstat den eksisterende fil? {0}",
+    "Wort lokal merken": "Husk ord lokalt",
+    "Gemerkte Wörter ausblenden": "Skjul huskede ord",
+    "Nur für diese OCR-Sprache. Kein Text wird geändert. Zum Entfernen das Häkchen lösen.": "Kun for dette OCR-sprog. Ingen tekst ændres. Fjern fluebenet for at slette ordet.",
+    "Das persönliche Wörterbuch konnte nicht gelesen oder gespeichert werden.": "Den personlige ordbog kunne ikke læses eller gemmes."
   },
   "sv-SE": {
     "A4 quer, mittig falten. Beim beidseitigen Druck an der kurzen Kante wenden.": "A4 liggande, vik på mitten. Vid utskrift på båda sidor, vänd på kortsidan.",
@@ -14537,7 +14573,11 @@
     "Deine Bearbeitung bleibt geöffnet. Du kannst einen anderen Speicherort wählen.": "Ditt redigerade dokument förblir öppet. Du kan välja en annan plats.",
     "Anderen Speicherort wählen": "Välj en annan plats",
     "Speicherort: {0}": "Plats: {0}",
-    "Vorhandene Datei ersetzen? {0}": "Ersätta den befintliga filen? {0}"
+    "Vorhandene Datei ersetzen? {0}": "Ersätta den befintliga filen? {0}",
+    "Wort lokal merken": "Kom ihåg ord lokalt",
+    "Gemerkte Wörter ausblenden": "Dölj ihågkomna ord",
+    "Nur für diese OCR-Sprache. Kein Text wird geändert. Zum Entfernen das Häkchen lösen.": "Endast för detta OCR-språk. Ingen text ändras. Avmarkera för att ta bort.",
+    "Das persönliche Wörterbuch konnte nicht gelesen oder gespeichert werden.": "Den personliga ordlistan kunde inte läsas eller sparas."
   },
   "nb-NO": {
     "A4 quer, mittig falten. Beim beidseitigen Druck an der kurzen Kante wenden.": "A4 liggende, brett på midten. Når du skriver ut på begge sider, snu på kortsiden.",
@@ -15991,7 +16031,11 @@
     "Deine Bearbeitung bleibt geöffnet. Du kannst einen anderen Speicherort wählen.": "Det redigerte dokumentet forblir åpent. Du kan velge et annet sted.",
     "Anderen Speicherort wählen": "Velg et annet sted",
     "Speicherort: {0}": "Plassering: {0}",
-    "Vorhandene Datei ersetzen? {0}": "Erstatte den eksisterende filen? {0}"
+    "Vorhandene Datei ersetzen? {0}": "Erstatte den eksisterende filen? {0}",
+    "Wort lokal merken": "Husk ord lokalt",
+    "Gemerkte Wörter ausblenden": "Skjul huskede ord",
+    "Nur für diese OCR-Sprache. Kein Text wird geändert. Zum Entfernen das Häkchen lösen.": "Bare for dette OCR-språket. Ingen tekst endres. Fjern avmerkingen for å slette ordet.",
+    "Das persönliche Wörterbuch konnte nicht gelesen oder gespeichert werden.": "Den personlige ordlisten kunne ikke leses eller lagres."
   },
   "fi": {
     "A4 quer, mittig falten. Beim beidseitigen Druck an der kurzen Kante wenden.": "A4 vaaka, taita keskellä. Kun tulostat molemmille puolille, käännä lyhyestä reunasta.",
@@ -17445,7 +17489,11 @@
     "Deine Bearbeitung bleibt geöffnet. Du kannst einen anderen Speicherort wählen.": "Muokattu asiakirja pysyy avoinna. Voit valita toisen sijainnin.",
     "Anderen Speicherort wählen": "Valitse toinen sijainti",
     "Speicherort: {0}": "Sijainti: {0}",
-    "Vorhandene Datei ersetzen? {0}": "Korvataanko olemassa oleva tiedosto? {0}"
+    "Vorhandene Datei ersetzen? {0}": "Korvataanko olemassa oleva tiedosto? {0}",
+    "Wort lokal merken": "Muista sana paikallisesti",
+    "Gemerkte Wörter ausblenden": "Piilota muistetut sanat",
+    "Nur für diese OCR-Sprache. Kein Text wird geändert. Zum Entfernen das Häkchen lösen.": "Vain tälle OCR-kielelle. Tekstiä ei muuteta. Poista valinta, jos haluat poistaa sanan.",
+    "Das persönliche Wörterbuch konnte nicht gelesen oder gespeichert werden.": "Omaa sanastoa ei voitu lukea tai tallentaa."
   },
   "tr": {
     "A4 quer, mittig falten. Beim beidseitigen Druck an der kurzen Kante wenden.": "A4 yatay, ortadan katlayın. Her iki tarafa yazdırırken kısa kenardan çevirin.",
@@ -18899,7 +18947,11 @@
     "Deine Bearbeitung bleibt geöffnet. Du kannst einen anderen Speicherort wählen.": "Düzenlediğiniz belge açık kalır. Başka bir konum seçebilirsiniz.",
     "Anderen Speicherort wählen": "Başka bir konum seç",
     "Speicherort: {0}": "Konum: {0}",
-    "Vorhandene Datei ersetzen? {0}": "Mevcut dosya değiştirilsin mi? {0}"
+    "Vorhandene Datei ersetzen? {0}": "Mevcut dosya değiştirilsin mi? {0}",
+    "Wort lokal merken": "Sözcüğü yerel olarak hatırla",
+    "Gemerkte Wörter ausblenden": "Hatırlanan sözcükleri gizle",
+    "Nur für diese OCR-Sprache. Kein Text wird geändert. Zum Entfernen das Häkchen lösen.": "Yalnızca bu OCR dili için. Metin değiştirilmez. Kaldırmak için işareti kaldırın.",
+    "Das persönliche Wörterbuch konnte nicht gelesen oder gespeichert werden.": "Kişisel sözlük okunamadı veya kaydedilemedi."
   },
   "uk": {
     "A4 quer, mittig falten. Beim beidseitigen Druck an der kurzen Kante wenden.": "А4 альбомна, згин посередині. Друкуючи з обох сторін, повертайте коротким краєм.",
@@ -20353,7 +20405,11 @@
     "Deine Bearbeitung bleibt geöffnet. Du kannst einen anderen Speicherort wählen.": "Відредагований документ залишається відкритим. Можна вибрати інше розташування.",
     "Anderen Speicherort wählen": "Вибрати інше розташування",
     "Speicherort: {0}": "Розташування: {0}",
-    "Vorhandene Datei ersetzen? {0}": "Замінити наявний файл? {0}"
+    "Vorhandene Datei ersetzen? {0}": "Замінити наявний файл? {0}",
+    "Wort lokal merken": "Запам’ятати слово локально",
+    "Gemerkte Wörter ausblenden": "Приховати запам’ятовані слова",
+    "Nur für diese OCR-Sprache. Kein Text wird geändert. Zum Entfernen das Häkchen lösen.": "Лише для цієї мови OCR. Текст не змінюється. Зніміть позначку, щоб видалити.",
+    "Das persönliche Wörterbuch konnte nicht gelesen oder gespeichert werden.": "Не вдалося прочитати або зберегти особистий словник."
   },
   "el": {
     "A4 quer, mittig falten. Beim beidseitigen Druck an der kurzen Kante wenden.": "Τοπίο Α4, διπλώστε στη μέση. Όταν εκτυπώνετε και στις δύο όψεις, περιστρέψτε τη στη μικρή πλευρά.",
@@ -21807,7 +21863,11 @@
     "Deine Bearbeitung bleibt geöffnet. Du kannst einen anderen Speicherort wählen.": "Το επεξεργασμένο έγγραφο παραμένει ανοιχτό. Μπορείτε να επιλέξετε άλλη θέση.",
     "Anderen Speicherort wählen": "Επιλογή άλλης θέσης",
     "Speicherort: {0}": "Θέση: {0}",
-    "Vorhandene Datei ersetzen? {0}": "Αντικατάσταση υπάρχοντος αρχείου; {0}"
+    "Vorhandene Datei ersetzen? {0}": "Αντικατάσταση υπάρχοντος αρχείου; {0}",
+    "Wort lokal merken": "Απομνημόνευση λέξης τοπικά",
+    "Gemerkte Wörter ausblenden": "Απόκρυψη απομνημονευμένων λέξεων",
+    "Nur für diese OCR-Sprache. Kein Text wird geändert. Zum Entfernen das Häkchen lösen.": "Μόνο για αυτή τη γλώσσα OCR. Δεν αλλάζει κανένα κείμενο. Αποεπιλέξτε για αφαίρεση.",
+    "Das persönliche Wörterbuch konnte nicht gelesen oder gespeichert werden.": "Δεν ήταν δυνατή η ανάγνωση ή η αποθήκευση του προσωπικού λεξικού."
   },
   "ja": {
     "A4 quer, mittig falten. Beim beidseitigen Druck an der kurzen Kante wenden.": "A4横、真ん中で折ります。両面に印刷する場合は短辺を回転させてください。",
@@ -23261,7 +23321,11 @@
     "Deine Bearbeitung bleibt geöffnet. Du kannst einen anderen Speicherort wählen.": "編集中の文書は開いたままです。別の保存先を選べます。",
     "Anderen Speicherort wählen": "別の保存先を選ぶ",
     "Speicherort: {0}": "保存先: {0}",
-    "Vorhandene Datei ersetzen? {0}": "既存のファイルを置き換えますか？ {0}"
+    "Vorhandene Datei ersetzen? {0}": "既存のファイルを置き換えますか？ {0}",
+    "Wort lokal merken": "単語をローカルに記憶",
+    "Gemerkte Wörter ausblenden": "記憶した単語を非表示",
+    "Nur für diese OCR-Sprache. Kein Text wird geändert. Zum Entfernen das Häkchen lösen.": "このOCR言語のみが対象です。テキストは変更されません。削除するにはチェックを外してください。",
+    "Das persönliche Wörterbuch konnte nicht gelesen oder gespeichert werden.": "個人辞書を読み取るか保存することができませんでした。"
   },
   "ko": {
     "A4 quer, mittig falten. Beim beidseitigen Druck an der kurzen Kante wenden.": "A4 가로로 가운데를 접습니다. 양면에 인쇄하는 경우 짧은 가장자리를 뒤집으십시오.",
@@ -24715,7 +24779,11 @@
     "Deine Bearbeitung bleibt geöffnet. Du kannst einen anderen Speicherort wählen.": "편집한 문서는 열린 상태로 유지됩니다. 다른 위치를 선택할 수 있습니다.",
     "Anderen Speicherort wählen": "다른 위치 선택",
     "Speicherort: {0}": "저장 위치: {0}",
-    "Vorhandene Datei ersetzen? {0}": "기존 파일을 바꾸시겠습니까? {0}"
+    "Vorhandene Datei ersetzen? {0}": "기존 파일을 바꾸시겠습니까? {0}",
+    "Wort lokal merken": "단어를 로컬에 기억",
+    "Gemerkte Wörter ausblenden": "기억한 단어 숨기기",
+    "Nur für diese OCR-Sprache. Kein Text wird geändert. Zum Entfernen das Häkchen lösen.": "이 OCR 언어에만 적용됩니다. 텍스트는 변경되지 않습니다. 삭제하려면 선택을 해제하세요.",
+    "Das persönliche Wörterbuch konnte nicht gelesen oder gespeichert werden.": "개인 사전을 읽거나 저장할 수 없습니다."
   },
   "ar": {
     "A4 quer, mittig falten. Beim beidseitigen Druck an der kurzen Kante wenden.": "منظر طبيعي مقاس A4، مطوي من المنتصف. عند الطباعة على كلا الجانبين، قم بالتدوير عند الحافة القصيرة.",
@@ -26169,7 +26237,11 @@
     "Deine Bearbeitung bleibt geöffnet. Du kannst einen anderen Speicherort wählen.": "يبقى المستند المعدّل مفتوحًا. يمكنك اختيار موقع آخر.",
     "Anderen Speicherort wählen": "اختيار موقع آخر",
     "Speicherort: {0}": "الموقع: {0}",
-    "Vorhandene Datei ersetzen? {0}": "هل تريد استبدال الملف الموجود؟ {0}"
+    "Vorhandene Datei ersetzen? {0}": "هل تريد استبدال الملف الموجود؟ {0}",
+    "Wort lokal merken": "تذكّر الكلمة محليًا",
+    "Gemerkte Wörter ausblenden": "إخفاء الكلمات المحفوظة",
+    "Nur für diese OCR-Sprache. Kein Text wird geändert. Zum Entfernen das Häkchen lösen.": "للغة التعرّف على النص هذه فقط. لا يتغير أي نص. أزل علامة الاختيار لحذف الكلمة.",
+    "Das persönliche Wörterbuch konnte nicht gelesen oder gespeichert werden.": "تعذّرت قراءة القاموس الشخصي أو حفظه."
   },
   "he": {
     "A4 quer, mittig falten. Beim beidseitigen Druck an der kurzen Kante wenden.": "A4 לרוחב, קיפול באמצע. בעת הדפסה על שני הצדדים, הפוך בקצה הקצר.",
@@ -27623,6 +27695,10 @@
     "Deine Bearbeitung bleibt geöffnet. Du kannst einen anderen Speicherort wählen.": "המסמך הערוך נשאר פתוח. אפשר לבחור מיקום אחר.",
     "Anderen Speicherort wählen": "בחירת מיקום אחר",
     "Speicherort: {0}": "מיקום: {0}",
-    "Vorhandene Datei ersetzen? {0}": "להחליף את הקובץ הקיים? {0}"
+    "Vorhandene Datei ersetzen? {0}": "להחליף את הקובץ הקיים? {0}",
+    "Wort lokal merken": "זכור מילה מקומית",
+    "Gemerkte Wörter ausblenden": "הסתר מילים שנשמרו",
+    "Nur für diese OCR-Sprache. Kein Text wird geändert. Zum Entfernen das Häkchen lösen.": "רק עבור שפת זיהוי טקסט זו. הטקסט אינו משתנה. להסרה, בטל את הסימון.",
+    "Das persönliche Wörterbuch konnte nicht gelesen oder gespeichert werden.": "לא ניתן לקרוא או לשמור את המילון האישי."
   }
 }
