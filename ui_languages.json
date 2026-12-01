@@ -1440,7 +1440,18 @@
     "Nach einer neuen Programmversion suchen und die Aktualisierung vorbereiten.": "Check for a new program version and prepare the update.",
     "Den ausgewählten gespeicherten Ablauf öffnen.": "Open the selected saved workflow.",
     "Bereich: {0}": "Section: {0}",
-    "Ganze Seite": "Whole page"
+    "Ganze Seite": "Whole page",
+    "Speicherplatz fehlt. Bitte Platz freigeben oder einen anderen Speicherort wählen.": "Not enough storage space. Free up space or choose another location.",
+    "Die Datei wird verwendet. Bitte in anderen Programmen schließen und erneut versuchen.": "The file is in use. Close it in other programs and try again.",
+    "Zugriff verweigert. Bitte Dateirechte prüfen oder einen anderen Speicherort wählen.": "Access denied. Check file permissions or choose another location.",
+    "Datei oder Ordner fehlt. Bitte den Speicherort prüfen.": "The file or folder is missing. Check its location.",
+    "Diese PDF ist leer oder beschädigt. Bitte eine andere Kopie öffnen.": "This PDF is empty or damaged. Open another copy.",
+    "Speichern fehlgeschlagen. Bitte einen anderen Speicherort versuchen.": "Saving failed. Try another location.",
+    "Öffnen fehlgeschlagen. Bitte prüfen, ob die Datei eine lesbare PDF ist.": "Opening failed. Check that the file is a readable PDF.",
+    "Deine Bearbeitung bleibt geöffnet. Du kannst einen anderen Speicherort wählen.": "Your edited document stays open. You can choose another location.",
+    "Anderen Speicherort wählen": "Choose another location",
+    "Speicherort: {0}": "Location: {0}",
+    "Vorhandene Datei ersetzen? {0}": "Replace the existing file? {0}"
   },
   "fr": {
     "A4 quer, mittig falten. Beim beidseitigen Druck an der kurzen Kante wenden.": "A4 paysage, plié au milieu. Lors de l'impression recto verso, tournez sur le bord court.",
@@ -2883,7 +2894,18 @@
     "Nach einer neuen Programmversion suchen und die Aktualisierung vorbereiten.": "Rechercher une nouvelle version du programme et préparer la mise à jour.",
     "Den ausgewählten gespeicherten Ablauf öffnen.": "Ouvrir le processus enregistré sélectionné.",
     "Bereich: {0}": "Rubrique : {0}",
-    "Ganze Seite": "Page entière"
+    "Ganze Seite": "Page entière",
+    "Speicherplatz fehlt. Bitte Platz freigeben oder einen anderen Speicherort wählen.": "Espace insuffisant. Libérez de l’espace ou choisissez un autre emplacement.",
+    "Die Datei wird verwendet. Bitte in anderen Programmen schließen und erneut versuchen.": "Le fichier est utilisé. Fermez-le dans les autres programmes et réessayez.",
+    "Zugriff verweigert. Bitte Dateirechte prüfen oder einen anderen Speicherort wählen.": "Accès refusé. Vérifiez les droits du fichier ou choisissez un autre emplacement.",
+    "Datei oder Ordner fehlt. Bitte den Speicherort prüfen.": "Le fichier ou le dossier est introuvable. Vérifiez son emplacement.",
+    "Diese PDF ist leer oder beschädigt. Bitte eine andere Kopie öffnen.": "Ce PDF est vide ou endommagé. Ouvrez une autre copie.",
+    "Speichern fehlgeschlagen. Bitte einen anderen Speicherort versuchen.": "Échec de l’enregistrement. Essayez un autre emplacement.",
+    "Öffnen fehlgeschlagen. Bitte prüfen, ob die Datei eine lesbare PDF ist.": "Échec de l’ouverture. Vérifiez que le fichier est un PDF lisible.",
+    "Deine Bearbeitung bleibt geöffnet. Du kannst einen anderen Speicherort wählen.": "Votre document modifié reste ouvert. Vous pouvez choisir un autre emplacement.",
+    "Anderen Speicherort wählen": "Choisir un autre emplacement",
+    "Speicherort: {0}": "Emplacement : {0}",
+    "Vorhandene Datei ersetzen? {0}": "Remplacer le fichier existant ? {0}"
   },
   "es-ES": {
     "A4 quer, mittig falten. Beim beidseitigen Druck an der kurzen Kante wenden.": "A4 horizontal, plegado por la mitad. Al imprimir por ambas caras, gire por el borde corto.",
@@ -4326,7 +4348,18 @@
     "Nach einer neuen Programmversion suchen und die Aktualisierung vorbereiten.": "Buscar una nueva versión del programa y preparar la actualización.",
     "Den ausgewählten gespeicherten Ablauf öffnen.": "Abrir el flujo de trabajo guardado seleccionado.",
     "Bereich: {0}": "Sección: {0}",
-    "Ganze Seite": "Página completa"
+    "Ganze Seite": "Página completa",
+    "Speicherplatz fehlt. Bitte Platz freigeben oder einen anderen Speicherort wählen.": "No hay espacio suficiente. Libera espacio o elige otra ubicación.",
+    "Die Datei wird verwendet. Bitte in anderen Programmen schließen und erneut versuchen.": "El archivo está en uso. Ciérralo en otros programas e inténtalo de nuevo.",
+    "Zugriff verweigert. Bitte Dateirechte prüfen oder einen anderen Speicherort wählen.": "Acceso denegado. Comprueba los permisos del archivo o elige otra ubicación.",
+    "Datei oder Ordner fehlt. Bitte den Speicherort prüfen.": "No se encuentra el archivo o la carpeta. Comprueba su ubicación.",
+    "Diese PDF ist leer oder beschädigt. Bitte eine andere Kopie öffnen.": "Este PDF está vacío o dañado. Abre otra copia.",
+    "Speichern fehlgeschlagen. Bitte einen anderen Speicherort versuchen.": "No se pudo guardar. Prueba otra ubicación.",
+    "Öffnen fehlgeschlagen. Bitte prüfen, ob die Datei eine lesbare PDF ist.": "No se pudo abrir. Comprueba que el archivo sea un PDF legible.",
+    "Deine Bearbeitung bleibt geöffnet. Du kannst einen anderen Speicherort wählen.": "El documento editado permanece abierto. Puedes elegir otra ubicación.",
+    "Anderen Speicherort wählen": "Elegir otra ubicación",
+    "Speicherort: {0}": "Ubicación: {0}",
+    "Vorhandene Datei ersetzen? {0}": "¿Reemplazar el archivo existente? {0}"
   },
   "nl": {
     "A4 quer, mittig falten. Beim beidseitigen Druck an der kurzen Kante wenden.": "A4 liggend, vouw in het midden. Als u dubbelzijdig afdrukt, draai dan aan de korte kant.",
@@ -5769,7 +5802,18 @@
     "Nach einer neuen Programmversion suchen und die Aktualisierung vorbereiten.": "Naar een nieuwe programmaversie zoeken en de update voorbereiden.",
     "Den ausgewählten gespeicherten Ablauf öffnen.": "De geselecteerde opgeslagen workflow openen.",
     "Bereich: {0}": "Onderdeel: {0}",
-    "Ganze Seite": "Hele pagina"
+    "Ganze Seite": "Hele pagina",
+    "Speicherplatz fehlt. Bitte Platz freigeben oder einen anderen Speicherort wählen.": "Onvoldoende opslagruimte. Maak ruimte vrij of kies een andere locatie.",
+    "Die Datei wird verwendet. Bitte in anderen Programmen schließen und erneut versuchen.": "Het bestand is in gebruik. Sluit het in andere programma’s en probeer opnieuw.",
+    "Zugriff verweigert. Bitte Dateirechte prüfen oder einen anderen Speicherort wählen.": "Toegang geweigerd. Controleer de bestandsrechten of kies een andere locatie.",
+    "Datei oder Ordner fehlt. Bitte den Speicherort prüfen.": "Het bestand of de map ontbreekt. Controleer de locatie.",
+    "Diese PDF ist leer oder beschädigt. Bitte eine andere Kopie öffnen.": "Deze PDF is leeg of beschadigd. Open een andere kopie.",
+    "Speichern fehlgeschlagen. Bitte einen anderen Speicherort versuchen.": "Opslaan mislukt. Probeer een andere locatie.",
+    "Öffnen fehlgeschlagen. Bitte prüfen, ob die Datei eine lesbare PDF ist.": "Openen mislukt. Controleer of het bestand een leesbare PDF is.",
+    "Deine Bearbeitung bleibt geöffnet. Du kannst einen anderen Speicherort wählen.": "Je bewerkte document blijft open. Je kunt een andere locatie kiezen.",
+    "Anderen Speicherort wählen": "Andere locatie kiezen",
+    "Speicherort: {0}": "Locatie: {0}",
+    "Vorhandene Datei ersetzen? {0}": "Bestaand bestand vervangen? {0}"
   },
   "it": {
     "A4 quer, mittig falten. Beim beidseitigen Druck an der kurzen Kante wenden.": "A4 orizzontale, piega al centro. Quando si stampa su entrambi i lati, girare dal lato corto.",
@@ -7212,7 +7256,18 @@
     "Nach einer neuen Programmversion suchen und die Aktualisierung vorbereiten.": "Cercare una nuova versione del programma e preparare l’aggiornamento.",
     "Den ausgewählten gespeicherten Ablauf öffnen.": "Aprire il flusso di lavoro salvato selezionato.",
     "Bereich: {0}": "Sezione: {0}",
-    "Ganze Seite": "Pagina intera"
+    "Ganze Seite": "Pagina intera",
+    "Speicherplatz fehlt. Bitte Platz freigeben oder einen anderen Speicherort wählen.": "Spazio insufficiente. Libera spazio o scegli un’altra posizione.",
+    "Die Datei wird verwendet. Bitte in anderen Programmen schließen und erneut versuchen.": "Il file è in uso. Chiudilo negli altri programmi e riprova.",
+    "Zugriff verweigert. Bitte Dateirechte prüfen oder einen anderen Speicherort wählen.": "Accesso negato. Controlla i permessi del file o scegli un’altra posizione.",
+    "Datei oder Ordner fehlt. Bitte den Speicherort prüfen.": "Il file o la cartella non esiste. Controlla la posizione.",
+    "Diese PDF ist leer oder beschädigt. Bitte eine andere Kopie öffnen.": "Questo PDF è vuoto o danneggiato. Apri un’altra copia.",
+    "Speichern fehlgeschlagen. Bitte einen anderen Speicherort versuchen.": "Salvataggio non riuscito. Prova un’altra posizione.",
+    "Öffnen fehlgeschlagen. Bitte prüfen, ob die Datei eine lesbare PDF ist.": "Apertura non riuscita. Verifica che il file sia un PDF leggibile.",
+    "Deine Bearbeitung bleibt geöffnet. Du kannst einen anderen Speicherort wählen.": "Il documento modificato rimane aperto. Puoi scegliere un’altra posizione.",
+    "Anderen Speicherort wählen": "Scegli un’altra posizione",
+    "Speicherort: {0}": "Posizione: {0}",
+    "Vorhandene Datei ersetzen? {0}": "Sostituire il file esistente? {0}"
   },
   "pt-PT": {
     "A4 quer, mittig falten. Beim beidseitigen Druck an der kurzen Kante wenden.": "Paisagem A4, dobra-se ao meio. Ao imprimir em ambos os lados, vire na margem curta.",
@@ -8655,7 +8710,18 @@
     "Nach einer neuen Programmversion suchen und die Aktualisierung vorbereiten.": "Procurar uma nova versão do programa e preparar a atualização.",
     "Den ausgewählten gespeicherten Ablauf öffnen.": "Abrir o fluxo de trabalho guardado selecionado.",
     "Bereich: {0}": "Secção: {0}",
-    "Ganze Seite": "Página inteira"
+    "Ganze Seite": "Página inteira",
+    "Speicherplatz fehlt. Bitte Platz freigeben oder einen anderen Speicherort wählen.": "Espaço insuficiente. Liberta espaço ou escolhe outra localização.",
+    "Die Datei wird verwendet. Bitte in anderen Programmen schließen und erneut versuchen.": "O ficheiro está a ser utilizado. Fecha-o noutros programas e tenta novamente.",
+    "Zugriff verweigert. Bitte Dateirechte prüfen oder einen anderen Speicherort wählen.": "Acesso negado. Verifica as permissões do ficheiro ou escolhe outra localização.",
+    "Datei oder Ordner fehlt. Bitte den Speicherort prüfen.": "O ficheiro ou a pasta não existe. Verifica a localização.",
+    "Diese PDF ist leer oder beschädigt. Bitte eine andere Kopie öffnen.": "Este PDF está vazio ou danificado. Abre outra cópia.",
+    "Speichern fehlgeschlagen. Bitte einen anderen Speicherort versuchen.": "Não foi possível guardar. Tenta outra localização.",
+    "Öffnen fehlgeschlagen. Bitte prüfen, ob die Datei eine lesbare PDF ist.": "Não foi possível abrir. Verifica se o ficheiro é um PDF legível.",
+    "Deine Bearbeitung bleibt geöffnet. Du kannst einen anderen Speicherort wählen.": "O documento editado permanece aberto. Podes escolher outra localização.",
+    "Anderen Speicherort wählen": "Escolher outra localização",
+    "Speicherort: {0}": "Localização: {0}",
+    "Vorhandene Datei ersetzen? {0}": "Substituir o ficheiro existente? {0}"
   },
   "pl": {
     "A4 quer, mittig falten. Beim beidseitigen Druck an der kurzen Kante wenden.": "A4 poziomy, składany na środku. W przypadku drukowania po obu stronach obróć przy krótszej krawędzi.",
@@ -10098,7 +10164,18 @@
     "Nach einer neuen Programmversion suchen und die Aktualisierung vorbereiten.": "Sprawdź dostępność nowej wersji programu i przygotuj aktualizację.",
     "Den ausgewählten gespeicherten Ablauf öffnen.": "Otwórz wybrany zapisany proces.",
     "Bereich: {0}": "Sekcja: {0}",
-    "Ganze Seite": "Cała strona"
+    "Ganze Seite": "Cała strona",
+    "Speicherplatz fehlt. Bitte Platz freigeben oder einen anderen Speicherort wählen.": "Brak miejsca. Zwolnij miejsce lub wybierz inną lokalizację.",
+    "Die Datei wird verwendet. Bitte in anderen Programmen schließen und erneut versuchen.": "Plik jest używany. Zamknij go w innych programach i spróbuj ponownie.",
+    "Zugriff verweigert. Bitte Dateirechte prüfen oder einen anderen Speicherort wählen.": "Odmowa dostępu. Sprawdź uprawnienia pliku lub wybierz inną lokalizację.",
+    "Datei oder Ordner fehlt. Bitte den Speicherort prüfen.": "Brak pliku lub folderu. Sprawdź lokalizację.",
+    "Diese PDF ist leer oder beschädigt. Bitte eine andere Kopie öffnen.": "Ten PDF jest pusty lub uszkodzony. Otwórz inną kopię.",
+    "Speichern fehlgeschlagen. Bitte einen anderen Speicherort versuchen.": "Nie udało się zapisać. Spróbuj innej lokalizacji.",
+    "Öffnen fehlgeschlagen. Bitte prüfen, ob die Datei eine lesbare PDF ist.": "Nie udało się otworzyć. Sprawdź, czy plik jest czytelnym dokumentem PDF.",
+    "Deine Bearbeitung bleibt geöffnet. Du kannst einen anderen Speicherort wählen.": "Edytowany dokument pozostaje otwarty. Możesz wybrać inną lokalizację.",
+    "Anderen Speicherort wählen": "Wybierz inną lokalizację",
+    "Speicherort: {0}": "Lokalizacja: {0}",
+    "Vorhandene Datei ersetzen? {0}": "Zastąpić istniejący plik? {0}"
   },
   "cs": {
     "A4 quer, mittig falten. Beim beidseitigen Druck an der kurzen Kante wenden.": "A4 na šířku, přeložení uprostřed. Při tisku na obě strany otočte na kratší straně.",
@@ -11541,7 +11618,18 @@
     "Nach einer neuen Programmversion suchen und die Aktualisierung vorbereiten.": "Vyhledat novou verzi programu a připravit aktualizaci.",
     "Den ausgewählten gespeicherten Ablauf öffnen.": "Otevřít vybraný uložený postup.",
     "Bereich: {0}": "Sekce: {0}",
-    "Ganze Seite": "Celá stránka"
+    "Ganze Seite": "Celá stránka",
+    "Speicherplatz fehlt. Bitte Platz freigeben oder einen anderen Speicherort wählen.": "Nedostatek místa. Uvolněte místo nebo vyberte jiné umístění.",
+    "Die Datei wird verwendet. Bitte in anderen Programmen schließen und erneut versuchen.": "Soubor se používá. Zavřete ho v ostatních programech a zkuste to znovu.",
+    "Zugriff verweigert. Bitte Dateirechte prüfen oder einen anderen Speicherort wählen.": "Přístup odepřen. Zkontrolujte oprávnění souboru nebo vyberte jiné umístění.",
+    "Datei oder Ordner fehlt. Bitte den Speicherort prüfen.": "Soubor nebo složka chybí. Zkontrolujte umístění.",
+    "Diese PDF ist leer oder beschädigt. Bitte eine andere Kopie öffnen.": "Toto PDF je prázdné nebo poškozené. Otevřete jinou kopii.",
+    "Speichern fehlgeschlagen. Bitte einen anderen Speicherort versuchen.": "Uložení se nezdařilo. Zkuste jiné umístění.",
+    "Öffnen fehlgeschlagen. Bitte prüfen, ob die Datei eine lesbare PDF ist.": "Otevření se nezdařilo. Zkontrolujte, zda jde o čitelný soubor PDF.",
+    "Deine Bearbeitung bleibt geöffnet. Du kannst einen anderen Speicherort wählen.": "Upravovaný dokument zůstává otevřený. Můžete vybrat jiné umístění.",
+    "Anderen Speicherort wählen": "Vybrat jiné umístění",
+    "Speicherort: {0}": "Umístění: {0}",
+    "Vorhandene Datei ersetzen? {0}": "Nahradit existující soubor? {0}"
   },
   "da": {
     "A4 quer, mittig falten. Beim beidseitigen Druck an der kurzen Kante wenden.": "A4 landskab, fold på midten. Når du udskriver på begge sider, skal du dreje ved den korte kant.",
@@ -12984,7 +13072,18 @@
     "Nach einer neuen Programmversion suchen und die Aktualisierung vorbereiten.": "Søg efter en ny programversion, og forbered opdateringen.",
     "Den ausgewählten gespeicherten Ablauf öffnen.": "Åbn den valgte gemte arbejdsgang.",
     "Bereich: {0}": "Område: {0}",
-    "Ganze Seite": "Hele siden"
+    "Ganze Seite": "Hele siden",
+    "Speicherplatz fehlt. Bitte Platz freigeben oder einen anderen Speicherort wählen.": "Der er ikke nok plads. Frigør plads, eller vælg en anden placering.",
+    "Die Datei wird verwendet. Bitte in anderen Programmen schließen und erneut versuchen.": "Filen er i brug. Luk den i andre programmer, og prøv igen.",
+    "Zugriff verweigert. Bitte Dateirechte prüfen oder einen anderen Speicherort wählen.": "Adgang nægtet. Kontrollér filrettighederne, eller vælg en anden placering.",
+    "Datei oder Ordner fehlt. Bitte den Speicherort prüfen.": "Filen eller mappen mangler. Kontrollér placeringen.",
+    "Diese PDF ist leer oder beschädigt. Bitte eine andere Kopie öffnen.": "Denne PDF er tom eller beskadiget. Åbn en anden kopi.",
+    "Speichern fehlgeschlagen. Bitte einen anderen Speicherort versuchen.": "Filen kunne ikke gemmes. Prøv en anden placering.",
+    "Öffnen fehlgeschlagen. Bitte prüfen, ob die Datei eine lesbare PDF ist.": "Filen kunne ikke åbnes. Kontrollér, at den er en læsbar PDF.",
+    "Deine Bearbeitung bleibt geöffnet. Du kannst einen anderen Speicherort wählen.": "Dit redigerede dokument forbliver åbent. Du kan vælge en anden placering.",
+    "Anderen Speicherort wählen": "Vælg en anden placering",
+    "Speicherort: {0}": "Placering: {0}",
+    "Vorhandene Datei ersetzen? {0}": "Erstat den eksisterende fil? {0}"
   },
   "sv-SE": {
     "A4 quer, mittig falten. Beim beidseitigen Druck an der kurzen Kante wenden.": "A4 liggande, vik på mitten. Vid utskrift på båda sidor, vänd på kortsidan.",
@@ -14427,7 +14526,18 @@
     "Nach einer neuen Programmversion suchen und die Aktualisierung vorbereiten.": "Sök efter en ny programversion och förbered uppdateringen.",
     "Den ausgewählten gespeicherten Ablauf öffnen.": "Öppna det valda sparade arbetsflödet.",
     "Bereich: {0}": "Avsnitt: {0}",
-    "Ganze Seite": "Hela sidan"
+    "Ganze Seite": "Hela sidan",
+    "Speicherplatz fehlt. Bitte Platz freigeben oder einen anderen Speicherort wählen.": "Otillräckligt lagringsutrymme. Frigör utrymme eller välj en annan plats.",
+    "Die Datei wird verwendet. Bitte in anderen Programmen schließen und erneut versuchen.": "Filen används. Stäng den i andra program och försök igen.",
+    "Zugriff verweigert. Bitte Dateirechte prüfen oder einen anderen Speicherort wählen.": "Åtkomst nekad. Kontrollera filbehörigheterna eller välj en annan plats.",
+    "Datei oder Ordner fehlt. Bitte den Speicherort prüfen.": "Filen eller mappen saknas. Kontrollera platsen.",
+    "Diese PDF ist leer oder beschädigt. Bitte eine andere Kopie öffnen.": "Denna PDF är tom eller skadad. Öppna en annan kopia.",
+    "Speichern fehlgeschlagen. Bitte einen anderen Speicherort versuchen.": "Det gick inte att spara. Försök med en annan plats.",
+    "Öffnen fehlgeschlagen. Bitte prüfen, ob die Datei eine lesbare PDF ist.": "Det gick inte att öppna. Kontrollera att filen är en läsbar PDF.",
+    "Deine Bearbeitung bleibt geöffnet. Du kannst einen anderen Speicherort wählen.": "Ditt redigerade dokument förblir öppet. Du kan välja en annan plats.",
+    "Anderen Speicherort wählen": "Välj en annan plats",
+    "Speicherort: {0}": "Plats: {0}",
+    "Vorhandene Datei ersetzen? {0}": "Ersätta den befintliga filen? {0}"
   },
   "nb-NO": {
     "A4 quer, mittig falten. Beim beidseitigen Druck an der kurzen Kante wenden.": "A4 liggende, brett på midten. Når du skriver ut på begge sider, snu på kortsiden.",
@@ -15870,7 +15980,18 @@
     "Nach einer neuen Programmversion suchen und die Aktualisierung vorbereiten.": "Se etter en ny programversjon og klargjør oppdateringen.",
     "Den ausgewählten gespeicherten Ablauf öffnen.": "Åpne den valgte lagrede arbeidsflyten.",
     "Bereich: {0}": "Område: {0}",
-    "Ganze Seite": "Hele siden"
+    "Ganze Seite": "Hele siden",
+    "Speicherplatz fehlt. Bitte Platz freigeben oder einen anderen Speicherort wählen.": "Ikke nok lagringsplass. Frigjør plass eller velg et annet sted.",
+    "Die Datei wird verwendet. Bitte in anderen Programmen schließen und erneut versuchen.": "Filen er i bruk. Lukk den i andre programmer og prøv igjen.",
+    "Zugriff verweigert. Bitte Dateirechte prüfen oder einen anderen Speicherort wählen.": "Tilgang nektet. Kontroller filrettighetene eller velg et annet sted.",
+    "Datei oder Ordner fehlt. Bitte den Speicherort prüfen.": "Filen eller mappen mangler. Kontroller plasseringen.",
+    "Diese PDF ist leer oder beschädigt. Bitte eine andere Kopie öffnen.": "Denne PDF-en er tom eller skadet. Åpne en annen kopi.",
+    "Speichern fehlgeschlagen. Bitte einen anderen Speicherort versuchen.": "Kunne ikke lagre. Prøv et annet sted.",
+    "Öffnen fehlgeschlagen. Bitte prüfen, ob die Datei eine lesbare PDF ist.": "Kunne ikke åpne. Kontroller at filen er en lesbar PDF.",
+    "Deine Bearbeitung bleibt geöffnet. Du kannst einen anderen Speicherort wählen.": "Det redigerte dokumentet forblir åpent. Du kan velge et annet sted.",
+    "Anderen Speicherort wählen": "Velg et annet sted",
+    "Speicherort: {0}": "Plassering: {0}",
+    "Vorhandene Datei ersetzen? {0}": "Erstatte den eksisterende filen? {0}"
   },
   "fi": {
     "A4 quer, mittig falten. Beim beidseitigen Druck an der kurzen Kante wenden.": "A4 vaaka, taita keskellä. Kun tulostat molemmille puolille, käännä lyhyestä reunasta.",
@@ -17313,7 +17434,18 @@
     "Nach einer neuen Programmversion suchen und die Aktualisierung vorbereiten.": "Etsi uusi ohjelmaversio ja valmistele päivitys.",
     "Den ausgewählten gespeicherten Ablauf öffnen.": "Avaa valittu tallennettu työnkulku.",
     "Bereich: {0}": "Osio: {0}",
-    "Ganze Seite": "Koko sivu"
+    "Ganze Seite": "Koko sivu",
+    "Speicherplatz fehlt. Bitte Platz freigeben oder einen anderen Speicherort wählen.": "Tallennustila ei riitä. Vapauta tilaa tai valitse toinen sijainti.",
+    "Die Datei wird verwendet. Bitte in anderen Programmen schließen und erneut versuchen.": "Tiedosto on käytössä. Sulje se muissa ohjelmissa ja yritä uudelleen.",
+    "Zugriff verweigert. Bitte Dateirechte prüfen oder einen anderen Speicherort wählen.": "Käyttö estetty. Tarkista tiedoston käyttöoikeudet tai valitse toinen sijainti.",
+    "Datei oder Ordner fehlt. Bitte den Speicherort prüfen.": "Tiedosto tai kansio puuttuu. Tarkista sijainti.",
+    "Diese PDF ist leer oder beschädigt. Bitte eine andere Kopie öffnen.": "Tämä PDF on tyhjä tai vioittunut. Avaa toinen kopio.",
+    "Speichern fehlgeschlagen. Bitte einen anderen Speicherort versuchen.": "Tallennus epäonnistui. Kokeile toista sijaintia.",
+    "Öffnen fehlgeschlagen. Bitte prüfen, ob die Datei eine lesbare PDF ist.": "Avaaminen epäonnistui. Tarkista, että tiedosto on luettava PDF.",
+    "Deine Bearbeitung bleibt geöffnet. Du kannst einen anderen Speicherort wählen.": "Muokattu asiakirja pysyy avoinna. Voit valita toisen sijainnin.",
+    "Anderen Speicherort wählen": "Valitse toinen sijainti",
+    "Speicherort: {0}": "Sijainti: {0}",
+    "Vorhandene Datei ersetzen? {0}": "Korvataanko olemassa oleva tiedosto? {0}"
   },
   "tr": {
     "A4 quer, mittig falten. Beim beidseitigen Druck an der kurzen Kante wenden.": "A4 yatay, ortadan katlayın. Her iki tarafa yazdırırken kısa kenardan çevirin.",
@@ -18756,7 +18888,18 @@
     "Nach einer neuen Programmversion suchen und die Aktualisierung vorbereiten.": "Programın yeni sürümünü arayın ve güncellemeyi hazırlayın.",
     "Den ausgewählten gespeicherten Ablauf öffnen.": "Seçili kayıtlı iş akışını açın.",
     "Bereich: {0}": "Bölüm: {0}",
-    "Ganze Seite": "Tüm sayfa"
+    "Ganze Seite": "Tüm sayfa",
+    "Speicherplatz fehlt. Bitte Platz freigeben oder einen anderen Speicherort wählen.": "Yeterli depolama alanı yok. Yer açın veya başka bir konum seçin.",
+    "Die Datei wird verwendet. Bitte in anderen Programmen schließen und erneut versuchen.": "Dosya kullanımda. Diğer programlarda kapatıp tekrar deneyin.",
+    "Zugriff verweigert. Bitte Dateirechte prüfen oder einen anderen Speicherort wählen.": "Erişim reddedildi. Dosya izinlerini kontrol edin veya başka bir konum seçin.",
+    "Datei oder Ordner fehlt. Bitte den Speicherort prüfen.": "Dosya veya klasör bulunamadı. Konumu kontrol edin.",
+    "Diese PDF ist leer oder beschädigt. Bitte eine andere Kopie öffnen.": "Bu PDF boş veya hasarlı. Başka bir kopya açın.",
+    "Speichern fehlgeschlagen. Bitte einen anderen Speicherort versuchen.": "Kaydedilemedi. Başka bir konum deneyin.",
+    "Öffnen fehlgeschlagen. Bitte prüfen, ob die Datei eine lesbare PDF ist.": "Açılamadı. Dosyanın okunabilir bir PDF olduğunu kontrol edin.",
+    "Deine Bearbeitung bleibt geöffnet. Du kannst einen anderen Speicherort wählen.": "Düzenlediğiniz belge açık kalır. Başka bir konum seçebilirsiniz.",
+    "Anderen Speicherort wählen": "Başka bir konum seç",
+    "Speicherort: {0}": "Konum: {0}",
+    "Vorhandene Datei ersetzen? {0}": "Mevcut dosya değiştirilsin mi? {0}"
   },
   "uk": {
     "A4 quer, mittig falten. Beim beidseitigen Druck an der kurzen Kante wenden.": "А4 альбомна, згин посередині. Друкуючи з обох сторін, повертайте коротким краєм.",
@@ -20199,7 +20342,18 @@
     "Nach einer neuen Programmversion suchen und die Aktualisierung vorbereiten.": "Знайти нову версію програми та підготувати оновлення.",
     "Den ausgewählten gespeicherten Ablauf öffnen.": "Відкрити вибраний збережений процес.",
     "Bereich: {0}": "Розділ: {0}",
-    "Ganze Seite": "Уся сторінка"
+    "Ganze Seite": "Уся сторінка",
+    "Speicherplatz fehlt. Bitte Platz freigeben oder einen anderen Speicherort wählen.": "Недостатньо місця. Звільніть місце або виберіть інше розташування.",
+    "Die Datei wird verwendet. Bitte in anderen Programmen schließen und erneut versuchen.": "Файл використовується. Закрийте його в інших програмах і спробуйте ще раз.",
+    "Zugriff verweigert. Bitte Dateirechte prüfen oder einen anderen Speicherort wählen.": "Доступ заборонено. Перевірте права файлу або виберіть інше розташування.",
+    "Datei oder Ordner fehlt. Bitte den Speicherort prüfen.": "Файл або папка відсутні. Перевірте розташування.",
+    "Diese PDF ist leer oder beschädigt. Bitte eine andere Kopie öffnen.": "Цей PDF порожній або пошкоджений. Відкрийте іншу копію.",
+    "Speichern fehlgeschlagen. Bitte einen anderen Speicherort versuchen.": "Не вдалося зберегти. Спробуйте інше розташування.",
+    "Öffnen fehlgeschlagen. Bitte prüfen, ob die Datei eine lesbare PDF ist.": "Не вдалося відкрити. Перевірте, чи файл є читабельним PDF.",
+    "Deine Bearbeitung bleibt geöffnet. Du kannst einen anderen Speicherort wählen.": "Відредагований документ залишається відкритим. Можна вибрати інше розташування.",
+    "Anderen Speicherort wählen": "Вибрати інше розташування",
+    "Speicherort: {0}": "Розташування: {0}",
+    "Vorhandene Datei ersetzen? {0}": "Замінити наявний файл? {0}"
   },
   "el": {
     "A4 quer, mittig falten. Beim beidseitigen Druck an der kurzen Kante wenden.": "Τοπίο Α4, διπλώστε στη μέση. Όταν εκτυπώνετε και στις δύο όψεις, περιστρέψτε τη στη μικρή πλευρά.",
@@ -21642,7 +21796,18 @@
     "Nach einer neuen Programmversion suchen und die Aktualisierung vorbereiten.": "Αναζήτηση νέας έκδοσης και προετοιμασία ενημέρωσης.",
     "Den ausgewählten gespeicherten Ablauf öffnen.": "Άνοιγμα της επιλεγμένης αποθηκευμένης ροής εργασίας.",
     "Bereich: {0}": "Ενότητα: {0}",
-    "Ganze Seite": "Ολόκληρη σελίδα"
+    "Ganze Seite": "Ολόκληρη σελίδα",
+    "Speicherplatz fehlt. Bitte Platz freigeben oder einen anderen Speicherort wählen.": "Δεν υπάρχει αρκετός χώρος. Ελευθερώστε χώρο ή επιλέξτε άλλη θέση.",
+    "Die Datei wird verwendet. Bitte in anderen Programmen schließen und erneut versuchen.": "Το αρχείο χρησιμοποιείται. Κλείστε το σε άλλα προγράμματα και δοκιμάστε ξανά.",
+    "Zugriff verweigert. Bitte Dateirechte prüfen oder einen anderen Speicherort wählen.": "Δεν επιτρέπεται η πρόσβαση. Ελέγξτε τα δικαιώματα του αρχείου ή επιλέξτε άλλη θέση.",
+    "Datei oder Ordner fehlt. Bitte den Speicherort prüfen.": "Το αρχείο ή ο φάκελος λείπει. Ελέγξτε τη θέση.",
+    "Diese PDF ist leer oder beschädigt. Bitte eine andere Kopie öffnen.": "Αυτό το PDF είναι κενό ή κατεστραμμένο. Ανοίξτε άλλο αντίγραφο.",
+    "Speichern fehlgeschlagen. Bitte einen anderen Speicherort versuchen.": "Η αποθήκευση απέτυχε. Δοκιμάστε άλλη θέση.",
+    "Öffnen fehlgeschlagen. Bitte prüfen, ob die Datei eine lesbare PDF ist.": "Το άνοιγμα απέτυχε. Ελέγξτε ότι το αρχείο είναι αναγνώσιμο PDF.",
+    "Deine Bearbeitung bleibt geöffnet. Du kannst einen anderen Speicherort wählen.": "Το επεξεργασμένο έγγραφο παραμένει ανοιχτό. Μπορείτε να επιλέξετε άλλη θέση.",
+    "Anderen Speicherort wählen": "Επιλογή άλλης θέσης",
+    "Speicherort: {0}": "Θέση: {0}",
+    "Vorhandene Datei ersetzen? {0}": "Αντικατάσταση υπάρχοντος αρχείου; {0}"
   },
   "ja": {
     "A4 quer, mittig falten. Beim beidseitigen Druck an der kurzen Kante wenden.": "A4横、真ん中で折ります。両面に印刷する場合は短辺を回転させてください。",
@@ -23085,7 +23250,18 @@
     "Nach einer neuen Programmversion suchen und die Aktualisierung vorbereiten.": "プログラムの新しいバージョンを確認し、更新を準備します。",
     "Den ausgewählten gespeicherten Ablauf öffnen.": "選択した保存済みの処理手順を開きます。",
     "Bereich: {0}": "分類：{0}",
-    "Ganze Seite": "ページ全体"
+    "Ganze Seite": "ページ全体",
+    "Speicherplatz fehlt. Bitte Platz freigeben oder einen anderen Speicherort wählen.": "空き容量が不足しています。容量を空けるか、別の保存先を選んでください。",
+    "Die Datei wird verwendet. Bitte in anderen Programmen schließen und erneut versuchen.": "ファイルは使用中です。他のプログラムで閉じてから、もう一度お試しください。",
+    "Zugriff verweigert. Bitte Dateirechte prüfen oder einen anderen Speicherort wählen.": "アクセスが拒否されました。ファイルの権限を確認するか、別の保存先を選んでください。",
+    "Datei oder Ordner fehlt. Bitte den Speicherort prüfen.": "ファイルまたはフォルダーが見つかりません。場所を確認してください。",
+    "Diese PDF ist leer oder beschädigt. Bitte eine andere Kopie öffnen.": "このPDFは空か、破損しています。別のコピーを開いてください。",
+    "Speichern fehlgeschlagen. Bitte einen anderen Speicherort versuchen.": "保存できませんでした。別の保存先をお試しください。",
+    "Öffnen fehlgeschlagen. Bitte prüfen, ob die Datei eine lesbare PDF ist.": "開けませんでした。読み取り可能なPDFファイルか確認してください。",
+    "Deine Bearbeitung bleibt geöffnet. Du kannst einen anderen Speicherort wählen.": "編集中の文書は開いたままです。別の保存先を選べます。",
+    "Anderen Speicherort wählen": "別の保存先を選ぶ",
+    "Speicherort: {0}": "保存先: {0}",
+    "Vorhandene Datei ersetzen? {0}": "既存のファイルを置き換えますか？ {0}"
   },
   "ko": {
     "A4 quer, mittig falten. Beim beidseitigen Druck an der kurzen Kante wenden.": "A4 가로로 가운데를 접습니다. 양면에 인쇄하는 경우 짧은 가장자리를 뒤집으십시오.",
@@ -24528,7 +24704,18 @@
     "Nach einer neuen Programmversion suchen und die Aktualisierung vorbereiten.": "프로그램의 새 버전을 확인하고 업데이트를 준비합니다.",
     "Den ausgewählten gespeicherten Ablauf öffnen.": "선택한 저장된 작업 흐름을 엽니다.",
     "Bereich: {0}": "분류: {0}",
-    "Ganze Seite": "전체 페이지"
+    "Ganze Seite": "전체 페이지",
+    "Speicherplatz fehlt. Bitte Platz freigeben oder einen anderen Speicherort wählen.": "저장 공간이 부족합니다. 공간을 확보하거나 다른 위치를 선택하세요.",
+    "Die Datei wird verwendet. Bitte in anderen Programmen schließen und erneut versuchen.": "파일이 사용 중입니다. 다른 프로그램에서 닫고 다시 시도하세요.",
+    "Zugriff verweigert. Bitte Dateirechte prüfen oder einen anderen Speicherort wählen.": "접근이 거부되었습니다. 파일 권한을 확인하거나 다른 위치를 선택하세요.",
+    "Datei oder Ordner fehlt. Bitte den Speicherort prüfen.": "파일 또는 폴더가 없습니다. 위치를 확인하세요.",
+    "Diese PDF ist leer oder beschädigt. Bitte eine andere Kopie öffnen.": "이 PDF는 비어 있거나 손상되었습니다. 다른 사본을 여세요.",
+    "Speichern fehlgeschlagen. Bitte einen anderen Speicherort versuchen.": "저장하지 못했습니다. 다른 위치를 시도하세요.",
+    "Öffnen fehlgeschlagen. Bitte prüfen, ob die Datei eine lesbare PDF ist.": "열지 못했습니다. 읽을 수 있는 PDF 파일인지 확인하세요.",
+    "Deine Bearbeitung bleibt geöffnet. Du kannst einen anderen Speicherort wählen.": "편집한 문서는 열린 상태로 유지됩니다. 다른 위치를 선택할 수 있습니다.",
+    "Anderen Speicherort wählen": "다른 위치 선택",
+    "Speicherort: {0}": "저장 위치: {0}",
+    "Vorhandene Datei ersetzen? {0}": "기존 파일을 바꾸시겠습니까? {0}"
   },
   "ar": {
     "A4 quer, mittig falten. Beim beidseitigen Druck an der kurzen Kante wenden.": "منظر طبيعي مقاس A4، مطوي من المنتصف. عند الطباعة على كلا الجانبين، قم بالتدوير عند الحافة القصيرة.",
@@ -25971,7 +26158,18 @@
     "Nach einer neuen Programmversion suchen und die Aktualisierung vorbereiten.": "البحث عن إصدار جديد للبرنامج وتجهيز التحديث.",
     "Den ausgewählten gespeicherten Ablauf öffnen.": "فتح سير العمل المحفوظ المحدد.",
     "Bereich: {0}": "القسم: {0}",
-    "Ganze Seite": "الصفحة كاملة"
+    "Ganze Seite": "الصفحة كاملة",
+    "Speicherplatz fehlt. Bitte Platz freigeben oder einen anderen Speicherort wählen.": "مساحة التخزين غير كافية. حرّر مساحة أو اختر موقعًا آخر.",
+    "Die Datei wird verwendet. Bitte in anderen Programmen schließen und erneut versuchen.": "الملف قيد الاستخدام. أغلقه في البرامج الأخرى وحاول مجددًا.",
+    "Zugriff verweigert. Bitte Dateirechte prüfen oder einen anderen Speicherort wählen.": "تم رفض الوصول. تحقق من أذونات الملف أو اختر موقعًا آخر.",
+    "Datei oder Ordner fehlt. Bitte den Speicherort prüfen.": "الملف أو المجلد غير موجود. تحقق من الموقع.",
+    "Diese PDF ist leer oder beschädigt. Bitte eine andere Kopie öffnen.": "ملف PDF هذا فارغ أو تالف. افتح نسخة أخرى.",
+    "Speichern fehlgeschlagen. Bitte einen anderen Speicherort versuchen.": "تعذّر الحفظ. جرّب موقعًا آخر.",
+    "Öffnen fehlgeschlagen. Bitte prüfen, ob die Datei eine lesbare PDF ist.": "تعذّر الفتح. تحقق من أن الملف هو PDF قابل للقراءة.",
+    "Deine Bearbeitung bleibt geöffnet. Du kannst einen anderen Speicherort wählen.": "يبقى المستند المعدّل مفتوحًا. يمكنك اختيار موقع آخر.",
+    "Anderen Speicherort wählen": "اختيار موقع آخر",
+    "Speicherort: {0}": "الموقع: {0}",
+    "Vorhandene Datei ersetzen? {0}": "هل تريد استبدال الملف الموجود؟ {0}"
   },
   "he": {
     "A4 quer, mittig falten. Beim beidseitigen Druck an der kurzen Kante wenden.": "A4 לרוחב, קיפול באמצע. בעת הדפסה על שני הצדדים, הפוך בקצה הקצר.",
@@ -27414,6 +27612,17 @@
     "Nach einer neuen Programmversion suchen und die Aktualisierung vorbereiten.": "בדיקת גרסה חדשה של התוכנית והכנת העדכון.",
     "Den ausgewählten gespeicherten Ablauf öffnen.": "פתיחת תהליך העבודה השמור שנבחר.",
     "Bereich: {0}": "קטגוריה: {0}",
-    "Ganze Seite": "עמוד שלם"
+    "Ganze Seite": "עמוד שלם",
+    "Speicherplatz fehlt. Bitte Platz freigeben oder einen anderen Speicherort wählen.": "אין מספיק מקום אחסון. יש לפנות מקום או לבחור מיקום אחר.",
+    "Die Datei wird verwendet. Bitte in anderen Programmen schließen und erneut versuchen.": "הקובץ נמצא בשימוש. יש לסגור אותו בתוכנות אחרות ולנסות שוב.",
+    "Zugriff verweigert. Bitte Dateirechte prüfen oder einen anderen Speicherort wählen.": "הגישה נדחתה. יש לבדוק את הרשאות הקובץ או לבחור מיקום אחר.",
+    "Datei oder Ordner fehlt. Bitte den Speicherort prüfen.": "הקובץ או התיקייה חסרים. יש לבדוק את המיקום.",
+    "Diese PDF ist leer oder beschädigt. Bitte eine andere Kopie öffnen.": "קובץ PDF זה ריק או פגום. יש לפתוח עותק אחר.",
+    "Speichern fehlgeschlagen. Bitte einen anderen Speicherort versuchen.": "השמירה נכשלה. יש לנסות מיקום אחר.",
+    "Öffnen fehlgeschlagen. Bitte prüfen, ob die Datei eine lesbare PDF ist.": "הפתיחה נכשלה. יש לבדוק שהקובץ הוא PDF שניתן לקרוא.",
+    "Deine Bearbeitung bleibt geöffnet. Du kannst einen anderen Speicherort wählen.": "המסמך הערוך נשאר פתוח. אפשר לבחור מיקום אחר.",
+    "Anderen Speicherort wählen": "בחירת מיקום אחר",
+    "Speicherort: {0}": "מיקום: {0}",
+    "Vorhandene Datei ersetzen? {0}": "להחליף את הקובץ הקיים? {0}"
   }
 }

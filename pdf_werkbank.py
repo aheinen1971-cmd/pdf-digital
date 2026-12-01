@@ -1,6 +1,7 @@
 # SPDX-License-Identifier: AGPL-3.0-only
 from ocr_languages import LANGUAGES as OCR_LANGUAGES, choices as ocr_choices, valid_language, require_data
 import hashlib
+import errno
 import html
 import json
 import os
@@ -193,6 +194,27 @@ def pixmap(page, scale, annotations=True):
     data = page.get_pixmap(matrix=pdf.Matrix(scale, scale), alpha=False, annots=annotations)
     image = QImage(data.samples, data.width, data.height, data.stride, QImage.Format.Format_RGB888)
     return QPixmap.fromImage(image)
+
+
+def file_error_message(exc, saving=False):
+    # Password/permission policy messages are already translated; do not confuse
+    # a PDF password with operating-system write permissions.
+    if str(exc) in ("Für diese PDF ist das richtige Passwort erforderlich.",
+                    "Diese PDF beschränkt das Bearbeiten. Bitte das Eigentümerpasswort verwenden."):
+        return str(exc)
+    code = getattr(exc, 'errno', None)
+    win = getattr(exc, 'winerror', None)
+    if code == errno.ENOSPC or win == 112:
+        return "Speicherplatz fehlt. Bitte Platz freigeben oder einen anderen Speicherort wählen."
+    if win in (32, 33):
+        return "Die Datei wird verwendet. Bitte in anderen Programmen schließen und erneut versuchen."
+    if code in (errno.EACCES, errno.EPERM, errno.EROFS) or win == 5:
+        return "Zugriff verweigert. Bitte Dateirechte prüfen oder einen anderen Speicherort wählen."
+    if isinstance(exc, (FileNotFoundError, pdf.FileNotFoundError)) or code == errno.ENOENT or win in (2, 3):
+        return "Datei oder Ordner fehlt. Bitte den Speicherort prüfen."
+    if not saving and isinstance(exc, (pdf.FileDataError, pdf.EmptyFileError)):
+        return "Diese PDF ist leer oder beschädigt. Bitte eine andere Kopie öffnen."
+    return "Speichern fehlgeschlagen. Bitte einen anderen Speicherort versuchen." if saving else "Öffnen fehlgeschlagen. Bitte prüfen, ob die Datei eine lesbare PDF ist."
 
 
 def save_copy(doc, target, password=None, **options):
@@ -1872,6 +1894,22 @@ class Window(QMainWindow):
     def error(self, exc):
         QMessageBox.warning(self, APP_TITLE, self.ui(str(exc)))
 
+    def file_error(self, exc, saving=False):
+        box = QMessageBox(self)
+        box.setWindowTitle(APP_TITLE)
+        box.setIcon(QMessageBox.Icon.Warning)
+        box.setTextFormat(Qt.TextFormat.PlainText)
+        box.setText(self.ui(file_error_message(exc, saving)))
+        box.setLayoutDirection(self.layoutDirection())
+        retry = None
+        if saving:
+            box.setInformativeText(self.ui("Deine Bearbeitung bleibt geöffnet. Du kannst einen anderen Speicherort wählen."))
+            retry = box.addButton(self.ui("Anderen Speicherort wählen"), QMessageBox.ButtonRole.AcceptRole)
+        close = box.addButton(self.ui("Schließen"), QMessageBox.ButtonRole.RejectRole)
+        box.setDefaultButton(close)
+        box.exec()
+        return retry is not None and box.clickedButton() is retry
+
     def update_ribbon(self, index):
         while self.ribbon.count():
             item = self.ribbon.takeAt(0)
@@ -1904,7 +1942,8 @@ class Window(QMainWindow):
     def offer_saved_result(self, path, description=""):
         self.result_path = Path(path).resolve()
         text = self.ui_format('Kopie gespeichert: {0}', self.result_path.name)
-        self.result_label.setText(text + ("\n" + description if description else ""))
+        self.result_label.setText(text + "\n" + self.ui_format("Speicherort: {0}", str(self.result_path.parent))
+                                  + ("\n" + description if description else ""))
         self.result_label.setToolTip(str(self.result_path))
         self.result_bar.show()
 
@@ -1956,6 +1995,10 @@ class Window(QMainWindow):
 
     def open_path(self, path, snapshot=None, page=0):
         try:
+            if snapshot is None:
+                # Preserve native OS error numbers before the PDF library wraps them.
+                with open(path, 'rb'):
+                    pass
             with (pdf.open(stream=snapshot, filetype="pdf") if snapshot is not None else pdf.open(path)) as probe:
                 password = None
                 if probe.needs_pass:
@@ -1964,7 +2007,7 @@ class Window(QMainWindow):
                         return
             session = Session(path, password, snapshot)
         except Exception as exc:
-            self.error(exc)
+            self.file_error(exc)
             return
         session.page = max(0, min(page, len(session.doc) - 1))
         session.changed = snapshot is not None
@@ -10606,19 +10649,37 @@ class Window(QMainWindow):
             self.error(self.ui('Prüfstand konnte nicht gelesen oder gespeichert werden.'))
             return False
         suggested = session.path.with_stem(session.path.stem + " - bearbeitet")
-        target, _ = QFileDialog.getSaveFileName(self, self.ui("PDF-Kopie speichern"), str(suggested), "PDF-Dateien (*.pdf)")
-        if not target:
-            return False
-        if not target.lower().endswith(".pdf"):
-            target += ".pdf"
-        if Path(target).resolve() == session.path.resolve():
-            self.error(self.ui("Bitte für die Kopie einen anderen Dateinamen wählen."))
-            return False
-        try:
-            save_copy(session.doc, target, password=session.password, encryption=pdf.PDF_ENCRYPT_KEEP)
-        except Exception as exc:
-            self.error(exc)
-            return False
+        while True:
+            target, _ = QFileDialog.getSaveFileName(self, self.ui("PDF-Kopie speichern"), str(suggested), "PDF-Dateien (*.pdf)",
+                                                   options=QFileDialog.Option.DontConfirmOverwrite)
+            if not target:
+                return False
+            if not target.lower().endswith(".pdf"):
+                target += ".pdf"
+            try:
+                same = Path(target).resolve() == session.path.resolve()
+                if Path(target).exists() and session.path.exists():
+                    same = same or os.path.samefile(target, session.path)
+                if same:
+                    self.error(self.ui("Bitte für die Kopie einen anderen Dateinamen wählen."))
+                    return False
+                if Path(target).exists():
+                    box = QMessageBox(self)
+                    box.setWindowTitle(self.ui("PDF-Kopie speichern"))
+                    box.setTextFormat(Qt.TextFormat.PlainText)
+                    box.setText(self.ui_format("Vorhandene Datei ersetzen? {0}", str(Path(target).resolve())))
+                    box.setStandardButtons(QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No)
+                    box.setDefaultButton(QMessageBox.StandardButton.No)
+                    box.button(QMessageBox.StandardButton.Yes).setText(self.ui("Ja"))
+                    box.button(QMessageBox.StandardButton.No).setText(self.ui("Nein"))
+                    if box.exec() != QMessageBox.StandardButton.Yes:
+                        return False
+                save_copy(session.doc, target, password=session.password, encryption=pdf.PDF_ENCRYPT_KEEP)
+                break
+            except Exception as exc:
+                if not self.file_error(exc, saving=True):
+                    return False
+                suggested = Path(target)
         self.statusBar().showMessage(self.ui_format('Kopie gespeichert: {0}', Path(target).name), 6500)
         session.changed = False
         session.recovery_path = Path(target).resolve()
