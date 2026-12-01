@@ -1,6 +1,10 @@
-# PDF Digital 1.89.0 für Windows
+# PDF Digital 1.90.0 für Windows
 
 **Alles finden und bearbeiten**
+
+### Neu in 1.90.0: Persönliches Wörterbuch und Vorlesen
+
+Persönliches Offline-Wörterbuch für die OCR-Wortprüfung: Namen und Fachbegriffe ausdrücklich merken, bei Bedarf ausblenden und wieder entfernen. Wörter bleiben nach OCR-Sprache getrennt; der PDF-Text und die Erkennungswerte werden nicht automatisch verändert. Das ausgewählte Wort lässt sich über die bestehende lokale Vorlesefunktion anhören. Verwendet werden installierte Windows-Stimmen, ohne Textübertragung oder automatischen Stimmdownload. Alle 20 Oberflächensprachen geprüft; verfügbare Vorlesesprachen hängen von den installierten Stimmen ab.
 
 ### Neu in 1.89.0: Öffnen und Speichern
 
@@ -226,7 +230,7 @@ speichert und druckt ohne Demo-Wasserzeichen.
 
 ## Starten
 
-1. Windows-ZIP vollständig entpacken und `PDF-Werkbank-1.89.0.exe` starten.
+1. Windows-ZIP vollständig entpacken und `PDF-Werkbank-1.90.0.exe` starten.
 2. Beim ersten Start den Download der Laufzeitpakete bestätigen. Der
    Starter lädt rund 200 MB aus den in `DEPENDENCIES.tsv` dokumentierten
    Originalquellen und prüft jede Datei mit SHA-256. Die Einrichtung
