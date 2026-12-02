@@ -255,7 +255,16 @@ def stage_usb_update(package, current):
     return version
 
 
-def stage_update(version, digest, size, progress=lambda phase, percent=None: None):
+def archive_failed_attempt(version, digest):
+    """Only called under update.lock, after verifying the replacement runtime."""
+    import uuid
+    if failed_update(version, digest):
+        root = update_root()
+        os.replace(root / f"{version}.failed",
+                   root / f"{version}.failed.backup-{uuid.uuid4().hex}")
+
+
+def stage_update(version, digest, size, progress=lambda phase, percent=None: None, retry=False):
     import msvcrt
 
     parsed = version_tuple(version)
@@ -283,8 +292,17 @@ def stage_update(version, digest, size, progress=lambda phase, percent=None: Non
                     raise SignatureError("Die signierte Freigabe fehlt.") from exc
                 raise
             expected_exe = verify_release_signature(signed, version, digest, size)
-            if failed_update(version, expected_exe):
+            if failed_update(version, expected_exe) and not retry:
                 return 4
+            existing = root / f"PDF-Werkbank-{version}.exe"
+            if retry and runtime_ready(version) and existing.is_file():
+                try:
+                    verified = verified_launcher(existing, version, root / f"{version}.json")
+                except (OSError, ValueError, KeyError):
+                    verified = None
+                if verified == expected_exe:
+                    archive_failed_attempt(version, expected_exe)
+                    return 0
             package = temp / "update.zip"
             request = Request(package_url(version), headers={"User-Agent": "PDF-Werkbank"})
             progress("download", 0)
@@ -310,14 +328,18 @@ def stage_update(version, digest, size, progress=lambda phase, percent=None: Non
             marker.write_bytes(signed)
             os.replace(candidate, root / name)
             os.replace(marker, root / f"{version}.json")
+            if retry:
+                archive_failed_attempt(version, expected_exe)
     return 0
 
 
 if __name__ == "__main__":
     try:
-        version, digest, size = sys.argv[1:]
+        args = sys.argv[1:]
+        retry = len(args) == 4 and args[-1] == "--retry-failed"
+        version, digest, size = args[:-1] if retry else args
         sys.exit(stage_update(version, digest, int(size),
-                              lambda phase, percent=None: print(json.dumps({'phase': phase, 'percent': percent}), flush=True)))
+                              lambda phase, percent=None: print(json.dumps({'phase': phase, 'percent': percent}), flush=True), retry=retry))
     except SignatureError:
         sys.exit(3)
     except (OSError, ValueError, KeyError, subprocess.SubprocessError):

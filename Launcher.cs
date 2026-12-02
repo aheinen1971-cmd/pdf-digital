@@ -63,12 +63,16 @@ internal static class Launcher
             if (fromCache && digest == null)
                 throw new IOException("Die Projektsignatur des Updates fehlt oder ist ungültig.");
             if (digest != null && IsFailed(Version, digest) && StartFallback())
+            {
+                RecordStartup("blocked_previous_failure", null);
                 return 0;
+            }
             if (!Ready(root))
             {
                 if (digest != null && StartFallback())
                 {
                     WriteMarker(Version + ".failed", digest);
+                    RecordStartup("runtime_incomplete", null);
                     Notify("Die Laufzeit von Version " + Version + " ist unvollständig. Eine frühere Version wurde geöffnet.");
                     return 0;
                 }
@@ -101,7 +105,9 @@ internal static class Launcher
                 run.EnvironmentVariables["PDF_WERKBANK_ENTRYPOINT"] = executable;
             try
             {
+                RecordStartup("starting", null);
                 StartAndWait(run);
+                RecordStartup("ready", null);
                 if (digest != null)
                 {
                     WriteMarker(Version + ".ok", digest);
@@ -111,12 +117,14 @@ internal static class Launcher
             }
             catch (UpdateBackupException blocked)
             {
+                RecordStartup("backup_blocked", 23);
                 bool recovered = digest != null && StartFallback();
                 Notify(blocked.Message + (recovered ? "\nDie frühere Version wurde geöffnet." : ""));
                 return recovered ? 0 : 23;
             }
             catch (Exception startup)
             {
+                RecordStartup(startup is TimeoutException ? "timeout" : "start_failed", startup.HResult);
                 if (digest != null)
                     WriteMarker(Version + ".failed", digest);
                 if (!StartFallback())
@@ -140,6 +148,31 @@ internal static class Launcher
     {
         return Environment.GetEnvironmentVariable("LOCALAPPDATA")
             ?? Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData);
+    }
+
+    // Fixed categories only: no document names, paths, settings, or exception messages.
+    private static void RecordStartup(string category, int? exitCode)
+    {
+        try
+        {
+            string root = UpdateRoot();
+            Directory.CreateDirectory(root);
+            using (var guard = new FileStream(Path.Combine(root, "startup-log.lock"), FileMode.OpenOrCreate, FileAccess.ReadWrite, FileShare.None))
+            {
+                string path = Path.Combine(root, "startup.log");
+                if (File.Exists(path) && new FileInfo(path).Length > 65536)
+                {
+                    string previous = path + ".previous";
+                    if (File.Exists(previous)) File.Delete(previous);
+                    File.Move(path, previous);
+                }
+                File.AppendAllText(path, DateTime.UtcNow.ToString("o") + "\t" + Version + "\t" + category
+                    + (exitCode.HasValue ? "\t" + exitCode.Value.ToString(System.Globalization.CultureInfo.InvariantCulture) : "") + Environment.NewLine);
+            }
+        }
+        catch (IOException) { }
+        catch (UnauthorizedAccessException) { }
+        catch (System.Security.SecurityException) { }
     }
 
     private static string InstallOfflineStarter(string executable)
@@ -206,12 +239,13 @@ internal static class Launcher
                             return;
                         if (process.ExitCode == 23)
                             throw new UpdateBackupException();
+                        RecordStartup("exit_before_ready", process.ExitCode);
                         throw new IOException("Die Anwendung endete während des Starts. Rückgabecode " + process.ExitCode + ".");
                     }
                 }
                 if (!process.HasExited)
                     process.Kill();
-                throw new IOException("Die Anwendung hat innerhalb von 30 Sekunden kein Startsignal gesendet.");
+                throw new TimeoutException("Die Anwendung hat innerhalb von 30 Sekunden kein Startsignal gesendet.");
             }
         }
         finally

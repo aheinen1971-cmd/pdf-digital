@@ -1467,7 +1467,9 @@
     "Änderungen in diesem Fenster rückgängig machen.": "Undo changes made in this window.",
     "Das Wörterbuch wurde inzwischen geändert. Rückgängig wurde nicht ausgeführt.": "The dictionary has changed in the meantime. Undo was not performed.",
     "Keine passende installierte Stimme. Bitte eine Stimme auswählen.": "No matching installed voice. Please select a voice.",
-    "Nächste offene Stelle": "Next unreviewed item"
+    "Nächste offene Stelle": "Next unreviewed item",
+    "Erneut vorbereiten": "Prepare again",
+    "Die Fehlermarkierung wird gesichert. Signatur und Sicherung werden erneut geprüft. Offene Dokumente bleiben geöffnet. Der neue Start erfolgt erst beim nächsten Öffnen.": "The failure marker will be backed up. The signature and backup will be checked again. Open documents stay open. The new start happens only the next time you open the app."
   },
   "fr": {
     "A4 quer, mittig falten. Beim beidseitigen Druck an der kurzen Kante wenden.": "A4 paysage, plié au milieu. Lors de l'impression recto verso, tournez sur le bord court.",
@@ -2937,7 +2939,9 @@
     "Änderungen in diesem Fenster rückgängig machen.": "Annuler les modifications effectuées dans cette fenêtre.",
     "Das Wörterbuch wurde inzwischen geändert. Rückgängig wurde nicht ausgeführt.": "Le dictionnaire a été modifié entre-temps. L’annulation n’a pas été effectuée.",
     "Keine passende installierte Stimme. Bitte eine Stimme auswählen.": "Aucune voix installée correspondante. Veuillez choisir une voix.",
-    "Nächste offene Stelle": "Élément suivant à vérifier"
+    "Nächste offene Stelle": "Élément suivant à vérifier",
+    "Erneut vorbereiten": "Préparer à nouveau",
+    "Die Fehlermarkierung wird gesichert. Signatur und Sicherung werden erneut geprüft. Offene Dokumente bleiben geöffnet. Der neue Start erfolgt erst beim nächsten Öffnen.": "Le marqueur d’échec sera sauvegardé. La signature et la sauvegarde seront vérifiées à nouveau. Les documents ouverts restent ouverts. Le nouveau démarrage aura lieu à la prochaine ouverture."
   },
   "es-ES": {
     "A4 quer, mittig falten. Beim beidseitigen Druck an der kurzen Kante wenden.": "A4 horizontal, plegado por la mitad. Al imprimir por ambas caras, gire por el borde corto.",
@@ -4407,7 +4411,9 @@
     "Änderungen in diesem Fenster rückgängig machen.": "Deshacer los cambios realizados en esta ventana.",
     "Das Wörterbuch wurde inzwischen geändert. Rückgängig wurde nicht ausgeführt.": "El diccionario ha cambiado entretanto. No se ha deshecho la acción.",
     "Keine passende installierte Stimme. Bitte eine Stimme auswählen.": "No hay una voz instalada adecuada. Selecciona una voz.",
-    "Nächste offene Stelle": "Siguiente elemento sin revisar"
+    "Nächste offene Stelle": "Siguiente elemento sin revisar",
+    "Erneut vorbereiten": "Preparar de nuevo",
+    "Die Fehlermarkierung wird gesichert. Signatur und Sicherung werden erneut geprüft. Offene Dokumente bleiben geöffnet. Der neue Start erfolgt erst beim nächsten Öffnen.": "Se guardará una copia del marcador de error. Se comprobarán de nuevo la firma y la copia de seguridad. Los documentos abiertos seguirán abiertos. El nuevo inicio se realizará al volver a abrir la aplicación."
   },
   "nl": {
     "A4 quer, mittig falten. Beim beidseitigen Druck an der kurzen Kante wenden.": "A4 liggend, vouw in het midden. Als u dubbelzijdig afdrukt, draai dan aan de korte kant.",
@@ -5877,7 +5883,9 @@
     "Änderungen in diesem Fenster rückgängig machen.": "Wijzigingen in dit venster ongedaan maken.",
     "Das Wörterbuch wurde inzwischen geändert. Rückgängig wurde nicht ausgeführt.": "Het woordenboek is ondertussen gewijzigd. Ongedaan maken is niet uitgevoerd.",
     "Keine passende installierte Stimme. Bitte eine Stimme auswählen.": "Geen passende geïnstalleerde stem. Kies een stem.",
-    "Nächste offene Stelle": "Volgende niet-gecontroleerde plek"
+    "Nächste offene Stelle": "Volgende niet-gecontroleerde plek",
+    "Erneut vorbereiten": "Opnieuw voorbereiden",
+    "Die Fehlermarkierung wird gesichert. Signatur und Sicherung werden erneut geprüft. Offene Dokumente bleiben geöffnet. Der neue Start erfolgt erst beim nächsten Öffnen.": "De foutmarkering wordt bewaard. De handtekening en back-up worden opnieuw gecontroleerd. Open documenten blijven open. De nieuwe start vindt pas plaats wanneer je de app opnieuw opent."
   },
   "it": {
     "A4 quer, mittig falten. Beim beidseitigen Druck an der kurzen Kante wenden.": "A4 orizzontale, piega al centro. Quando si stampa su entrambi i lati, girare dal lato corto.",
@@ -7347,7 +7355,9 @@
     "Änderungen in diesem Fenster rückgängig machen.": "Annulla le modifiche apportate in questa finestra.",
     "Das Wörterbuch wurde inzwischen geändert. Rückgängig wurde nicht ausgeführt.": "Il dizionario è stato modificato nel frattempo. L’annullamento non è stato eseguito.",
     "Keine passende installierte Stimme. Bitte eine Stimme auswählen.": "Nessuna voce installata adatta. Seleziona una voce.",
-    "Nächste offene Stelle": "Prossimo elemento da verificare"
+    "Nächste offene Stelle": "Prossimo elemento da verificare",
+    "Erneut vorbereiten": "Prepara di nuovo",
+    "Die Fehlermarkierung wird gesichert. Signatur und Sicherung werden erneut geprüft. Offene Dokumente bleiben geöffnet. Der neue Start erfolgt erst beim nächsten Öffnen.": "Il contrassegno di errore verrà salvato. La firma e il backup verranno ricontrollati. I documenti aperti rimarranno aperti. Il nuovo avvio avverrà alla prossima apertura."
   },
   "pt-PT": {
     "A4 quer, mittig falten. Beim beidseitigen Druck an der kurzen Kante wenden.": "Paisagem A4, dobra-se ao meio. Ao imprimir em ambos os lados, vire na margem curta.",
@@ -8817,7 +8827,9 @@
     "Änderungen in diesem Fenster rückgängig machen.": "Anular alterações feitas nesta janela.",
     "Das Wörterbuch wurde inzwischen geändert. Rückgängig wurde nicht ausgeführt.": "O dicionário foi alterado entretanto. A ação não foi anulada.",
     "Keine passende installierte Stimme. Bitte eine Stimme auswählen.": "Não há uma voz instalada adequada. Seleciona uma voz.",
-    "Nächste offene Stelle": "Próximo elemento por verificar"
+    "Nächste offene Stelle": "Próximo elemento por verificar",
+    "Erneut vorbereiten": "Preparar novamente",
+    "Die Fehlermarkierung wird gesichert. Signatur und Sicherung werden erneut geprüft. Offene Dokumente bleiben geöffnet. Der neue Start erfolgt erst beim nächsten Öffnen.": "O marcador de falha será guardado. A assinatura e a cópia de segurança serão novamente verificadas. Os documentos abertos permanecem abertos. O novo arranque ocorrerá na próxima abertura."
   },
   "pl": {
     "A4 quer, mittig falten. Beim beidseitigen Druck an der kurzen Kante wenden.": "A4 poziomy, składany na środku. W przypadku drukowania po obu stronach obróć przy krótszej krawędzi.",
@@ -10287,7 +10299,9 @@
     "Änderungen in diesem Fenster rückgängig machen.": "Cofnij zmiany wprowadzone w tym oknie.",
     "Das Wörterbuch wurde inzwischen geändert. Rückgängig wurde nicht ausgeführt.": "Słownik został w międzyczasie zmieniony. Nie wykonano cofnięcia.",
     "Keine passende installierte Stimme. Bitte eine Stimme auswählen.": "Brak pasującego zainstalowanego głosu. Wybierz głos.",
-    "Nächste offene Stelle": "Następne niesprawdzone miejsce"
+    "Nächste offene Stelle": "Następne niesprawdzone miejsce",
+    "Erneut vorbereiten": "Przygotuj ponownie",
+    "Die Fehlermarkierung wird gesichert. Signatur und Sicherung werden erneut geprüft. Offene Dokumente bleiben geöffnet. Der neue Start erfolgt erst beim nächsten Öffnen.": "Znacznik błędu zostanie zachowany. Podpis i kopia zapasowa zostaną ponownie sprawdzone. Otwarte dokumenty pozostaną otwarte. Ponowny rozruch nastąpi przy następnym otwarciu aplikacji."
   },
   "cs": {
     "A4 quer, mittig falten. Beim beidseitigen Druck an der kurzen Kante wenden.": "A4 na šířku, přeložení uprostřed. Při tisku na obě strany otočte na kratší straně.",
@@ -11757,7 +11771,9 @@
     "Änderungen in diesem Fenster rückgängig machen.": "Vrátit změny provedené v tomto okně.",
     "Das Wörterbuch wurde inzwischen geändert. Rückgängig wurde nicht ausgeführt.": "Slovník byl mezitím změněn. Vrácení nebylo provedeno.",
     "Keine passende installierte Stimme. Bitte eine Stimme auswählen.": "Není nainstalován odpovídající hlas. Vyberte hlas.",
-    "Nächste offene Stelle": "Další nezkontrolované místo"
+    "Nächste offene Stelle": "Další nezkontrolované místo",
+    "Erneut vorbereiten": "Připravit znovu",
+    "Die Fehlermarkierung wird gesichert. Signatur und Sicherung werden erneut geprüft. Offene Dokumente bleiben geöffnet. Der neue Start erfolgt erst beim nächsten Öffnen.": "Záznam selhání bude zálohován. Podpis a záloha budou znovu ověřeny. Otevřené dokumenty zůstanou otevřené. Nové spuštění proběhne až při příštím otevření aplikace."
   },
   "da": {
     "A4 quer, mittig falten. Beim beidseitigen Druck an der kurzen Kante wenden.": "A4 landskab, fold på midten. Når du udskriver på begge sider, skal du dreje ved den korte kant.",
@@ -13227,7 +13243,9 @@
     "Änderungen in diesem Fenster rückgängig machen.": "Fortryd ændringer foretaget i dette vindue.",
     "Das Wörterbuch wurde inzwischen geändert. Rückgängig wurde nicht ausgeführt.": "Ordbogen er blevet ændret i mellemtiden. Fortryd blev ikke udført.",
     "Keine passende installierte Stimme. Bitte eine Stimme auswählen.": "Ingen passende installeret stemme. Vælg en stemme.",
-    "Nächste offene Stelle": "Næste ikke-kontrollerede sted"
+    "Nächste offene Stelle": "Næste ikke-kontrollerede sted",
+    "Erneut vorbereiten": "Forbered igen",
+    "Die Fehlermarkierung wird gesichert. Signatur und Sicherung werden erneut geprüft. Offene Dokumente bleiben geöffnet. Der neue Start erfolgt erst beim nächsten Öffnen.": "Fejlmarkeringen sikkerhedskopieres. Signaturen og sikkerhedskopien kontrolleres igen. Åbne dokumenter forbliver åbne. Den nye start sker først, næste gang du åbner appen."
   },
   "sv-SE": {
     "A4 quer, mittig falten. Beim beidseitigen Druck an der kurzen Kante wenden.": "A4 liggande, vik på mitten. Vid utskrift på båda sidor, vänd på kortsidan.",
@@ -14697,7 +14715,9 @@
     "Änderungen in diesem Fenster rückgängig machen.": "Ångra ändringar i detta fönster.",
     "Das Wörterbuch wurde inzwischen geändert. Rückgängig wurde nicht ausgeführt.": "Ordlistan har ändrats under tiden. Ångra utfördes inte.",
     "Keine passende installierte Stimme. Bitte eine Stimme auswählen.": "Ingen passande installerad röst. Välj en röst.",
-    "Nächste offene Stelle": "Nästa ogranskade ställe"
+    "Nächste offene Stelle": "Nästa ogranskade ställe",
+    "Erneut vorbereiten": "Förbered igen",
+    "Die Fehlermarkierung wird gesichert. Signatur und Sicherung werden erneut geprüft. Offene Dokumente bleiben geöffnet. Der neue Start erfolgt erst beim nächsten Öffnen.": "Felmarkeringen säkerhetskopieras. Signaturen och säkerhetskopian kontrolleras igen. Öppna dokument förblir öppna. Den nya starten sker först nästa gång du öppnar appen."
   },
   "nb-NO": {
     "A4 quer, mittig falten. Beim beidseitigen Druck an der kurzen Kante wenden.": "A4 liggende, brett på midten. Når du skriver ut på begge sider, snu på kortsiden.",
@@ -16167,7 +16187,9 @@
     "Änderungen in diesem Fenster rückgängig machen.": "Angre endringer gjort i dette vinduet.",
     "Das Wörterbuch wurde inzwischen geändert. Rückgängig wurde nicht ausgeführt.": "Ordlisten har blitt endret i mellomtiden. Angre ble ikke utført.",
     "Keine passende installierte Stimme. Bitte eine Stimme auswählen.": "Ingen passende installert stemme. Velg en stemme.",
-    "Nächste offene Stelle": "Neste ukontrollerte sted"
+    "Nächste offene Stelle": "Neste ukontrollerte sted",
+    "Erneut vorbereiten": "Forbered på nytt",
+    "Die Fehlermarkierung wird gesichert. Signatur und Sicherung werden erneut geprüft. Offene Dokumente bleiben geöffnet. Der neue Start erfolgt erst beim nächsten Öffnen.": "Feilmarkeringen sikkerhetskopieres. Signaturen og sikkerhetskopien kontrolleres på nytt. Åpne dokumenter forblir åpne. Den nye starten skjer først neste gang du åpner appen."
   },
   "fi": {
     "A4 quer, mittig falten. Beim beidseitigen Druck an der kurzen Kante wenden.": "A4 vaaka, taita keskellä. Kun tulostat molemmille puolille, käännä lyhyestä reunasta.",
@@ -17637,7 +17659,9 @@
     "Änderungen in diesem Fenster rückgängig machen.": "Kumoa tässä ikkunassa tehdyt muutokset.",
     "Das Wörterbuch wurde inzwischen geändert. Rückgängig wurde nicht ausgeführt.": "Sanastoa on muutettu välissä. Kumoamista ei tehty.",
     "Keine passende installierte Stimme. Bitte eine Stimme auswählen.": "Sopivaa asennettua ääntä ei ole. Valitse ääni.",
-    "Nächste offene Stelle": "Seuraava tarkistamaton kohta"
+    "Nächste offene Stelle": "Seuraava tarkistamaton kohta",
+    "Erneut vorbereiten": "Valmistele uudelleen",
+    "Die Fehlermarkierung wird gesichert. Signatur und Sicherung werden erneut geprüft. Offene Dokumente bleiben geöffnet. Der neue Start erfolgt erst beim nächsten Öffnen.": "Virhemerkintä varmuuskopioidaan. Allekirjoitus ja varmuuskopio tarkistetaan uudelleen. Avoimet asiakirjat pysyvät avoinna. Uusi käynnistys tapahtuu vasta, kun avaat sovelluksen seuraavan kerran."
   },
   "tr": {
     "A4 quer, mittig falten. Beim beidseitigen Druck an der kurzen Kante wenden.": "A4 yatay, ortadan katlayın. Her iki tarafa yazdırırken kısa kenardan çevirin.",
@@ -19107,7 +19131,9 @@
     "Änderungen in diesem Fenster rückgängig machen.": "Bu pencerede yapılan değişiklikleri geri al.",
     "Das Wörterbuch wurde inzwischen geändert. Rückgängig wurde nicht ausgeführt.": "Sözlük bu sırada değiştirildi. Geri alma işlemi yapılmadı.",
     "Keine passende installierte Stimme. Bitte eine Stimme auswählen.": "Uygun yüklü ses yok. Lütfen bir ses seçin.",
-    "Nächste offene Stelle": "Sonraki incelenmemiş yer"
+    "Nächste offene Stelle": "Sonraki incelenmemiş yer",
+    "Erneut vorbereiten": "Yeniden hazırla",
+    "Die Fehlermarkierung wird gesichert. Signatur und Sicherung werden erneut geprüft. Offene Dokumente bleiben geöffnet. Der neue Start erfolgt erst beim nächsten Öffnen.": "Hata işareti yedeklenecek. İmza ve yedek yeniden kontrol edilecek. Açık belgeler açık kalacak. Yeni başlatma, uygulamayı bir sonraki açışınızda gerçekleşecek."
   },
   "uk": {
     "A4 quer, mittig falten. Beim beidseitigen Druck an der kurzen Kante wenden.": "А4 альбомна, згин посередині. Друкуючи з обох сторін, повертайте коротким краєм.",
@@ -20577,7 +20603,9 @@
     "Änderungen in diesem Fenster rückgängig machen.": "Скасувати зміни, внесені в цьому вікні.",
     "Das Wörterbuch wurde inzwischen geändert. Rückgängig wurde nicht ausgeführt.": "Словник тим часом змінився. Скасування не виконано.",
     "Keine passende installierte Stimme. Bitte eine Stimme auswählen.": "Немає відповідного встановленого голосу. Виберіть голос.",
-    "Nächste offene Stelle": "Наступне неперевірене місце"
+    "Nächste offene Stelle": "Наступне неперевірене місце",
+    "Erneut vorbereiten": "Підготувати знову",
+    "Die Fehlermarkierung wird gesichert. Signatur und Sicherung werden erneut geprüft. Offene Dokumente bleiben geöffnet. Der neue Start erfolgt erst beim nächsten Öffnen.": "Позначку збою буде збережено. Підпис і резервну копію буде перевірено повторно. Відкриті документи залишаться відкритими. Новий запуск відбудеться під час наступного відкриття програми."
   },
   "el": {
     "A4 quer, mittig falten. Beim beidseitigen Druck an der kurzen Kante wenden.": "Τοπίο Α4, διπλώστε στη μέση. Όταν εκτυπώνετε και στις δύο όψεις, περιστρέψτε τη στη μικρή πλευρά.",
@@ -22047,7 +22075,9 @@
     "Änderungen in diesem Fenster rückgängig machen.": "Αναίρεση αλλαγών σε αυτό το παράθυρο.",
     "Das Wörterbuch wurde inzwischen geändert. Rückgängig wurde nicht ausgeführt.": "Το λεξικό άλλαξε στο μεταξύ. Η αναίρεση δεν εκτελέστηκε.",
     "Keine passende installierte Stimme. Bitte eine Stimme auswählen.": "Δεν υπάρχει κατάλληλη εγκατεστημένη φωνή. Επιλέξτε μια φωνή.",
-    "Nächste offene Stelle": "Επόμενο μη ελεγμένο σημείο"
+    "Nächste offene Stelle": "Επόμενο μη ελεγμένο σημείο",
+    "Erneut vorbereiten": "Προετοιμασία ξανά",
+    "Die Fehlermarkierung wird gesichert. Signatur und Sicherung werden erneut geprüft. Offene Dokumente bleiben geöffnet. Der neue Start erfolgt erst beim nächsten Öffnen.": "Η ένδειξη αποτυχίας θα αποθηκευτεί. Η υπογραφή και το αντίγραφο ασφαλείας θα ελεγχθούν ξανά. Τα ανοιχτά έγγραφα παραμένουν ανοιχτά. Η νέα εκκίνηση θα γίνει στο επόμενο άνοιγμα της εφαρμογής."
   },
   "ja": {
     "A4 quer, mittig falten. Beim beidseitigen Druck an der kurzen Kante wenden.": "A4横、真ん中で折ります。両面に印刷する場合は短辺を回転させてください。",
@@ -23517,7 +23547,9 @@
     "Änderungen in diesem Fenster rückgängig machen.": "このウィンドウで行った変更を元に戻します。",
     "Das Wörterbuch wurde inzwischen geändert. Rückgängig wurde nicht ausgeführt.": "辞書が別途変更されたため、元に戻す操作は行われませんでした。",
     "Keine passende installierte Stimme. Bitte eine Stimme auswählen.": "対応する音声がインストールされていません。音声を選択してください。",
-    "Nächste offene Stelle": "次の未確認箇所"
+    "Nächste offene Stelle": "次の未確認箇所",
+    "Erneut vorbereiten": "もう一度準備する",
+    "Die Fehlermarkierung wird gesichert. Signatur und Sicherung werden erneut geprüft. Offene Dokumente bleiben geöffnet. Der neue Start erfolgt erst beim nächsten Öffnen.": "失敗の記録をバックアップし、署名とバックアップを再確認します。開いている文書はそのまま残ります。新しい起動は、次にアプリを開いたときに行われます。"
   },
   "ko": {
     "A4 quer, mittig falten. Beim beidseitigen Druck an der kurzen Kante wenden.": "A4 가로로 가운데를 접습니다. 양면에 인쇄하는 경우 짧은 가장자리를 뒤집으십시오.",
@@ -24987,7 +25019,9 @@
     "Änderungen in diesem Fenster rückgängig machen.": "이 창에서 변경한 내용을 되돌립니다.",
     "Das Wörterbuch wurde inzwischen geändert. Rückgängig wurde nicht ausgeführt.": "그사이에 사전이 변경되어 되돌리기를 실행하지 않았습니다.",
     "Keine passende installierte Stimme. Bitte eine Stimme auswählen.": "해당하는 설치된 음성이 없습니다. 음성을 선택하세요.",
-    "Nächste offene Stelle": "다음 미확인 위치"
+    "Nächste offene Stelle": "다음 미확인 위치",
+    "Erneut vorbereiten": "다시 준비",
+    "Die Fehlermarkierung wird gesichert. Signatur und Sicherung werden erneut geprüft. Offene Dokumente bleiben geöffnet. Der neue Start erfolgt erst beim nächsten Öffnen.": "실패 표시를 백업하고 서명과 백업을 다시 확인합니다. 열려 있는 문서는 그대로 유지됩니다. 다음에 앱을 열 때 다시 시작합니다."
   },
   "ar": {
     "A4 quer, mittig falten. Beim beidseitigen Druck an der kurzen Kante wenden.": "منظر طبيعي مقاس A4، مطوي من المنتصف. عند الطباعة على كلا الجانبين، قم بالتدوير عند الحافة القصيرة.",
@@ -26457,7 +26491,9 @@
     "Änderungen in diesem Fenster rückgängig machen.": "التراجع عن التغييرات التي أُجريت في هذه النافذة.",
     "Das Wörterbuch wurde inzwischen geändert. Rückgängig wurde nicht ausgeführt.": "تغيّر القاموس في هذه الأثناء. لم يُنفّذ التراجع.",
     "Keine passende installierte Stimme. Bitte eine Stimme auswählen.": "لا يوجد صوت مثبت مناسب. يرجى اختيار صوت.",
-    "Nächste offene Stelle": "الموضع التالي غير المراجع"
+    "Nächste offene Stelle": "الموضع التالي غير المراجع",
+    "Erneut vorbereiten": "التحضير مجددًا",
+    "Die Fehlermarkierung wird gesichert. Signatur und Sicherung werden erneut geprüft. Offene Dokumente bleiben geöffnet. Der neue Start erfolgt erst beim nächsten Öffnen.": "سيتم حفظ نسخة احتياطية من علامة الفشل. سيتم التحقق من التوقيع والنسخة الاحتياطية مجددًا. ستبقى المستندات المفتوحة مفتوحة. ستتم محاولة التشغيل الجديدة عند فتح التطبيق في المرة القادمة."
   },
   "he": {
     "A4 quer, mittig falten. Beim beidseitigen Druck an der kurzen Kante wenden.": "A4 לרוחב, קיפול באמצע. בעת הדפסה על שני הצדדים, הפוך בקצה הקצר.",
@@ -27927,6 +27963,8 @@
     "Änderungen in diesem Fenster rückgängig machen.": "בטל שינויים שבוצעו בחלון זה.",
     "Das Wörterbuch wurde inzwischen geändert. Rückgängig wurde nicht ausgeführt.": "המילון השתנה בינתיים. ביטול השינוי לא בוצע.",
     "Keine passende installierte Stimme. Bitte eine Stimme auswählen.": "אין קול מותקן מתאים. יש לבחור קול.",
-    "Nächste offene Stelle": "המקום הבא שלא נבדק"
+    "Nächste offene Stelle": "המקום הבא שלא נבדק",
+    "Erneut vorbereiten": "הכנה מחדש",
+    "Die Fehlermarkierung wird gesichert. Signatur und Sicherung werden erneut geprüft. Offene Dokumente bleiben geöffnet. Der neue Start erfolgt erst beim nächsten Öffnen.": "סמן הכשל יגובה. החתימה והגיבוי ייבדקו שוב. מסמכים פתוחים יישארו פתוחים. ההפעלה החדשה תתבצע רק בפתיחה הבאה של היישום."
   }
 }

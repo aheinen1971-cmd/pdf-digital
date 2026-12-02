@@ -11651,7 +11651,7 @@ class Window(QMainWindow):
         panel.display(self.ui("Suche nach Updates …"), busy=True)
         self.release_check.check(manual=True)
 
-    def show_online_update(self, update, success, manual):
+    def show_online_update(self, update, success, manual, retry=False):
         panel = self.update_panel(show=manual)
         if self.update_busy() or panel.callback is not None:
             return
@@ -11674,6 +11674,7 @@ class Window(QMainWindow):
             self.statusBar().showMessage(self.ui("Ein Update wird bereits vorbereitet."), 8000)
             return
         version, digest, size = update
+        self.pending_retry_update = update
         try:
             automatic_backup(self.favorite_settings, self.measurement_store(), '.'.join(map(str, VERSION)), version, refresh=True)
         except Exception as exc:
@@ -11687,7 +11688,7 @@ class Window(QMainWindow):
         process.finished.connect(lambda code, status: self.finish_online_update(code if status == QProcess.ExitStatus.NormalExit else 1))
         process.errorOccurred.connect(lambda error: self.finish_online_update(1) if error == QProcess.ProcessError.FailedToStart else None)
         panel.display(self.ui_format('Update {0} wird im Hintergrund vorbereitet.', version), busy=True)
-        process.start(sys.executable, [str(worker), version, digest, str(size)])
+        process.start(sys.executable, [str(worker), version, digest, str(size)] + (["--retry-failed"] if retry else []))
         self.statusBar().showMessage(self.ui_format('Update {0} wird im Hintergrund vorbereitet.', version), 8000)
 
     def read_update_progress(self):
@@ -11726,8 +11727,15 @@ class Window(QMainWindow):
         else:
             message = "Update konnte nicht vorbereitet werden. Beim nächsten Start wird erneut geprüft."
         self.update_result = message
-        self.update_panel(show=False).display(self.ui(message))
-        self.statusBar().showMessage(message, 10000)
+        panel = self.update_panel(show=False)
+        panel.action.setText(self.ui("Vorbereiten"))
+        panel.display(self.ui(message))
+        if result == 4 and getattr(self, "pending_retry_update", None):
+            update = self.pending_retry_update
+            panel.action.setText(self.ui("Erneut vorbereiten"))
+            panel.display(self.ui(message), detail=self.ui("Die Fehlermarkierung wird gesichert. Signatur und Sicherung werden erneut geprüft. Offene Dokumente bleiben geöffnet. Der neue Start erfolgt erst beim nächsten Öffnen."),
+                          confirm=lambda: self.show_online_update(update, True, True, retry=True))
+        self.statusBar().showMessage(self.ui(message), 10000)
 
 
     def register_pdf_app(self):
