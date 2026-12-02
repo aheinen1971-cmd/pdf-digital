@@ -1,6 +1,10 @@
-# PDF Digital 1.92.0 für Windows
+# PDF Digital 1.93.0 für Windows
 
 **Alles finden und bearbeiten**
+
+### Neu in 1.93.0: Startdiagnose und kontrollierter Wiederholungsversuch
+
+Lokale Startdiagnose mit Zeitpunkt, Version und Fehlerkategorie, ohne Dokumentinhalte oder persönliche Pfade und ohne Übertragung. Bei einer fehlgeschlagenen Update-Freigabe bietet das bestehende Updatefenster „Erneut vorbereiten“ an. Die alte Fehlermarkierung wird gesichert; Projektsignatur und Einstellungssicherung werden erneut geprüft. Offene Dokumente bleiben geöffnet. Die neue Version startet erst beim nächsten Öffnen. Keine automatische Wiederholungsschleife. Alle 20 Oberflächensprachen einschließlich Rechts-nach-links-Darstellung geprüft.
 
 ### Neu in 1.92.0: Rückgängig, Stimmwahl und nächste offene Stelle
 
@@ -238,7 +242,7 @@ speichert und druckt ohne Demo-Wasserzeichen.
 
 ## Starten
 
-1. Windows-ZIP vollständig entpacken und `PDF-Werkbank-1.92.0.exe` starten.
+1. Windows-ZIP vollständig entpacken und `PDF-Werkbank-1.93.0.exe` starten.
 2. Beim ersten Start den Download der Laufzeitpakete bestätigen. Der
    Starter lädt rund 200 MB aus den in `DEPENDENCIES.tsv` dokumentierten
    Originalquellen und prüft jede Datei mit SHA-256. Die Einrichtung
