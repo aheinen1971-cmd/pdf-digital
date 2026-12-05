@@ -82,7 +82,7 @@ from project_move import (MAX_PROJECT, import_project, project_sources, read_pro
 from work_backup import (BACKUP_GROUPS, MAX_PASSWORD, MIN_PASSWORD, BackupPasswordRequired,
                          app_backup_root, archive_remap, automatic_backup, backup_check_rows, backup_preview,
                          default_scan_inbox, location_plan, location_roots, read_backup, reminder_date,
-                         restore_backup, restore_locations, write_backup, validate_tabs)
+                         restore_backup, restore_locations, write_backup, validate_tabs, retained_update_preferences)
 from plan_measure import (EPSILON, MAX_VERTICES, MEASURE_MODES, METRES_PER_POINT, Measurement,
                           PlanMeasurements, calibrated_scale, decode_plans, distance, draw_plan_copy, encode_plans,
                           format_measure, plan_entries, plan_page_key, plan_token, polygon_area, store_path, stored_bytes,
@@ -11612,6 +11612,19 @@ class Window(QMainWindow):
     def running_version(self):
         return VERSION
 
+    def confirm_update_preferences(self, source, target, previously_verified):
+        # A non-modal, once-per-version notice, only after the new window is ready.
+        if (not previously_verified or self.favorite_settings.value("update/confirmed-preferences", "", str) == target
+                or not retained_update_preferences(self.favorite_settings, source, target)):
+            return False
+        self.favorite_settings.setValue("update/confirmed-preferences", target)
+        self.favorite_settings.sync()
+        if self.favorite_settings.status() != QSettings.Status.NoError:
+            return False
+        self.update_confirmation = self.ui("Update erfolgreich. Sprache, Werkzeugleiste, Druckvorlagen und Lesestellen sind unverändert.")
+        self.statusBar().showMessage(self.update_confirmation, 15000)
+        return True
+
     def display_ready_update(self, panel):
         candidate = prepared_update(VERSION)
         if not candidate:
@@ -11891,6 +11904,7 @@ def main():
     label = ".".join(map(str, VERSION))
     active = settings.value("update/last-active-version", "", str)
     active_version = version_tuple(active)
+    preferences_retained = retained_update_preferences(settings, active, label)
     if active_version is None and VERSION == (1, 27, 0) and runtime_ready("1.26.0"):
         active, active_version = "1.26.0", (1, 26, 0)
     measurements = app_backup_root().with_name("Messungen")
@@ -11953,6 +11967,7 @@ def main():
             settings.setValue("update/last-active-version", label)
             settings.sync()
         signal_startup_ready()
+        window.confirm_update_preferences(active, label, preferences_retained)
         if backup_problem:
             window.update_result = backup_problem
             window.statusBar().showMessage(backup_problem, 15000)

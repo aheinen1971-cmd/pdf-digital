@@ -490,6 +490,24 @@ def app_backup_root():
     return Path(os.environ["LOCALAPPDATA"]) / "PDF Werkbank" / "Sicherungen"
 
 
+def retained_update_preferences(settings, source, target, root=None):
+    """Read an existing pre-update backup; never create evidence after the switch."""
+    from PySide6.QtCore import QSettings
+    old, new = version_tuple(source), version_tuple(target)
+    if old is None or new is None or old >= new:
+        return False
+    try:
+        settings.sync()
+        if settings.status() != QSettings.Status.NoError:
+            return False
+        data = read_backup((root or app_backup_root()) / f"Vor-{source}-auf-{target}.werkbankbackup")
+        return (data["settings"]["favorites"] == json.loads(export_package(settings))["groups"]["favorites"]
+                and data["update_preferences"] == capture_update_preferences(settings)
+                and data["personal"]["reading"] == capture_personal(settings)["reading"])
+    except (OSError, ValueError, KeyError, TypeError, BadZipFile):
+        return False
+
+
 def automatic_backup(settings, measurements, source, target, root=None, refresh=False):
     from PySide6.QtCore import QLockFile, QSettings
 
