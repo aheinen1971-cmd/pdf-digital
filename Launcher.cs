@@ -250,8 +250,17 @@ internal static class Launcher
         }
         finally
         {
-            if (File.Exists(marker))
-                File.Delete(marker);
+            // The child can still have its readiness file open when we see it.
+            // Temporary-file cleanup must never turn a ready application into
+            // a failed update (nor replace the original startup exception).
+            try
+            {
+                if (File.Exists(marker))
+                    File.Delete(marker);
+            }
+            catch (IOException error) { RecordStartup("ready_cleanup_deferred", error.HResult); }
+            catch (UnauthorizedAccessException error) { RecordStartup("ready_cleanup_deferred", error.HResult); }
+            catch (System.Security.SecurityException error) { RecordStartup("ready_cleanup_deferred", error.HResult); }
         }
     }
 
