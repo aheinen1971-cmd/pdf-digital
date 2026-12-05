@@ -11609,11 +11609,70 @@ class Window(QMainWindow):
     def open_update_center(self):
         self.update_panel()
 
+    def running_version(self):
+        return VERSION
+
+    def display_ready_update(self, panel):
+        candidate = prepared_update(VERSION)
+        if not candidate:
+            return False
+        version = candidate.stem.removeprefix("PDF-Werkbank-")
+        panel.set_versions('.'.join(map(str, VERSION)), version, getattr(self.release_check, 'release_notes', ''))
+        panel.display(self.ui_format("Update {0} ist geprüft und bereit. Es startet beim nächsten Öffnen.", version))
+        panel.restart.show()
+        return True
+
+    def restart_for_update(self):
+        panel = self.update_panel()
+        if self.update_busy() or getattr(self, '_update_restarting', False):
+            return
+        # Never discard, save over, or silently close a document for an update.
+        if self.sessions:
+            panel.display(self.ui("Bitte offene PDFs zuerst speichern und schließen. Danach kannst du neu starten."))
+            panel.restart.show()
+            return
+        candidate = prepared_update(VERSION)
+        if not candidate:
+            panel.display(self.ui("Kein geprüftes Update bereit. Bitte erneut nach Updates suchen."))
+            return
+        try:
+            self.favorite_settings.sync()
+            if self.favorite_settings.status() != QSettings.Status.NoError:
+                raise OSError('settings sync failed')
+            automatic_backup(self.favorite_settings, self.measurement_store(), '.'.join(map(str, VERSION)),
+                             candidate.stem.removeprefix('PDF-Werkbank-'), refresh=True)
+            # Recheck signature, runtime and failure marker immediately before switching.
+            if prepared_update(VERSION) != candidate:
+                raise OSError('candidate changed')
+        except Exception:
+            panel.display(self.ui("Neustart zurückgestellt. Prüfung oder Sicherung fehlgeschlagen. Die bisherige Version bleibt geöffnet."))
+            return
+        app = QApplication.instance()
+        previous = app.quitOnLastWindowClosed()
+        self._update_restarting = True
+        app.setQuitOnLastWindowClosed(False)
+        try:
+            if not self.close():
+                self._update_restarting = False
+                return
+            subprocess.Popen([str(candidate)], cwd=str(candidate.parent))
+        except OSError:
+            self._update_restarting = False
+            self.show()
+            self.update_panel().display(self.ui("Neustart fehlgeschlagen. Die bisherige Version bleibt geöffnet. Bitte später erneut versuchen."))
+            return
+        finally:
+            app.setQuitOnLastWindowClosed(previous)
+        app.quit()
+
     def update_panel(self, show=True):
         if not hasattr(self, 'single_update_window'):
             self.single_update_window = UpdateWindow(self)
             self.single_update_window.set_versions('.'.join(map(str, VERSION)))
             self.single_update_window.display(self.ui("Noch nicht geprüft"))
+            self.display_ready_update(self.single_update_window)
+        elif not self.update_busy() and self.single_update_window.callback is None and not getattr(self.release_check, 'pending', None):
+            self.display_ready_update(self.single_update_window)
         if show:
             self.single_update_window.show()
             self.single_update_window.raise_()
@@ -11660,8 +11719,7 @@ class Window(QMainWindow):
         failure = (self.release_check.error_detail or "Die Update-Suche ist fehlgeschlagen.") + "\n" + self.ui(
             "Versuche es später erneut oder nutze „Weitere Möglichkeiten → Update vom USB-Stick“.")
         self.update_result = "Update-Suche abgeschlossen." if success else failure
-        if prepared_update(VERSION):
-            panel.display(self.ui("Ein Update ist bereit und startet beim nächsten Öffnen."))
+        if self.display_ready_update(panel):
             self.statusBar().showMessage(self.ui("Ein Update ist bereit und startet beim nächsten Öffnen."), 8000)
             return
         if not update:
@@ -11678,7 +11736,7 @@ class Window(QMainWindow):
         try:
             automatic_backup(self.favorite_settings, self.measurement_store(), '.'.join(map(str, VERSION)), version, refresh=True)
         except Exception as exc:
-            panel.display(self.ui("Das Update konnte nicht vorbereitet werden."), detail=str(exc))
+            panel.display(self.ui("Das Update konnte nicht vorbereitet werden."), detail=self.ui("Die Sicherung ist fehlgeschlagen. Bitte freien Speicher und Schreibrechte prüfen und erneut versuchen."))
             return
         worker = Path(__file__).with_name("update_worker.py")
         process = QProcess(self)
@@ -11730,6 +11788,18 @@ class Window(QMainWindow):
         panel = self.update_panel(show=False)
         panel.action.setText(self.ui("Vorbereiten"))
         panel.display(self.ui(message))
+        if result == 0:
+            if not self.display_ready_update(panel):
+                panel.display(self.ui("Kein geprüftes Update bereit. Bitte erneut nach Updates suchen."))
+        elif result == 2:
+            panel.details.setPlainText(self.ui("Bitte warten, bis das andere Fenster fertig ist. Danach erneut nach Updates suchen."))
+            panel.details.show()
+        elif result == 3:
+            panel.details.setPlainText(self.ui("Die Datei wird nicht gestartet. Bitte erneut nach Updates suchen oder ein offiziell signiertes USB-Update verwenden."))
+            panel.details.show()
+        elif result not in (0, 4):
+            panel.details.setPlainText(self.ui("Bitte Verbindung, freien Speicher und Schreibrechte prüfen und erneut nach Updates suchen."))
+            panel.details.show()
         if result == 4 and getattr(self, "pending_retry_update", None):
             update = self.pending_retry_update
             panel.action.setText(self.ui("Erneut vorbereiten"))

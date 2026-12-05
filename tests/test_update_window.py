@@ -63,7 +63,8 @@ with TemporaryDirectory() as temp:
     while w.update_process is not None and time.monotonic()<deadline:
      app.processEvents();time.sleep(.01)
     assert w.update_process is None
-    assert p.message.text()==w.ui('Update bereit. Beim nächsten Öffnen startet die neue Version.')
+    # A worker exit code alone is not evidence that a signed runtime is ready.
+    assert p.message.text()==w.ui('Kein geprüftes Update bereit. Bitte erneut nach Updates suchen.')
     with patch.object(QProcess,'start',lambda proc,*args:real_start(proc,'Z:/missing-update-python.exe',[])):
      w.show_online_update(('9.0.0','0'*64,10),True,True)
     deadline=time.monotonic()+5

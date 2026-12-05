@@ -1469,7 +1469,18 @@
     "Keine passende installierte Stimme. Bitte eine Stimme auswählen.": "No matching installed voice. Please select a voice.",
     "Nächste offene Stelle": "Next unreviewed item",
     "Erneut vorbereiten": "Prepare again",
-    "Die Fehlermarkierung wird gesichert. Signatur und Sicherung werden erneut geprüft. Offene Dokumente bleiben geöffnet. Der neue Start erfolgt erst beim nächsten Öffnen.": "The failure marker will be backed up. The signature and backup will be checked again. Open documents stay open. The new start happens only the next time you open the app."
+    "Die Fehlermarkierung wird gesichert. Signatur und Sicherung werden erneut geprüft. Offene Dokumente bleiben geöffnet. Der neue Start erfolgt erst beim nächsten Öffnen.": "The failure marker will be backed up. The signature and backup will be checked again. Open documents stay open. The new start happens only the next time you open the app.",
+    "Version {0} läuft.": "Version {0} is running.",
+    "Jetzt neu starten": "Restart now",
+    "Update {0} ist geprüft und bereit. Es startet beim nächsten Öffnen.": "Update {0} is verified and ready. It will start the next time you open the app.",
+    "Bitte offene PDFs zuerst speichern und schließen. Danach kannst du neu starten.": "Please save and close open PDFs before restarting.",
+    "Kein geprüftes Update bereit. Bitte erneut nach Updates suchen.": "No verified update is ready. Please check for updates again.",
+    "Neustart zurückgestellt. Prüfung oder Sicherung fehlgeschlagen. Die bisherige Version bleibt geöffnet.": "Restart postponed. Verification or backup failed. The current version stays open.",
+    "Neustart fehlgeschlagen. Die bisherige Version bleibt geöffnet. Bitte später erneut versuchen.": "Restart failed. The current version stays open. Please try again later.",
+    "Die Sicherung ist fehlgeschlagen. Bitte freien Speicher und Schreibrechte prüfen und erneut versuchen.": "Backup failed. Please check free space and write permissions, then try again.",
+    "Bitte warten, bis das andere Fenster fertig ist. Danach erneut nach Updates suchen.": "Please wait for the other window to finish, then check for updates again.",
+    "Die Datei wird nicht gestartet. Bitte erneut nach Updates suchen oder ein offiziell signiertes USB-Update verwenden.": "The file will not be started. Check for updates again or use an officially signed USB update.",
+    "Bitte Verbindung, freien Speicher und Schreibrechte prüfen und erneut nach Updates suchen.": "Please check your connection, free space and write permissions, then check for updates again."
   },
   "fr": {
     "A4 quer, mittig falten. Beim beidseitigen Druck an der kurzen Kante wenden.": "A4 paysage, plié au milieu. Lors de l'impression recto verso, tournez sur le bord court.",
@@ -2941,7 +2952,18 @@
     "Keine passende installierte Stimme. Bitte eine Stimme auswählen.": "Aucune voix installée correspondante. Veuillez choisir une voix.",
     "Nächste offene Stelle": "Élément suivant à vérifier",
     "Erneut vorbereiten": "Préparer à nouveau",
-    "Die Fehlermarkierung wird gesichert. Signatur und Sicherung werden erneut geprüft. Offene Dokumente bleiben geöffnet. Der neue Start erfolgt erst beim nächsten Öffnen.": "Le marqueur d’échec sera sauvegardé. La signature et la sauvegarde seront vérifiées à nouveau. Les documents ouverts restent ouverts. Le nouveau démarrage aura lieu à la prochaine ouverture."
+    "Die Fehlermarkierung wird gesichert. Signatur und Sicherung werden erneut geprüft. Offene Dokumente bleiben geöffnet. Der neue Start erfolgt erst beim nächsten Öffnen.": "Le marqueur d’échec sera sauvegardé. La signature et la sauvegarde seront vérifiées à nouveau. Les documents ouverts restent ouverts. Le nouveau démarrage aura lieu à la prochaine ouverture.",
+    "Version {0} läuft.": "La version {0} est en cours d’exécution.",
+    "Jetzt neu starten": "Redémarrer maintenant",
+    "Update {0} ist geprüft und bereit. Es startet beim nächsten Öffnen.": "La mise à jour {0} est vérifiée et prête. Elle démarrera à la prochaine ouverture.",
+    "Bitte offene PDFs zuerst speichern und schließen. Danach kannst du neu starten.": "Enregistrez et fermez les PDF ouverts avant de redémarrer.",
+    "Kein geprüftes Update bereit. Bitte erneut nach Updates suchen.": "Aucune mise à jour vérifiée n’est prête. Relancez la recherche.",
+    "Neustart zurückgestellt. Prüfung oder Sicherung fehlgeschlagen. Die bisherige Version bleibt geöffnet.": "Redémarrage reporté : échec de la vérification ou de la sauvegarde. La version actuelle reste ouverte.",
+    "Neustart fehlgeschlagen. Die bisherige Version bleibt geöffnet. Bitte später erneut versuchen.": "Échec du redémarrage. La version actuelle reste ouverte. Réessayez plus tard.",
+    "Die Sicherung ist fehlgeschlagen. Bitte freien Speicher und Schreibrechte prüfen und erneut versuchen.": "Échec de la sauvegarde. Vérifiez l’espace libre et les droits d’écriture, puis réessayez.",
+    "Bitte warten, bis das andere Fenster fertig ist. Danach erneut nach Updates suchen.": "Attendez la fin de l’opération dans l’autre fenêtre, puis relancez la recherche.",
+    "Die Datei wird nicht gestartet. Bitte erneut nach Updates suchen oder ein offiziell signiertes USB-Update verwenden.": "Le fichier ne sera pas exécuté. Relancez la recherche ou utilisez une mise à jour USB officiellement signée.",
+    "Bitte Verbindung, freien Speicher und Schreibrechte prüfen und erneut nach Updates suchen.": "Vérifiez la connexion, l’espace libre et les droits d’écriture, puis relancez la recherche."
   },
   "es-ES": {
     "A4 quer, mittig falten. Beim beidseitigen Druck an der kurzen Kante wenden.": "A4 horizontal, plegado por la mitad. Al imprimir por ambas caras, gire por el borde corto.",
@@ -4413,7 +4435,18 @@
     "Keine passende installierte Stimme. Bitte eine Stimme auswählen.": "No hay una voz instalada adecuada. Selecciona una voz.",
     "Nächste offene Stelle": "Siguiente elemento sin revisar",
     "Erneut vorbereiten": "Preparar de nuevo",
-    "Die Fehlermarkierung wird gesichert. Signatur und Sicherung werden erneut geprüft. Offene Dokumente bleiben geöffnet. Der neue Start erfolgt erst beim nächsten Öffnen.": "Se guardará una copia del marcador de error. Se comprobarán de nuevo la firma y la copia de seguridad. Los documentos abiertos seguirán abiertos. El nuevo inicio se realizará al volver a abrir la aplicación."
+    "Die Fehlermarkierung wird gesichert. Signatur und Sicherung werden erneut geprüft. Offene Dokumente bleiben geöffnet. Der neue Start erfolgt erst beim nächsten Öffnen.": "Se guardará una copia del marcador de error. Se comprobarán de nuevo la firma y la copia de seguridad. Los documentos abiertos seguirán abiertos. El nuevo inicio se realizará al volver a abrir la aplicación.",
+    "Version {0} läuft.": "La versión {0} está en ejecución.",
+    "Jetzt neu starten": "Reiniciar ahora",
+    "Update {0} ist geprüft und bereit. Es startet beim nächsten Öffnen.": "La actualización {0} está verificada y lista. Se iniciará al volver a abrir la aplicación.",
+    "Bitte offene PDFs zuerst speichern und schließen. Danach kannst du neu starten.": "Guarda y cierra los PDF abiertos antes de reiniciar.",
+    "Kein geprüftes Update bereit. Bitte erneut nach Updates suchen.": "No hay ninguna actualización verificada lista. Busca actualizaciones de nuevo.",
+    "Neustart zurückgestellt. Prüfung oder Sicherung fehlgeschlagen. Die bisherige Version bleibt geöffnet.": "Reinicio aplazado: falló la verificación o la copia de seguridad. La versión actual sigue abierta.",
+    "Neustart fehlgeschlagen. Die bisherige Version bleibt geöffnet. Bitte später erneut versuchen.": "El reinicio ha fallado. La versión actual sigue abierta. Inténtalo más tarde.",
+    "Die Sicherung ist fehlgeschlagen. Bitte freien Speicher und Schreibrechte prüfen und erneut versuchen.": "Falló la copia de seguridad. Comprueba el espacio libre y los permisos de escritura e inténtalo de nuevo.",
+    "Bitte warten, bis das andere Fenster fertig ist. Danach erneut nach Updates suchen.": "Espera a que termine la otra ventana y busca actualizaciones de nuevo.",
+    "Die Datei wird nicht gestartet. Bitte erneut nach Updates suchen oder ein offiziell signiertes USB-Update verwenden.": "El archivo no se ejecutará. Busca actualizaciones de nuevo o utiliza una actualización USB firmada oficialmente.",
+    "Bitte Verbindung, freien Speicher und Schreibrechte prüfen und erneut nach Updates suchen.": "Comprueba la conexión, el espacio libre y los permisos de escritura y busca actualizaciones de nuevo."
   },
   "nl": {
     "A4 quer, mittig falten. Beim beidseitigen Druck an der kurzen Kante wenden.": "A4 liggend, vouw in het midden. Als u dubbelzijdig afdrukt, draai dan aan de korte kant.",
@@ -5885,7 +5918,18 @@
     "Keine passende installierte Stimme. Bitte eine Stimme auswählen.": "Geen passende geïnstalleerde stem. Kies een stem.",
     "Nächste offene Stelle": "Volgende niet-gecontroleerde plek",
     "Erneut vorbereiten": "Opnieuw voorbereiden",
-    "Die Fehlermarkierung wird gesichert. Signatur und Sicherung werden erneut geprüft. Offene Dokumente bleiben geöffnet. Der neue Start erfolgt erst beim nächsten Öffnen.": "De foutmarkering wordt bewaard. De handtekening en back-up worden opnieuw gecontroleerd. Open documenten blijven open. De nieuwe start vindt pas plaats wanneer je de app opnieuw opent."
+    "Die Fehlermarkierung wird gesichert. Signatur und Sicherung werden erneut geprüft. Offene Dokumente bleiben geöffnet. Der neue Start erfolgt erst beim nächsten Öffnen.": "De foutmarkering wordt bewaard. De handtekening en back-up worden opnieuw gecontroleerd. Open documenten blijven open. De nieuwe start vindt pas plaats wanneer je de app opnieuw opent.",
+    "Version {0} läuft.": "Versie {0} is actief.",
+    "Jetzt neu starten": "Nu opnieuw starten",
+    "Update {0} ist geprüft und bereit. Es startet beim nächsten Öffnen.": "Update {0} is gecontroleerd en gereed. Deze start de volgende keer dat je de app opent.",
+    "Bitte offene PDFs zuerst speichern und schließen. Danach kannst du neu starten.": "Sla geopende PDF’s eerst op en sluit ze voordat je opnieuw start.",
+    "Kein geprüftes Update bereit. Bitte erneut nach Updates suchen.": "Er staat geen gecontroleerde update klaar. Zoek opnieuw naar updates.",
+    "Neustart zurückgestellt. Prüfung oder Sicherung fehlgeschlagen. Die bisherige Version bleibt geöffnet.": "Herstart uitgesteld: controle of back-up mislukt. De huidige versie blijft open.",
+    "Neustart fehlgeschlagen. Die bisherige Version bleibt geöffnet. Bitte später erneut versuchen.": "Herstart mislukt. De huidige versie blijft open. Probeer het later opnieuw.",
+    "Die Sicherung ist fehlgeschlagen. Bitte freien Speicher und Schreibrechte prüfen und erneut versuchen.": "Back-up mislukt. Controleer vrije ruimte en schrijfrechten en probeer opnieuw.",
+    "Bitte warten, bis das andere Fenster fertig ist. Danach erneut nach Updates suchen.": "Wacht totdat het andere venster klaar is en zoek daarna opnieuw naar updates.",
+    "Die Datei wird nicht gestartet. Bitte erneut nach Updates suchen oder ein offiziell signiertes USB-Update verwenden.": "Het bestand wordt niet gestart. Zoek opnieuw naar updates of gebruik een officieel ondertekende USB-update.",
+    "Bitte Verbindung, freien Speicher und Schreibrechte prüfen und erneut nach Updates suchen.": "Controleer verbinding, vrije ruimte en schrijfrechten en zoek opnieuw naar updates."
   },
   "it": {
     "A4 quer, mittig falten. Beim beidseitigen Druck an der kurzen Kante wenden.": "A4 orizzontale, piega al centro. Quando si stampa su entrambi i lati, girare dal lato corto.",
@@ -7357,7 +7401,18 @@
     "Keine passende installierte Stimme. Bitte eine Stimme auswählen.": "Nessuna voce installata adatta. Seleziona una voce.",
     "Nächste offene Stelle": "Prossimo elemento da verificare",
     "Erneut vorbereiten": "Prepara di nuovo",
-    "Die Fehlermarkierung wird gesichert. Signatur und Sicherung werden erneut geprüft. Offene Dokumente bleiben geöffnet. Der neue Start erfolgt erst beim nächsten Öffnen.": "Il contrassegno di errore verrà salvato. La firma e il backup verranno ricontrollati. I documenti aperti rimarranno aperti. Il nuovo avvio avverrà alla prossima apertura."
+    "Die Fehlermarkierung wird gesichert. Signatur und Sicherung werden erneut geprüft. Offene Dokumente bleiben geöffnet. Der neue Start erfolgt erst beim nächsten Öffnen.": "Il contrassegno di errore verrà salvato. La firma e il backup verranno ricontrollati. I documenti aperti rimarranno aperti. Il nuovo avvio avverrà alla prossima apertura.",
+    "Version {0} läuft.": "È in esecuzione la versione {0}.",
+    "Jetzt neu starten": "Riavvia ora",
+    "Update {0} ist geprüft und bereit. Es startet beim nächsten Öffnen.": "L’aggiornamento {0} è verificato e pronto. Si avvierà alla prossima apertura.",
+    "Bitte offene PDFs zuerst speichern und schließen. Danach kannst du neu starten.": "Salva e chiudi i PDF aperti prima di riavviare.",
+    "Kein geprüftes Update bereit. Bitte erneut nach Updates suchen.": "Nessun aggiornamento verificato è pronto. Cerca nuovamente gli aggiornamenti.",
+    "Neustart zurückgestellt. Prüfung oder Sicherung fehlgeschlagen. Die bisherige Version bleibt geöffnet.": "Riavvio rimandato: verifica o backup non riusciti. La versione attuale resta aperta.",
+    "Neustart fehlgeschlagen. Die bisherige Version bleibt geöffnet. Bitte später erneut versuchen.": "Riavvio non riuscito. La versione attuale resta aperta. Riprova più tardi.",
+    "Die Sicherung ist fehlgeschlagen. Bitte freien Speicher und Schreibrechte prüfen und erneut versuchen.": "Backup non riuscito. Controlla lo spazio libero e i permessi di scrittura, poi riprova.",
+    "Bitte warten, bis das andere Fenster fertig ist. Danach erneut nach Updates suchen.": "Attendi che l’altra finestra termini, poi cerca nuovamente gli aggiornamenti.",
+    "Die Datei wird nicht gestartet. Bitte erneut nach Updates suchen oder ein offiziell signiertes USB-Update verwenden.": "Il file non verrà avviato. Cerca nuovamente gli aggiornamenti o usa un aggiornamento USB firmato ufficialmente.",
+    "Bitte Verbindung, freien Speicher und Schreibrechte prüfen und erneut nach Updates suchen.": "Controlla connessione, spazio libero e permessi di scrittura, poi cerca nuovamente gli aggiornamenti."
   },
   "pt-PT": {
     "A4 quer, mittig falten. Beim beidseitigen Druck an der kurzen Kante wenden.": "Paisagem A4, dobra-se ao meio. Ao imprimir em ambos os lados, vire na margem curta.",
@@ -8829,7 +8884,18 @@
     "Keine passende installierte Stimme. Bitte eine Stimme auswählen.": "Não há uma voz instalada adequada. Seleciona uma voz.",
     "Nächste offene Stelle": "Próximo elemento por verificar",
     "Erneut vorbereiten": "Preparar novamente",
-    "Die Fehlermarkierung wird gesichert. Signatur und Sicherung werden erneut geprüft. Offene Dokumente bleiben geöffnet. Der neue Start erfolgt erst beim nächsten Öffnen.": "O marcador de falha será guardado. A assinatura e a cópia de segurança serão novamente verificadas. Os documentos abertos permanecem abertos. O novo arranque ocorrerá na próxima abertura."
+    "Die Fehlermarkierung wird gesichert. Signatur und Sicherung werden erneut geprüft. Offene Dokumente bleiben geöffnet. Der neue Start erfolgt erst beim nächsten Öffnen.": "O marcador de falha será guardado. A assinatura e a cópia de segurança serão novamente verificadas. Os documentos abertos permanecem abertos. O novo arranque ocorrerá na próxima abertura.",
+    "Version {0} läuft.": "A versão {0} está em execução.",
+    "Jetzt neu starten": "Reiniciar agora",
+    "Update {0} ist geprüft und bereit. Es startet beim nächsten Öffnen.": "A atualização {0} está verificada e pronta. Arrancará na próxima abertura.",
+    "Bitte offene PDFs zuerst speichern und schließen. Danach kannst du neu starten.": "Guarde e feche os PDF abertos antes de reiniciar.",
+    "Kein geprüftes Update bereit. Bitte erneut nach Updates suchen.": "Não há nenhuma atualização verificada pronta. Volte a procurar atualizações.",
+    "Neustart zurückgestellt. Prüfung oder Sicherung fehlgeschlagen. Die bisherige Version bleibt geöffnet.": "Reinício adiado: a verificação ou a cópia de segurança falhou. A versão atual permanece aberta.",
+    "Neustart fehlgeschlagen. Die bisherige Version bleibt geöffnet. Bitte später erneut versuchen.": "O reinício falhou. A versão atual permanece aberta. Tente novamente mais tarde.",
+    "Die Sicherung ist fehlgeschlagen. Bitte freien Speicher und Schreibrechte prüfen und erneut versuchen.": "A cópia de segurança falhou. Verifique o espaço livre e as permissões de escrita e tente novamente.",
+    "Bitte warten, bis das andere Fenster fertig ist. Danach erneut nach Updates suchen.": "Aguarde que a outra janela termine e volte a procurar atualizações.",
+    "Die Datei wird nicht gestartet. Bitte erneut nach Updates suchen oder ein offiziell signiertes USB-Update verwenden.": "O ficheiro não será executado. Volte a procurar atualizações ou use uma atualização USB assinada oficialmente.",
+    "Bitte Verbindung, freien Speicher und Schreibrechte prüfen und erneut nach Updates suchen.": "Verifique a ligação, o espaço livre e as permissões de escrita e volte a procurar atualizações."
   },
   "pl": {
     "A4 quer, mittig falten. Beim beidseitigen Druck an der kurzen Kante wenden.": "A4 poziomy, składany na środku. W przypadku drukowania po obu stronach obróć przy krótszej krawędzi.",
@@ -10301,7 +10367,18 @@
     "Keine passende installierte Stimme. Bitte eine Stimme auswählen.": "Brak pasującego zainstalowanego głosu. Wybierz głos.",
     "Nächste offene Stelle": "Następne niesprawdzone miejsce",
     "Erneut vorbereiten": "Przygotuj ponownie",
-    "Die Fehlermarkierung wird gesichert. Signatur und Sicherung werden erneut geprüft. Offene Dokumente bleiben geöffnet. Der neue Start erfolgt erst beim nächsten Öffnen.": "Znacznik błędu zostanie zachowany. Podpis i kopia zapasowa zostaną ponownie sprawdzone. Otwarte dokumenty pozostaną otwarte. Ponowny rozruch nastąpi przy następnym otwarciu aplikacji."
+    "Die Fehlermarkierung wird gesichert. Signatur und Sicherung werden erneut geprüft. Offene Dokumente bleiben geöffnet. Der neue Start erfolgt erst beim nächsten Öffnen.": "Znacznik błędu zostanie zachowany. Podpis i kopia zapasowa zostaną ponownie sprawdzone. Otwarte dokumenty pozostaną otwarte. Ponowny rozruch nastąpi przy następnym otwarciu aplikacji.",
+    "Version {0} läuft.": "Działa wersja {0}.",
+    "Jetzt neu starten": "Uruchom ponownie teraz",
+    "Update {0} ist geprüft und bereit. Es startet beim nächsten Öffnen.": "Aktualizacja {0} została zweryfikowana i jest gotowa. Uruchomi się przy następnym otwarciu aplikacji.",
+    "Bitte offene PDFs zuerst speichern und schließen. Danach kannst du neu starten.": "Przed ponownym uruchomieniem zapisz i zamknij otwarte pliki PDF.",
+    "Kein geprüftes Update bereit. Bitte erneut nach Updates suchen.": "Brak gotowej zweryfikowanej aktualizacji. Sprawdź aktualizacje ponownie.",
+    "Neustart zurückgestellt. Prüfung oder Sicherung fehlgeschlagen. Die bisherige Version bleibt geöffnet.": "Ponowne uruchomienie odłożone: weryfikacja lub kopia zapasowa nie powiodła się. Obecna wersja pozostaje otwarta.",
+    "Neustart fehlgeschlagen. Die bisherige Version bleibt geöffnet. Bitte später erneut versuchen.": "Ponowne uruchomienie nie powiodło się. Obecna wersja pozostaje otwarta. Spróbuj później.",
+    "Die Sicherung ist fehlgeschlagen. Bitte freien Speicher und Schreibrechte prüfen und erneut versuchen.": "Kopia zapasowa nie powiodła się. Sprawdź wolne miejsce i uprawnienia zapisu, a następnie spróbuj ponownie.",
+    "Bitte warten, bis das andere Fenster fertig ist. Danach erneut nach Updates suchen.": "Poczekaj na zakończenie pracy drugiego okna i sprawdź aktualizacje ponownie.",
+    "Die Datei wird nicht gestartet. Bitte erneut nach Updates suchen oder ein offiziell signiertes USB-Update verwenden.": "Plik nie zostanie uruchomiony. Sprawdź aktualizacje ponownie lub użyj oficjalnie podpisanej aktualizacji USB.",
+    "Bitte Verbindung, freien Speicher und Schreibrechte prüfen und erneut nach Updates suchen.": "Sprawdź połączenie, wolne miejsce i uprawnienia zapisu, a następnie sprawdź aktualizacje ponownie."
   },
   "cs": {
     "A4 quer, mittig falten. Beim beidseitigen Druck an der kurzen Kante wenden.": "A4 na šířku, přeložení uprostřed. Při tisku na obě strany otočte na kratší straně.",
@@ -11773,7 +11850,18 @@
     "Keine passende installierte Stimme. Bitte eine Stimme auswählen.": "Není nainstalován odpovídající hlas. Vyberte hlas.",
     "Nächste offene Stelle": "Další nezkontrolované místo",
     "Erneut vorbereiten": "Připravit znovu",
-    "Die Fehlermarkierung wird gesichert. Signatur und Sicherung werden erneut geprüft. Offene Dokumente bleiben geöffnet. Der neue Start erfolgt erst beim nächsten Öffnen.": "Záznam selhání bude zálohován. Podpis a záloha budou znovu ověřeny. Otevřené dokumenty zůstanou otevřené. Nové spuštění proběhne až při příštím otevření aplikace."
+    "Die Fehlermarkierung wird gesichert. Signatur und Sicherung werden erneut geprüft. Offene Dokumente bleiben geöffnet. Der neue Start erfolgt erst beim nächsten Öffnen.": "Záznam selhání bude zálohován. Podpis a záloha budou znovu ověřeny. Otevřené dokumenty zůstanou otevřené. Nové spuštění proběhne až při příštím otevření aplikace.",
+    "Version {0} läuft.": "Je spuštěna verze {0}.",
+    "Jetzt neu starten": "Restartovat nyní",
+    "Update {0} ist geprüft und bereit. Es startet beim nächsten Öffnen.": "Aktualizace {0} je ověřena a připravena. Spustí se při příštím otevření aplikace.",
+    "Bitte offene PDFs zuerst speichern und schließen. Danach kannst du neu starten.": "Před restartováním uložte a zavřete otevřené soubory PDF.",
+    "Kein geprüftes Update bereit. Bitte erneut nach Updates suchen.": "Není připravena žádná ověřená aktualizace. Znovu vyhledejte aktualizace.",
+    "Neustart zurückgestellt. Prüfung oder Sicherung fehlgeschlagen. Die bisherige Version bleibt geöffnet.": "Restart odložen: ověření nebo záloha selhaly. Současná verze zůstává otevřená.",
+    "Neustart fehlgeschlagen. Die bisherige Version bleibt geöffnet. Bitte später erneut versuchen.": "Restart selhal. Současná verze zůstává otevřená. Zkuste to později.",
+    "Die Sicherung ist fehlgeschlagen. Bitte freien Speicher und Schreibrechte prüfen und erneut versuchen.": "Záloha selhala. Zkontrolujte volné místo a oprávnění k zápisu a zkuste to znovu.",
+    "Bitte warten, bis das andere Fenster fertig ist. Danach erneut nach Updates suchen.": "Počkejte na dokončení v druhém okně a znovu vyhledejte aktualizace.",
+    "Die Datei wird nicht gestartet. Bitte erneut nach Updates suchen oder ein offiziell signiertes USB-Update verwenden.": "Soubor se nespustí. Znovu vyhledejte aktualizace nebo použijte oficiálně podepsanou aktualizaci USB.",
+    "Bitte Verbindung, freien Speicher und Schreibrechte prüfen und erneut nach Updates suchen.": "Zkontrolujte připojení, volné místo a oprávnění k zápisu a znovu vyhledejte aktualizace."
   },
   "da": {
     "A4 quer, mittig falten. Beim beidseitigen Druck an der kurzen Kante wenden.": "A4 landskab, fold på midten. Når du udskriver på begge sider, skal du dreje ved den korte kant.",
@@ -13245,7 +13333,18 @@
     "Keine passende installierte Stimme. Bitte eine Stimme auswählen.": "Ingen passende installeret stemme. Vælg en stemme.",
     "Nächste offene Stelle": "Næste ikke-kontrollerede sted",
     "Erneut vorbereiten": "Forbered igen",
-    "Die Fehlermarkierung wird gesichert. Signatur und Sicherung werden erneut geprüft. Offene Dokumente bleiben geöffnet. Der neue Start erfolgt erst beim nächsten Öffnen.": "Fejlmarkeringen sikkerhedskopieres. Signaturen og sikkerhedskopien kontrolleres igen. Åbne dokumenter forbliver åbne. Den nye start sker først, næste gang du åbner appen."
+    "Die Fehlermarkierung wird gesichert. Signatur und Sicherung werden erneut geprüft. Offene Dokumente bleiben geöffnet. Der neue Start erfolgt erst beim nächsten Öffnen.": "Fejlmarkeringen sikkerhedskopieres. Signaturen og sikkerhedskopien kontrolleres igen. Åbne dokumenter forbliver åbne. Den nye start sker først, næste gang du åbner appen.",
+    "Version {0} läuft.": "Version {0} kører.",
+    "Jetzt neu starten": "Genstart nu",
+    "Update {0} ist geprüft und bereit. Es startet beim nächsten Öffnen.": "Opdatering {0} er kontrolleret og klar. Den starter, næste gang du åbner appen.",
+    "Bitte offene PDFs zuerst speichern und schließen. Danach kannst du neu starten.": "Gem og luk åbne PDF-filer før genstart.",
+    "Kein geprüftes Update bereit. Bitte erneut nach Updates suchen.": "Ingen kontrolleret opdatering er klar. Søg efter opdateringer igen.",
+    "Neustart zurückgestellt. Prüfung oder Sicherung fehlgeschlagen. Die bisherige Version bleibt geöffnet.": "Genstart udsat: Kontrol eller sikkerhedskopiering mislykkedes. Den nuværende version forbliver åben.",
+    "Neustart fehlgeschlagen. Die bisherige Version bleibt geöffnet. Bitte später erneut versuchen.": "Genstart mislykkedes. Den nuværende version forbliver åben. Prøv igen senere.",
+    "Die Sicherung ist fehlgeschlagen. Bitte freien Speicher und Schreibrechte prüfen und erneut versuchen.": "Sikkerhedskopiering mislykkedes. Kontrollér ledig plads og skriverettigheder, og prøv igen.",
+    "Bitte warten, bis das andere Fenster fertig ist. Danach erneut nach Updates suchen.": "Vent, til det andet vindue er færdigt, og søg efter opdateringer igen.",
+    "Die Datei wird nicht gestartet. Bitte erneut nach Updates suchen oder ein offiziell signiertes USB-Update verwenden.": "Filen startes ikke. Søg efter opdateringer igen, eller brug en officielt signeret USB-opdatering.",
+    "Bitte Verbindung, freien Speicher und Schreibrechte prüfen und erneut nach Updates suchen.": "Kontrollér forbindelsen, ledig plads og skriverettigheder, og søg efter opdateringer igen."
   },
   "sv-SE": {
     "A4 quer, mittig falten. Beim beidseitigen Druck an der kurzen Kante wenden.": "A4 liggande, vik på mitten. Vid utskrift på båda sidor, vänd på kortsidan.",
@@ -14717,7 +14816,18 @@
     "Keine passende installierte Stimme. Bitte eine Stimme auswählen.": "Ingen passande installerad röst. Välj en röst.",
     "Nächste offene Stelle": "Nästa ogranskade ställe",
     "Erneut vorbereiten": "Förbered igen",
-    "Die Fehlermarkierung wird gesichert. Signatur und Sicherung werden erneut geprüft. Offene Dokumente bleiben geöffnet. Der neue Start erfolgt erst beim nächsten Öffnen.": "Felmarkeringen säkerhetskopieras. Signaturen och säkerhetskopian kontrolleras igen. Öppna dokument förblir öppna. Den nya starten sker först nästa gång du öppnar appen."
+    "Die Fehlermarkierung wird gesichert. Signatur und Sicherung werden erneut geprüft. Offene Dokumente bleiben geöffnet. Der neue Start erfolgt erst beim nächsten Öffnen.": "Felmarkeringen säkerhetskopieras. Signaturen och säkerhetskopian kontrolleras igen. Öppna dokument förblir öppna. Den nya starten sker först nästa gång du öppnar appen.",
+    "Version {0} läuft.": "Version {0} körs.",
+    "Jetzt neu starten": "Starta om nu",
+    "Update {0} ist geprüft und bereit. Es startet beim nächsten Öffnen.": "Uppdatering {0} är verifierad och klar. Den startar nästa gång du öppnar appen.",
+    "Bitte offene PDFs zuerst speichern und schließen. Danach kannst du neu starten.": "Spara och stäng öppna PDF-filer innan du startar om.",
+    "Kein geprüftes Update bereit. Bitte erneut nach Updates suchen.": "Ingen verifierad uppdatering är klar. Sök efter uppdateringar igen.",
+    "Neustart zurückgestellt. Prüfung oder Sicherung fehlgeschlagen. Die bisherige Version bleibt geöffnet.": "Omstart uppskjuten: kontroll eller säkerhetskopiering misslyckades. Den nuvarande versionen förblir öppen.",
+    "Neustart fehlgeschlagen. Die bisherige Version bleibt geöffnet. Bitte später erneut versuchen.": "Omstart misslyckades. Den nuvarande versionen förblir öppen. Försök igen senare.",
+    "Die Sicherung ist fehlgeschlagen. Bitte freien Speicher und Schreibrechte prüfen und erneut versuchen.": "Säkerhetskopiering misslyckades. Kontrollera ledigt utrymme och skrivbehörighet och försök igen.",
+    "Bitte warten, bis das andere Fenster fertig ist. Danach erneut nach Updates suchen.": "Vänta tills det andra fönstret är klart och sök sedan efter uppdateringar igen.",
+    "Die Datei wird nicht gestartet. Bitte erneut nach Updates suchen oder ein offiziell signiertes USB-Update verwenden.": "Filen startas inte. Sök efter uppdateringar igen eller använd en officiellt signerad USB-uppdatering.",
+    "Bitte Verbindung, freien Speicher und Schreibrechte prüfen und erneut nach Updates suchen.": "Kontrollera anslutningen, ledigt utrymme och skrivbehörighet och sök efter uppdateringar igen."
   },
   "nb-NO": {
     "A4 quer, mittig falten. Beim beidseitigen Druck an der kurzen Kante wenden.": "A4 liggende, brett på midten. Når du skriver ut på begge sider, snu på kortsiden.",
@@ -16189,7 +16299,18 @@
     "Keine passende installierte Stimme. Bitte eine Stimme auswählen.": "Ingen passende installert stemme. Velg en stemme.",
     "Nächste offene Stelle": "Neste ukontrollerte sted",
     "Erneut vorbereiten": "Forbered på nytt",
-    "Die Fehlermarkierung wird gesichert. Signatur und Sicherung werden erneut geprüft. Offene Dokumente bleiben geöffnet. Der neue Start erfolgt erst beim nächsten Öffnen.": "Feilmarkeringen sikkerhetskopieres. Signaturen og sikkerhetskopien kontrolleres på nytt. Åpne dokumenter forblir åpne. Den nye starten skjer først neste gang du åpner appen."
+    "Die Fehlermarkierung wird gesichert. Signatur und Sicherung werden erneut geprüft. Offene Dokumente bleiben geöffnet. Der neue Start erfolgt erst beim nächsten Öffnen.": "Feilmarkeringen sikkerhetskopieres. Signaturen og sikkerhetskopien kontrolleres på nytt. Åpne dokumenter forblir åpne. Den nye starten skjer først neste gang du åpner appen.",
+    "Version {0} läuft.": "Versjon {0} kjører.",
+    "Jetzt neu starten": "Start på nytt nå",
+    "Update {0} ist geprüft und bereit. Es startet beim nächsten Öffnen.": "Oppdatering {0} er kontrollert og klar. Den starter neste gang du åpner appen.",
+    "Bitte offene PDFs zuerst speichern und schließen. Danach kannst du neu starten.": "Lagre og lukk åpne PDF-filer før du starter på nytt.",
+    "Kein geprüftes Update bereit. Bitte erneut nach Updates suchen.": "Ingen kontrollert oppdatering er klar. Søk etter oppdateringer igjen.",
+    "Neustart zurückgestellt. Prüfung oder Sicherung fehlgeschlagen. Die bisherige Version bleibt geöffnet.": "Omstart utsatt: kontroll eller sikkerhetskopiering mislyktes. Gjeldende versjon forblir åpen.",
+    "Neustart fehlgeschlagen. Die bisherige Version bleibt geöffnet. Bitte später erneut versuchen.": "Omstart mislyktes. Gjeldende versjon forblir åpen. Prøv igjen senere.",
+    "Die Sicherung ist fehlgeschlagen. Bitte freien Speicher und Schreibrechte prüfen und erneut versuchen.": "Sikkerhetskopiering mislyktes. Kontroller ledig plass og skrivetilgang, og prøv igjen.",
+    "Bitte warten, bis das andere Fenster fertig ist. Danach erneut nach Updates suchen.": "Vent til det andre vinduet er ferdig, og søk etter oppdateringer igjen.",
+    "Die Datei wird nicht gestartet. Bitte erneut nach Updates suchen oder ein offiziell signiertes USB-Update verwenden.": "Filen startes ikke. Søk etter oppdateringer igjen eller bruk en offisielt signert USB-oppdatering.",
+    "Bitte Verbindung, freien Speicher und Schreibrechte prüfen und erneut nach Updates suchen.": "Kontroller tilkoblingen, ledig plass og skrivetilgang, og søk etter oppdateringer igjen."
   },
   "fi": {
     "A4 quer, mittig falten. Beim beidseitigen Druck an der kurzen Kante wenden.": "A4 vaaka, taita keskellä. Kun tulostat molemmille puolille, käännä lyhyestä reunasta.",
@@ -17661,7 +17782,18 @@
     "Keine passende installierte Stimme. Bitte eine Stimme auswählen.": "Sopivaa asennettua ääntä ei ole. Valitse ääni.",
     "Nächste offene Stelle": "Seuraava tarkistamaton kohta",
     "Erneut vorbereiten": "Valmistele uudelleen",
-    "Die Fehlermarkierung wird gesichert. Signatur und Sicherung werden erneut geprüft. Offene Dokumente bleiben geöffnet. Der neue Start erfolgt erst beim nächsten Öffnen.": "Virhemerkintä varmuuskopioidaan. Allekirjoitus ja varmuuskopio tarkistetaan uudelleen. Avoimet asiakirjat pysyvät avoinna. Uusi käynnistys tapahtuu vasta, kun avaat sovelluksen seuraavan kerran."
+    "Die Fehlermarkierung wird gesichert. Signatur und Sicherung werden erneut geprüft. Offene Dokumente bleiben geöffnet. Der neue Start erfolgt erst beim nächsten Öffnen.": "Virhemerkintä varmuuskopioidaan. Allekirjoitus ja varmuuskopio tarkistetaan uudelleen. Avoimet asiakirjat pysyvät avoinna. Uusi käynnistys tapahtuu vasta, kun avaat sovelluksen seuraavan kerran.",
+    "Version {0} läuft.": "Versio {0} on käynnissä.",
+    "Jetzt neu starten": "Käynnistä uudelleen nyt",
+    "Update {0} ist geprüft und bereit. Es startet beim nächsten Öffnen.": "Päivitys {0} on tarkistettu ja valmis. Se käynnistyy, kun avaat sovelluksen seuraavan kerran.",
+    "Bitte offene PDFs zuerst speichern und schließen. Danach kannst du neu starten.": "Tallenna ja sulje avoimet PDF-tiedostot ennen uudelleenkäynnistystä.",
+    "Kein geprüftes Update bereit. Bitte erneut nach Updates suchen.": "Tarkistettua päivitystä ei ole valmiina. Etsi päivityksiä uudelleen.",
+    "Neustart zurückgestellt. Prüfung oder Sicherung fehlgeschlagen. Die bisherige Version bleibt geöffnet.": "Uudelleenkäynnistystä lykättiin: tarkistus tai varmuuskopiointi epäonnistui. Nykyinen versio pysyy auki.",
+    "Neustart fehlgeschlagen. Die bisherige Version bleibt geöffnet. Bitte später erneut versuchen.": "Uudelleenkäynnistys epäonnistui. Nykyinen versio pysyy auki. Yritä myöhemmin uudelleen.",
+    "Die Sicherung ist fehlgeschlagen. Bitte freien Speicher und Schreibrechte prüfen und erneut versuchen.": "Varmuuskopiointi epäonnistui. Tarkista vapaa tila ja kirjoitusoikeudet ja yritä uudelleen.",
+    "Bitte warten, bis das andere Fenster fertig ist. Danach erneut nach Updates suchen.": "Odota toisen ikkunan valmistumista ja etsi päivityksiä uudelleen.",
+    "Die Datei wird nicht gestartet. Bitte erneut nach Updates suchen oder ein offiziell signiertes USB-Update verwenden.": "Tiedostoa ei käynnistetä. Etsi päivityksiä uudelleen tai käytä virallisesti allekirjoitettua USB-päivitystä.",
+    "Bitte Verbindung, freien Speicher und Schreibrechte prüfen und erneut nach Updates suchen.": "Tarkista yhteys, vapaa tila ja kirjoitusoikeudet ja etsi päivityksiä uudelleen."
   },
   "tr": {
     "A4 quer, mittig falten. Beim beidseitigen Druck an der kurzen Kante wenden.": "A4 yatay, ortadan katlayın. Her iki tarafa yazdırırken kısa kenardan çevirin.",
@@ -19133,7 +19265,18 @@
     "Keine passende installierte Stimme. Bitte eine Stimme auswählen.": "Uygun yüklü ses yok. Lütfen bir ses seçin.",
     "Nächste offene Stelle": "Sonraki incelenmemiş yer",
     "Erneut vorbereiten": "Yeniden hazırla",
-    "Die Fehlermarkierung wird gesichert. Signatur und Sicherung werden erneut geprüft. Offene Dokumente bleiben geöffnet. Der neue Start erfolgt erst beim nächsten Öffnen.": "Hata işareti yedeklenecek. İmza ve yedek yeniden kontrol edilecek. Açık belgeler açık kalacak. Yeni başlatma, uygulamayı bir sonraki açışınızda gerçekleşecek."
+    "Die Fehlermarkierung wird gesichert. Signatur und Sicherung werden erneut geprüft. Offene Dokumente bleiben geöffnet. Der neue Start erfolgt erst beim nächsten Öffnen.": "Hata işareti yedeklenecek. İmza ve yedek yeniden kontrol edilecek. Açık belgeler açık kalacak. Yeni başlatma, uygulamayı bir sonraki açışınızda gerçekleşecek.",
+    "Version {0} läuft.": "{0} sürümü çalışıyor.",
+    "Jetzt neu starten": "Şimdi yeniden başlat",
+    "Update {0} ist geprüft und bereit. Es startet beim nächsten Öffnen.": "{0} güncellemesi doğrulandı ve hazır. Uygulamayı sonraki açışınızda başlayacak.",
+    "Bitte offene PDFs zuerst speichern und schließen. Danach kannst du neu starten.": "Yeniden başlatmadan önce açık PDF dosyalarını kaydedip kapatın.",
+    "Kein geprüftes Update bereit. Bitte erneut nach Updates suchen.": "Doğrulanmış bir güncelleme hazır değil. Güncellemeleri yeniden arayın.",
+    "Neustart zurückgestellt. Prüfung oder Sicherung fehlgeschlagen. Die bisherige Version bleibt geöffnet.": "Yeniden başlatma ertelendi: doğrulama veya yedekleme başarısız oldu. Mevcut sürüm açık kalır.",
+    "Neustart fehlgeschlagen. Die bisherige Version bleibt geöffnet. Bitte später erneut versuchen.": "Yeniden başlatma başarısız oldu. Mevcut sürüm açık kalır. Daha sonra tekrar deneyin.",
+    "Die Sicherung ist fehlgeschlagen. Bitte freien Speicher und Schreibrechte prüfen und erneut versuchen.": "Yedekleme başarısız oldu. Boş alanı ve yazma izinlerini kontrol edip tekrar deneyin.",
+    "Bitte warten, bis das andere Fenster fertig ist. Danach erneut nach Updates suchen.": "Diğer pencerenin işlemi bitirmesini bekleyip güncellemeleri yeniden arayın.",
+    "Die Datei wird nicht gestartet. Bitte erneut nach Updates suchen oder ein offiziell signiertes USB-Update verwenden.": "Dosya başlatılmayacak. Güncellemeleri yeniden arayın veya resmî olarak imzalanmış bir USB güncellemesi kullanın.",
+    "Bitte Verbindung, freien Speicher und Schreibrechte prüfen und erneut nach Updates suchen.": "Bağlantıyı, boş alanı ve yazma izinlerini kontrol edip güncellemeleri yeniden arayın."
   },
   "uk": {
     "A4 quer, mittig falten. Beim beidseitigen Druck an der kurzen Kante wenden.": "А4 альбомна, згин посередині. Друкуючи з обох сторін, повертайте коротким краєм.",
@@ -20605,7 +20748,18 @@
     "Keine passende installierte Stimme. Bitte eine Stimme auswählen.": "Немає відповідного встановленого голосу. Виберіть голос.",
     "Nächste offene Stelle": "Наступне неперевірене місце",
     "Erneut vorbereiten": "Підготувати знову",
-    "Die Fehlermarkierung wird gesichert. Signatur und Sicherung werden erneut geprüft. Offene Dokumente bleiben geöffnet. Der neue Start erfolgt erst beim nächsten Öffnen.": "Позначку збою буде збережено. Підпис і резервну копію буде перевірено повторно. Відкриті документи залишаться відкритими. Новий запуск відбудеться під час наступного відкриття програми."
+    "Die Fehlermarkierung wird gesichert. Signatur und Sicherung werden erneut geprüft. Offene Dokumente bleiben geöffnet. Der neue Start erfolgt erst beim nächsten Öffnen.": "Позначку збою буде збережено. Підпис і резервну копію буде перевірено повторно. Відкриті документи залишаться відкритими. Новий запуск відбудеться під час наступного відкриття програми.",
+    "Version {0} läuft.": "Працює версія {0}.",
+    "Jetzt neu starten": "Перезапустити зараз",
+    "Update {0} ist geprüft und bereit. Es startet beim nächsten Öffnen.": "Оновлення {0} перевірене й готове. Воно запуститься під час наступного відкриття програми.",
+    "Bitte offene PDFs zuerst speichern und schließen. Danach kannst du neu starten.": "Перед перезапуском збережіть і закрийте відкриті PDF.",
+    "Kein geprüftes Update bereit. Bitte erneut nach Updates suchen.": "Немає готового перевіреного оновлення. Перевірте оновлення ще раз.",
+    "Neustart zurückgestellt. Prüfung oder Sicherung fehlgeschlagen. Die bisherige Version bleibt geöffnet.": "Перезапуск відкладено: перевірка або резервне копіювання не вдалися. Поточна версія залишається відкритою.",
+    "Neustart fehlgeschlagen. Die bisherige Version bleibt geöffnet. Bitte später erneut versuchen.": "Перезапуск не вдався. Поточна версія залишається відкритою. Спробуйте пізніше.",
+    "Die Sicherung ist fehlgeschlagen. Bitte freien Speicher und Schreibrechte prüfen und erneut versuchen.": "Резервне копіювання не вдалося. Перевірте вільне місце й права на запис та повторіть спробу.",
+    "Bitte warten, bis das andere Fenster fertig ist. Danach erneut nach Updates suchen.": "Зачекайте завершення роботи іншого вікна й перевірте оновлення ще раз.",
+    "Die Datei wird nicht gestartet. Bitte erneut nach Updates suchen oder ein offiziell signiertes USB-Update verwenden.": "Файл не буде запущено. Перевірте оновлення ще раз або скористайтеся офіційно підписаним USB-оновленням.",
+    "Bitte Verbindung, freien Speicher und Schreibrechte prüfen und erneut nach Updates suchen.": "Перевірте з’єднання, вільне місце й права на запис та перевірте оновлення ще раз."
   },
   "el": {
     "A4 quer, mittig falten. Beim beidseitigen Druck an der kurzen Kante wenden.": "Τοπίο Α4, διπλώστε στη μέση. Όταν εκτυπώνετε και στις δύο όψεις, περιστρέψτε τη στη μικρή πλευρά.",
@@ -22077,7 +22231,18 @@
     "Keine passende installierte Stimme. Bitte eine Stimme auswählen.": "Δεν υπάρχει κατάλληλη εγκατεστημένη φωνή. Επιλέξτε μια φωνή.",
     "Nächste offene Stelle": "Επόμενο μη ελεγμένο σημείο",
     "Erneut vorbereiten": "Προετοιμασία ξανά",
-    "Die Fehlermarkierung wird gesichert. Signatur und Sicherung werden erneut geprüft. Offene Dokumente bleiben geöffnet. Der neue Start erfolgt erst beim nächsten Öffnen.": "Η ένδειξη αποτυχίας θα αποθηκευτεί. Η υπογραφή και το αντίγραφο ασφαλείας θα ελεγχθούν ξανά. Τα ανοιχτά έγγραφα παραμένουν ανοιχτά. Η νέα εκκίνηση θα γίνει στο επόμενο άνοιγμα της εφαρμογής."
+    "Die Fehlermarkierung wird gesichert. Signatur und Sicherung werden erneut geprüft. Offene Dokumente bleiben geöffnet. Der neue Start erfolgt erst beim nächsten Öffnen.": "Η ένδειξη αποτυχίας θα αποθηκευτεί. Η υπογραφή και το αντίγραφο ασφαλείας θα ελεγχθούν ξανά. Τα ανοιχτά έγγραφα παραμένουν ανοιχτά. Η νέα εκκίνηση θα γίνει στο επόμενο άνοιγμα της εφαρμογής.",
+    "Version {0} läuft.": "Εκτελείται η έκδοση {0}.",
+    "Jetzt neu starten": "Επανεκκίνηση τώρα",
+    "Update {0} ist geprüft und bereit. Es startet beim nächsten Öffnen.": "Η ενημέρωση {0} ελέγχθηκε και είναι έτοιμη. Θα ξεκινήσει στο επόμενο άνοιγμα.",
+    "Bitte offene PDFs zuerst speichern und schließen. Danach kannst du neu starten.": "Αποθηκεύστε και κλείστε τα ανοιχτά PDF πριν την επανεκκίνηση.",
+    "Kein geprüftes Update bereit. Bitte erneut nach Updates suchen.": "Δεν υπάρχει έτοιμη επαληθευμένη ενημέρωση. Ελέγξτε ξανά για ενημερώσεις.",
+    "Neustart zurückgestellt. Prüfung oder Sicherung fehlgeschlagen. Die bisherige Version bleibt geöffnet.": "Η επανεκκίνηση αναβλήθηκε: απέτυχε ο έλεγχος ή το αντίγραφο ασφαλείας. Η τρέχουσα έκδοση παραμένει ανοιχτή.",
+    "Neustart fehlgeschlagen. Die bisherige Version bleibt geöffnet. Bitte später erneut versuchen.": "Η επανεκκίνηση απέτυχε. Η τρέχουσα έκδοση παραμένει ανοιχτή. Δοκιμάστε αργότερα.",
+    "Die Sicherung ist fehlgeschlagen. Bitte freien Speicher und Schreibrechte prüfen und erneut versuchen.": "Το αντίγραφο ασφαλείας απέτυχε. Ελέγξτε τον ελεύθερο χώρο και τα δικαιώματα εγγραφής και δοκιμάστε ξανά.",
+    "Bitte warten, bis das andere Fenster fertig ist. Danach erneut nach Updates suchen.": "Περιμένετε να ολοκληρωθεί το άλλο παράθυρο και ελέγξτε ξανά για ενημερώσεις.",
+    "Die Datei wird nicht gestartet. Bitte erneut nach Updates suchen oder ein offiziell signiertes USB-Update verwenden.": "Το αρχείο δεν θα εκτελεστεί. Ελέγξτε ξανά για ενημερώσεις ή χρησιμοποιήστε επίσημα υπογεγραμμένη ενημέρωση USB.",
+    "Bitte Verbindung, freien Speicher und Schreibrechte prüfen und erneut nach Updates suchen.": "Ελέγξτε τη σύνδεση, τον ελεύθερο χώρο και τα δικαιώματα εγγραφής και ελέγξτε ξανά για ενημερώσεις."
   },
   "ja": {
     "A4 quer, mittig falten. Beim beidseitigen Druck an der kurzen Kante wenden.": "A4横、真ん中で折ります。両面に印刷する場合は短辺を回転させてください。",
@@ -23549,7 +23714,18 @@
     "Keine passende installierte Stimme. Bitte eine Stimme auswählen.": "対応する音声がインストールされていません。音声を選択してください。",
     "Nächste offene Stelle": "次の未確認箇所",
     "Erneut vorbereiten": "もう一度準備する",
-    "Die Fehlermarkierung wird gesichert. Signatur und Sicherung werden erneut geprüft. Offene Dokumente bleiben geöffnet. Der neue Start erfolgt erst beim nächsten Öffnen.": "失敗の記録をバックアップし、署名とバックアップを再確認します。開いている文書はそのまま残ります。新しい起動は、次にアプリを開いたときに行われます。"
+    "Die Fehlermarkierung wird gesichert. Signatur und Sicherung werden erneut geprüft. Offene Dokumente bleiben geöffnet. Der neue Start erfolgt erst beim nächsten Öffnen.": "失敗の記録をバックアップし、署名とバックアップを再確認します。開いている文書はそのまま残ります。新しい起動は、次にアプリを開いたときに行われます。",
+    "Version {0} läuft.": "バージョン {0} が動作中です。",
+    "Jetzt neu starten": "今すぐ再起動",
+    "Update {0} ist geprüft und bereit. Es startet beim nächsten Öffnen.": "更新 {0} は検証済みで準備できています。次回の起動時に適用されます。",
+    "Bitte offene PDFs zuerst speichern und schließen. Danach kannst du neu starten.": "再起動する前に、開いているPDFを保存して閉じてください。",
+    "Kein geprüftes Update bereit. Bitte erneut nach Updates suchen.": "検証済みの更新は準備できていません。もう一度更新を確認してください。",
+    "Neustart zurückgestellt. Prüfung oder Sicherung fehlgeschlagen. Die bisherige Version bleibt geöffnet.": "検証またはバックアップに失敗したため、再起動を見送りました。現在のバージョンは開いたままです。",
+    "Neustart fehlgeschlagen. Die bisherige Version bleibt geöffnet. Bitte später erneut versuchen.": "再起動に失敗しました。現在のバージョンは開いたままです。後でもう一度お試しください。",
+    "Die Sicherung ist fehlgeschlagen. Bitte freien Speicher und Schreibrechte prüfen und erneut versuchen.": "バックアップに失敗しました。空き容量と書き込み権限を確認し、もう一度お試しください。",
+    "Bitte warten, bis das andere Fenster fertig ist. Danach erneut nach Updates suchen.": "別のウィンドウの処理が終わるまで待ってから、もう一度更新を確認してください。",
+    "Die Datei wird nicht gestartet. Bitte erneut nach Updates suchen oder ein offiziell signiertes USB-Update verwenden.": "ファイルは実行されません。もう一度更新を確認するか、正式に署名されたUSB更新を使用してください。",
+    "Bitte Verbindung, freien Speicher und Schreibrechte prüfen und erneut nach Updates suchen.": "接続、空き容量、書き込み権限を確認し、もう一度更新を確認してください。"
   },
   "ko": {
     "A4 quer, mittig falten. Beim beidseitigen Druck an der kurzen Kante wenden.": "A4 가로로 가운데를 접습니다. 양면에 인쇄하는 경우 짧은 가장자리를 뒤집으십시오.",
@@ -25021,7 +25197,18 @@
     "Keine passende installierte Stimme. Bitte eine Stimme auswählen.": "해당하는 설치된 음성이 없습니다. 음성을 선택하세요.",
     "Nächste offene Stelle": "다음 미확인 위치",
     "Erneut vorbereiten": "다시 준비",
-    "Die Fehlermarkierung wird gesichert. Signatur und Sicherung werden erneut geprüft. Offene Dokumente bleiben geöffnet. Der neue Start erfolgt erst beim nächsten Öffnen.": "실패 표시를 백업하고 서명과 백업을 다시 확인합니다. 열려 있는 문서는 그대로 유지됩니다. 다음에 앱을 열 때 다시 시작합니다."
+    "Die Fehlermarkierung wird gesichert. Signatur und Sicherung werden erneut geprüft. Offene Dokumente bleiben geöffnet. Der neue Start erfolgt erst beim nächsten Öffnen.": "실패 표시를 백업하고 서명과 백업을 다시 확인합니다. 열려 있는 문서는 그대로 유지됩니다. 다음에 앱을 열 때 다시 시작합니다.",
+    "Version {0} läuft.": "버전 {0}이 실행 중입니다.",
+    "Jetzt neu starten": "지금 다시 시작",
+    "Update {0} ist geprüft und bereit. Es startet beim nächsten Öffnen.": "업데이트 {0}이 검증되어 준비되었습니다. 다음에 앱을 열 때 시작됩니다.",
+    "Bitte offene PDFs zuerst speichern und schließen. Danach kannst du neu starten.": "다시 시작하기 전에 열려 있는 PDF를 저장하고 닫아 주세요.",
+    "Kein geprüftes Update bereit. Bitte erneut nach Updates suchen.": "검증된 업데이트가 준비되지 않았습니다. 업데이트를 다시 확인하세요.",
+    "Neustart zurückgestellt. Prüfung oder Sicherung fehlgeschlagen. Die bisherige Version bleibt geöffnet.": "검증 또는 백업에 실패하여 다시 시작을 보류했습니다. 현재 버전은 열린 상태로 유지됩니다.",
+    "Neustart fehlgeschlagen. Die bisherige Version bleibt geöffnet. Bitte später erneut versuchen.": "다시 시작하지 못했습니다. 현재 버전은 열린 상태로 유지됩니다. 나중에 다시 시도하세요.",
+    "Die Sicherung ist fehlgeschlagen. Bitte freien Speicher und Schreibrechte prüfen und erneut versuchen.": "백업에 실패했습니다. 여유 공간과 쓰기 권한을 확인한 후 다시 시도하세요.",
+    "Bitte warten, bis das andere Fenster fertig ist. Danach erneut nach Updates suchen.": "다른 창의 작업이 끝날 때까지 기다린 후 업데이트를 다시 확인하세요.",
+    "Die Datei wird nicht gestartet. Bitte erneut nach Updates suchen oder ein offiziell signiertes USB-Update verwenden.": "파일을 실행하지 않습니다. 업데이트를 다시 확인하거나 공식 서명된 USB 업데이트를 사용하세요.",
+    "Bitte Verbindung, freien Speicher und Schreibrechte prüfen und erneut nach Updates suchen.": "연결, 여유 공간, 쓰기 권한을 확인한 후 업데이트를 다시 확인하세요."
   },
   "ar": {
     "A4 quer, mittig falten. Beim beidseitigen Druck an der kurzen Kante wenden.": "منظر طبيعي مقاس A4، مطوي من المنتصف. عند الطباعة على كلا الجانبين، قم بالتدوير عند الحافة القصيرة.",
@@ -26493,7 +26680,18 @@
     "Keine passende installierte Stimme. Bitte eine Stimme auswählen.": "لا يوجد صوت مثبت مناسب. يرجى اختيار صوت.",
     "Nächste offene Stelle": "الموضع التالي غير المراجع",
     "Erneut vorbereiten": "التحضير مجددًا",
-    "Die Fehlermarkierung wird gesichert. Signatur und Sicherung werden erneut geprüft. Offene Dokumente bleiben geöffnet. Der neue Start erfolgt erst beim nächsten Öffnen.": "سيتم حفظ نسخة احتياطية من علامة الفشل. سيتم التحقق من التوقيع والنسخة الاحتياطية مجددًا. ستبقى المستندات المفتوحة مفتوحة. ستتم محاولة التشغيل الجديدة عند فتح التطبيق في المرة القادمة."
+    "Die Fehlermarkierung wird gesichert. Signatur und Sicherung werden erneut geprüft. Offene Dokumente bleiben geöffnet. Der neue Start erfolgt erst beim nächsten Öffnen.": "سيتم حفظ نسخة احتياطية من علامة الفشل. سيتم التحقق من التوقيع والنسخة الاحتياطية مجددًا. ستبقى المستندات المفتوحة مفتوحة. ستتم محاولة التشغيل الجديدة عند فتح التطبيق في المرة القادمة.",
+    "Version {0} läuft.": "الإصدار {0} قيد التشغيل.",
+    "Jetzt neu starten": "إعادة التشغيل الآن",
+    "Update {0} ist geprüft und bereit. Es startet beim nächsten Öffnen.": "تم التحقق من التحديث {0} وهو جاهز. سيبدأ عند فتح التطبيق في المرة القادمة.",
+    "Bitte offene PDFs zuerst speichern und schließen. Danach kannst du neu starten.": "يرجى حفظ ملفات PDF المفتوحة وإغلاقها قبل إعادة التشغيل.",
+    "Kein geprüftes Update bereit. Bitte erneut nach Updates suchen.": "لا يوجد تحديث متحقق منه جاهز. يرجى البحث عن التحديثات مجدداً.",
+    "Neustart zurückgestellt. Prüfung oder Sicherung fehlgeschlagen. Die bisherige Version bleibt geöffnet.": "تم تأجيل إعادة التشغيل لفشل التحقق أو النسخ الاحتياطي. يظل الإصدار الحالي مفتوحاً.",
+    "Neustart fehlgeschlagen. Die bisherige Version bleibt geöffnet. Bitte später erneut versuchen.": "فشلت إعادة التشغيل. يظل الإصدار الحالي مفتوحاً. يرجى المحاولة لاحقاً.",
+    "Die Sicherung ist fehlgeschlagen. Bitte freien Speicher und Schreibrechte prüfen und erneut versuchen.": "فشل النسخ الاحتياطي. تحقق من المساحة المتاحة وأذونات الكتابة ثم حاول مجدداً.",
+    "Bitte warten, bis das andere Fenster fertig ist. Danach erneut nach Updates suchen.": "انتظر حتى تنتهي النافذة الأخرى ثم ابحث عن التحديثات مجدداً.",
+    "Die Datei wird nicht gestartet. Bitte erneut nach Updates suchen oder ein offiziell signiertes USB-Update verwenden.": "لن يتم تشغيل الملف. ابحث عن التحديثات مجدداً أو استخدم تحديث USB موقّعاً رسمياً.",
+    "Bitte Verbindung, freien Speicher und Schreibrechte prüfen und erneut nach Updates suchen.": "تحقق من الاتصال والمساحة المتاحة وأذونات الكتابة ثم ابحث عن التحديثات مجدداً."
   },
   "he": {
     "A4 quer, mittig falten. Beim beidseitigen Druck an der kurzen Kante wenden.": "A4 לרוחב, קיפול באמצע. בעת הדפסה על שני הצדדים, הפוך בקצה הקצר.",
@@ -27965,6 +28163,17 @@
     "Keine passende installierte Stimme. Bitte eine Stimme auswählen.": "אין קול מותקן מתאים. יש לבחור קול.",
     "Nächste offene Stelle": "המקום הבא שלא נבדק",
     "Erneut vorbereiten": "הכנה מחדש",
-    "Die Fehlermarkierung wird gesichert. Signatur und Sicherung werden erneut geprüft. Offene Dokumente bleiben geöffnet. Der neue Start erfolgt erst beim nächsten Öffnen.": "סמן הכשל יגובה. החתימה והגיבוי ייבדקו שוב. מסמכים פתוחים יישארו פתוחים. ההפעלה החדשה תתבצע רק בפתיחה הבאה של היישום."
+    "Die Fehlermarkierung wird gesichert. Signatur und Sicherung werden erneut geprüft. Offene Dokumente bleiben geöffnet. Der neue Start erfolgt erst beim nächsten Öffnen.": "סמן הכשל יגובה. החתימה והגיבוי ייבדקו שוב. מסמכים פתוחים יישארו פתוחים. ההפעלה החדשה תתבצע רק בפתיחה הבאה של היישום.",
+    "Version {0} läuft.": "גרסה {0} פועלת.",
+    "Jetzt neu starten": "הפעלה מחדש כעת",
+    "Update {0} ist geprüft und bereit. Es startet beim nächsten Öffnen.": "עדכון {0} אומת ומוכן. הוא יופעל בפתיחה הבאה של היישום.",
+    "Bitte offene PDFs zuerst speichern und schließen. Danach kannst du neu starten.": "יש לשמור ולסגור קובצי PDF פתוחים לפני הפעלה מחדש.",
+    "Kein geprüftes Update bereit. Bitte erneut nach Updates suchen.": "אין עדכון מאומת מוכן. יש לבדוק שוב אם יש עדכונים.",
+    "Neustart zurückgestellt. Prüfung oder Sicherung fehlgeschlagen. Die bisherige Version bleibt geöffnet.": "ההפעלה מחדש נדחתה: האימות או הגיבוי נכשלו. הגרסה הנוכחית נשארת פתוחה.",
+    "Neustart fehlgeschlagen. Die bisherige Version bleibt geöffnet. Bitte später erneut versuchen.": "ההפעלה מחדש נכשלה. הגרסה הנוכחית נשארת פתוחה. יש לנסות שוב מאוחר יותר.",
+    "Die Sicherung ist fehlgeschlagen. Bitte freien Speicher und Schreibrechte prüfen und erneut versuchen.": "הגיבוי נכשל. יש לבדוק מקום פנוי והרשאות כתיבה ולנסות שוב.",
+    "Bitte warten, bis das andere Fenster fertig ist. Danach erneut nach Updates suchen.": "יש להמתין לסיום הפעולה בחלון האחר ולבדוק שוב אם יש עדכונים.",
+    "Die Datei wird nicht gestartet. Bitte erneut nach Updates suchen oder ein offiziell signiertes USB-Update verwenden.": "הקובץ לא יופעל. יש לבדוק שוב אם יש עדכונים או להשתמש בעדכון USB בעל חתימה רשמית.",
+    "Bitte Verbindung, freien Speicher und Schreibrechte prüfen und erneut nach Updates suchen.": "יש לבדוק את החיבור, המקום הפנוי והרשאות הכתיבה ולבדוק שוב אם יש עדכונים."
   }
 }

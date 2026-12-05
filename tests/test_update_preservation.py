@@ -46,7 +46,7 @@ with TemporaryDirectory() as temp:
   # Backup failure prevents download/preparation and leaves settings intact.
   with patch.object(m,'prepared_update',return_value=None),patch.object(m,'automatic_backup',side_effect=OSError('fixture backup failed')),patch.object(m.QProcess,'start') as start:
    w.show_online_update(('1.79.0','a'*64,100),True,True)
-   start.assert_not_called();assert 'fixture backup failed' in w.single_update_window.details.toPlainText()
+   start.assert_not_called();assert w.single_update_window.details.toPlainText()==w.ui('Die Sicherung ist fehlgeschlagen. Bitte freien Speicher und Schreibrechte prüfen und erneut versuchen.')
   w.single_update_window.hide()
   # Every shortcut delegates exactly once; cancelling file selection does nothing.
   for index,name in enumerate(('append','extract','ocr','print_dialog')):
