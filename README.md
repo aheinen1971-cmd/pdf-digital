@@ -1,6 +1,10 @@
-# PDF Digital 1.93.0 für Windows
+# PDF Digital 1.94.0 für Windows
 
 **Alles finden und bearbeiten**
+
+### Neu in 1.94.0: Zuverlässigere Startbestätigung
+
+Eine gesperrte temporäre Startbestätigungsdatei führt nicht mehr dazu, dass ein bereits erfolgreicher Start als fehlgeschlagen gilt und das Update anschließend übersprungen wird. Echte Startfehler, Signaturprüfung und Einstellungssicherung bleiben erhalten. Dokumente und Einstellungen werden durch diese Korrektur nicht verändert. Fünf gezielte Dateisperrversuche und alle 20 Oberflächensprachen einschließlich Rechts-nach-links-Darstellung geprüft. Die Korrektur wirkt ab dem Start der neuen Version; eine bereits gesperrte ältere Freigabe wird nicht ungeprüft freigegeben.
 
 ### Neu in 1.93.0: Startdiagnose und kontrollierter Wiederholungsversuch
 
@@ -242,7 +246,7 @@ speichert und druckt ohne Demo-Wasserzeichen.
 
 ## Starten
 
-1. Windows-ZIP vollständig entpacken und `PDF-Werkbank-1.93.0.exe` starten.
+1. Windows-ZIP vollständig entpacken und `PDF-Werkbank-1.94.0.exe` starten.
 2. Beim ersten Start den Download der Laufzeitpakete bestätigen. Der
    Starter lädt rund 200 MB aus den in `DEPENDENCIES.tsv` dokumentierten
    Originalquellen und prüft jede Datei mit SHA-256. Die Einrichtung
