@@ -1,6 +1,10 @@
-# PDF Digital 1.94.0 für Windows
+# PDF Digital 1.95.0 für Windows
 
 **Alles finden und bearbeiten**
+
+### Neu in 1.95.0: Verständlicheres Autoupdate und kontrollierter Neustart
+
+Das gemeinsame Updatefenster zeigt die laufende Version und tatsächlich geprüfte, vorbereitete Updates. „Jetzt neu starten“ prüft das Update erneut und sichert die Einstellungen. Offene PDFs müssen vorher gespeichert und geschlossen werden; Dokumente werden nicht automatisch geschlossen oder Änderungen verworfen. Fehlerhinweise nennen passende nächste Schritte. Bestehende Signaturprüfung, Sicherung und Rückfall auf die vorherige Version bleiben erhalten. Alle 20 Oberflächensprachen einschließlich Rechts-nach-links-Darstellung geprüft.
 
 ### Neu in 1.94.0: Zuverlässigere Startbestätigung
 
@@ -246,7 +250,7 @@ speichert und druckt ohne Demo-Wasserzeichen.
 
 ## Starten
 
-1. Windows-ZIP vollständig entpacken und `PDF-Werkbank-1.94.0.exe` starten.
+1. Windows-ZIP vollständig entpacken und `PDF-Werkbank-1.95.0.exe` starten.
 2. Beim ersten Start den Download der Laufzeitpakete bestätigen. Der
    Starter lädt rund 200 MB aus den in `DEPENDENCIES.tsv` dokumentierten
    Originalquellen und prüft jede Datei mit SHA-256. Die Einrichtung
