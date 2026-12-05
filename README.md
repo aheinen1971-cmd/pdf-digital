@@ -1,6 +1,10 @@
-# PDF Digital 1.95.0 für Windows
+# PDF Digital 1.96.0 für Windows
 
 **Alles finden und bearbeiten**
+
+### Neu in 1.96.0: Geprüfte Bestätigung nach dem Update
+
+Nach einem erfolgreichen Versionswechsel bestätigt PDF Digital einmalig, dass Sprache, Werkzeugleiste, Druckvorlagen und Lesestellen unverändert sind. Die Meldung erscheint nur nach einem Vergleich mit der bereits vor dem Update vorhandenen Sicherung. Fehlende oder beschädigte Sicherungen und abweichende Einstellungen erzeugen keine falsche Erfolgsmeldung. Die Bestätigung erscheint ohne zusätzliches Fenster und bleibt während dieser Sitzung im Updatefenster sichtbar. Es werden keine Einstellungen automatisch zurückgesetzt und keine Dokumente verändert. Alle 20 Oberflächensprachen einschließlich Rechts-nach-links-Darstellung geprüft.
 
 ### Neu in 1.95.0: Verständlicheres Autoupdate und kontrollierter Neustart
 
@@ -250,7 +254,7 @@ speichert und druckt ohne Demo-Wasserzeichen.
 
 ## Starten
 
-1. Windows-ZIP vollständig entpacken und `PDF-Werkbank-1.95.0.exe` starten.
+1. Windows-ZIP vollständig entpacken und `PDF-Werkbank-1.96.0.exe` starten.
 2. Beim ersten Start den Download der Laufzeitpakete bestätigen. Der
    Starter lädt rund 200 MB aus den in `DEPENDENCIES.tsv` dokumentierten
    Originalquellen und prüft jede Datei mit SHA-256. Die Einrichtung
