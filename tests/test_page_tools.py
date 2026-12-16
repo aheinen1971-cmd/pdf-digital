@@ -37,22 +37,25 @@ with TemporaryDirectory() as folder:
     try:
         window.error = lambda error: (_ for _ in ()).throw(AssertionError(error))
         window.open_path(str(source))
+        # Test exact PDF geometry with two screen pixels per point.
+        window.zoom = 2.0
         window.set_mode("Bild verschieben")
-        window.annotate(QRect(60, 58, 71, 101), QPoint(60, 58), QPoint(60, 160))
+        assert window.scale == 2.0
+        window.annotate(QRect(120, 116, 141, 201), QPoint(120, 116), QPoint(120, 320))
         page = window.current.doc[0]
         assert page.get_image_info()[0]["bbox"] == (36, 138, 136, 198), page.get_image_info()
         assert page.get_image_info()[1]["bbox"] == (190, 40, 260, 100)
         assert "Text über dem Bild" in page.get_text()
         window.set_mode("Bild ersetzen")
         with patch.object(QFileDialog, "getOpenFileName", return_value=(str(green), "Bilder")):
-            window.annotate(QRect(200, 45, 1, 1))
+            window.annotate(QRect(400, 90, 1, 1))
         page = window.current.doc[0]
         samples = page.get_pixmap()
         assert samples.pixel(200, 48) == (0, 200, 0)
         assert samples.pixel(39, 142) == (230, 0, 0)
         assert window.current.doc[1].get_pixmap().pixel(39, 42) == (230, 0, 0)
         window.set_mode("Zuschneiden")
-        window.annotate(QRect(QPoint(20, 20), QPoint(290, 250)))
+        window.annotate(QRect(QPoint(40, 40), QPoint(580, 500)))
         save_copy(window.current.doc, target)
         with pdf.open(target) as result:
             assert tuple(result[0].cropbox) == (20, 20, 290, 250)

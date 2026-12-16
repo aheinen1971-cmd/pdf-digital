@@ -1,6 +1,10 @@
-# PDF Digital 1.97.0 für Windows
+# PDF Digital 1.98.0 für Windows
 
 **Alles finden und bearbeiten**
+
+### Neu in 1.98.0: Seitenanpassung, Speicherordner und E-Mail
+
+PDFs passen sich beim Öffnen und bei Änderungen der Fenstergröße automatisch an. Manueller Zoom bleibt pro Dokument erhalten. „Ganze Seite“ aktiviert die automatische Anpassung erneut. Beim Speichern stehen die letzten fünf Zielordner zur Wahl. Unter „Weitere → Werkzeuge → PDF per E-Mail“ oder nach dem Speichern kann ein kompatibles Windows-Mailprogramm einen Entwurf mit PDF-Anhang öffnen. Änderungen müssen vorher als Kopie gespeichert werden. Empfänger und Versand bestimmst du selbst. Falls die Übergabe nicht möglich ist, kannst du die Datei manuell anhängen.
 
 ### Neu in 1.97.0: Einfache Ansicht, Speicherorte und Lupe
 
@@ -258,7 +262,7 @@ speichert und druckt ohne Demo-Wasserzeichen.
 
 ## Starten
 
-1. Windows-ZIP vollständig entpacken und `PDF-Werkbank-1.97.0.exe` starten.
+1. Windows-ZIP vollständig entpacken und `PDF-Werkbank-1.98.0.exe` starten.
 2. Beim ersten Start den Download der Laufzeitpakete bestätigen. Der
    Starter lädt rund 200 MB aus den in `DEPENDENCIES.tsv` dokumentierten
    Originalquellen und prüft jede Datei mit SHA-256. Die Einrichtung

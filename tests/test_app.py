@@ -33,17 +33,21 @@ app.processEvents()
 assert window.canvas.pixmap().width() > 0
 window.next_thumbnail()
 assert not window.thumbs.item(0).icon().isNull()
+# Convert the fixture's PDF points to screen pixels at the fitted zoom.
+def selection(x, y, width, height):
+    return QRect(*(round(v * window.scale) for v in (x, y, width, height)))
+
 window.set_mode("Markieren")
-window.annotate(QRect(50, 98, 285, 22))
+window.annotate(selection(50, 98, 285, 22))
 first = window.current.doc[0]
 assert list(first.annots())[0].type[1] == "Highlight"
 QInputDialog.getMultiLineText = lambda *args, **kwargs: ("Interne Notiz", True)
 window.set_mode("Notiz")
-window.annotate(QRect(300, 200, 0, 0))
+window.annotate(selection(300, 200, 0, 0))
 assert len(list(window.current.doc[0].annots())) == 2
 QInputDialog.getText = lambda *args, **kwargs: ("Max Muster", True)
 window.set_mode("Formular")
-window.annotate(QRect(68, 163, 0, 0))
+window.annotate(selection(68, 163, 0, 0))
 first = window.current.doc[0]
 assert next(first.widgets()).field_value == "Max Muster"
 window.edit_page("rotate", 90)
