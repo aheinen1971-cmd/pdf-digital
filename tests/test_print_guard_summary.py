@@ -29,9 +29,9 @@ with TemporaryDirectory() as temp:
   with patch.object(QInputDialog,'getText',return_value=('3,1',True)),patch.object(w,'output_path',return_value=extracted):w.extract()
   assert w.ui_format('Seiten entnommen: {0}',2) in w.result_label.text()
   saved=root/(lang+'-copy.pdf')
-  with patch.object(QFileDialog,'getSaveFileName',return_value=(str(saved),'')):assert w.save()
+  with patch.object(m.Window,'choose_pdf_target',return_value=str(saved)):assert w.save()
   assert w.ui_format('PDF-Kopie gespeichert · Seiten: {0}',3) in w.result_label.text()
-  with patch.object(QFileDialog,'getSaveFileName',return_value=('','')):assert not w.save()
+  with patch.object(m.Window,'choose_pdf_target',return_value=''):assert not w.save()
   assert w.result_path==saved
   if lang in ('de','ar','ja'):w.grab().save(str(out/(lang+'-summary.png')))
   calls=[];active=[]
@@ -60,8 +60,19 @@ with TemporaryDirectory() as temp:
   def failed_double(d):
    buttons=d.findChild(QDialogButtonBox);buttons.accepted.emit();buttons.accepted.emit()
    assert len(attempts)==1 and not d.findChild(QPushButton,'printSubmit').isEnabled()
-   QTest.qWait(max(400,app.doubleClickInterval())+100)
-   assert d.findChild(QPushButton,'printSubmit').isEnabled()
+   # Simulate an early timeout. The guard must stay active and re-arm.
+   timer = next(t for t in d.findChildren(m.QTimer) if t.isActive() and t.interval() >= 400 and t.timerType() == m.Qt.TimerType.PreciseTimer)
+   timer.stop()
+   timer.timeout.emit()
+   assert timer.isActive() and not d.findChild(QPushButton,'printSubmit').isEnabled()
+   # Wait for the retry timer and preview render, even on a busy test machine.
+   submit_button = d.findChild(QPushButton,'printSubmit')
+   QTest.qWait(max(400,app.doubleClickInterval()))
+   for _ in range(60):
+    if submit_button.isEnabled():break
+    QTest.qWait(25)
+   assert submit_button.isEnabled(), lang
+   assert len(attempts)==1
    buttons.accepted.emit();assert len(attempts)==2
    return d.result()
   with patch.object(QPrinterInfo,'printerInfo',return_value=Device()),patch.object(QDialog,'exec',failed_double):

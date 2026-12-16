@@ -35,7 +35,7 @@ from PySide6.QtGui import QAction, QColor, QDesktopServices, QDrag, QIcon, QImag
 from PySide6.QtPrintSupport import QPrintDialog, QPrinter, QPrinterInfo
 from PySide6.QtWidgets import (
     QAbstractItemView, QApplication, QCheckBox, QComboBox, QDateEdit, QDialog, QDialogButtonBox, QDoubleSpinBox, QFileDialog, QFormLayout,
-    QHBoxLayout, QInputDialog, QLabel, QLineEdit, QPlainTextEdit, QListWidget, QListWidgetItem, QMainWindow,
+    QGridLayout, QHBoxLayout, QInputDialog, QLabel, QLineEdit, QPlainTextEdit, QListWidget, QListWidgetItem, QMainWindow,
     QHeaderView, QMenu, QMessageBox, QProgressDialog, QPushButton, QRubberBand, QScrollArea, QSplitter,
     QSlider, QSpinBox, QStyleFactory, QTabBar, QTableWidget, QTableWidgetItem, QToolBar, QToolButton,
     QVBoxLayout, QWidget,
@@ -89,7 +89,7 @@ from plan_measure import (EPSILON, MAX_VERTICES, MEASURE_MODES, METRES_PER_POINT
                           alignment, decode_project, encode_project, measurement_group_totals, measurement_rows, snap_point, vector_geometry,
                           CountedSymbol, add_cutout, move_vertex, numbered_symbols, polygon_perimeter)
 
-VERSION = (1, 96, 0)
+VERSION = (1, 97, 0)
 APP_TITLE = "PDF Digital"
 APP_SLOGAN = "Alles finden und bearbeiten"
 UI_LANGUAGES = {
@@ -966,6 +966,7 @@ class Canvas(QLabel):
         self.band = QRubberBand(QRubberBand.Shape.Rectangle, self)
         self.setFocusPolicy(Qt.FocusPolicy.ClickFocus)
         self.setMouseTracking(True)
+        self.lens_point = None
         self.wheel_remainder = 0
 
     def wheelEvent(self, event):
@@ -1001,10 +1002,26 @@ class Canvas(QLabel):
         painter = QPainter(self)
         try:
             self.window.paint_measurements(painter)
+            if self.lens_point is not None and self.window.current:
+                image = self.pixmap()
+                visible = self.visibleRegion().boundingRect()
+                size = min(180, visible.width(), visible.height())
+                point = self.lens_point
+                if size > 0 and image and visible.contains(point):
+                    x = max(visible.left(), min(point.x()-size//2, visible.right()+1-size))
+                    y = max(visible.top(), min(point.y()-size//2, visible.bottom()+1-size))
+                    target = QRectF(x, y, size, size)
+                    source = QRectF(point.x()+(x-point.x())/3, point.y()+(y-point.y())/3, size/3, size/3)
+                    painter.drawPixmap(target, image, source)
+                    painter.setPen(QPen(QColor("#007ac2"), 3))
+                    painter.drawRect(target.adjusted(1.5, 1.5, -1.5, -1.5))
         finally:
             painter.end()
 
     def mousePressEvent(self, event):
+        if self.window.lens_button.isChecked():
+            self.setFocus()
+            return
         if event.button() == Qt.MouseButton.LeftButton and self.window.current:
             if self.window.mode in MEASURE_MODES:
                 self.setFocus()
@@ -1016,6 +1033,10 @@ class Canvas(QLabel):
                 self.band.show()
 
     def mouseMoveEvent(self, event):
+        if self.window.lens_button.isChecked() and self.window.current:
+            self.lens_point = event.position().toPoint()
+            self.update()
+            return
         if self.window.mode in MEASURE_MODES and self.window.current:
             self.window.measure_pointer(event.position())
         elif self.origin is not None:
@@ -1030,6 +1051,9 @@ class Canvas(QLabel):
             self.window.annotate(rect, origin, endpoint)
 
     def leaveEvent(self, event):
+        if self.lens_point is not None:
+            self.lens_point = None
+            self.update()
         if self.window.measure_hover is not None:
             self.window.measure_hover = None
             self.window.measure_cursor = None
@@ -1037,6 +1061,9 @@ class Canvas(QLabel):
         super().leaveEvent(event)
 
     def keyPressEvent(self, event):
+        if event.key() == Qt.Key.Key_Escape and self.window.lens_button.isChecked():
+            self.window.lens_button.setChecked(False)
+            return
         if self.window.mode in MEASURE_MODES:
             if event.key() == Qt.Key.Key_Escape:
                 self.window.clear_measure_draft()
@@ -1248,6 +1275,7 @@ class Window(QMainWindow):
         self.extend_favorite_commands()
         for name, _ in self.groups:
             self.tools.addTab(self.ui(name))
+        self.setup_simple_toolbar(layout)
         layout.addWidget(self.tools)
         ribbon_panel = QWidget(objectName="ribbon")
         self.ribbon = QHBoxLayout(ribbon_panel)
@@ -1312,11 +1340,33 @@ class Window(QMainWindow):
         work_badge = QPushButton(self.ui("Offene Arbeiten"))
         work_badge.clicked.connect(lambda: self.show_open_work())
         self.statusBar().addPermanentWidget(work_badge)
-        for label, callback in [("‹", lambda: self.turn(-1)), ("›", lambda: self.turn(1)),
-                                ("−", lambda: self.change_zoom(-0.2)), ("+", lambda: self.change_zoom(0.2))]:
+        navigation = QWidget()
+        controls = QHBoxLayout(navigation)
+        controls.setContentsMargins(0, 0, 0, 0)
+        controls.setSpacing(3)
+        for label, delta in (("‹", -1), ("›", 1)):
             button = QPushButton(label)
-            button.clicked.connect(callback)
-            self.statusBar().addPermanentWidget(button)
+            button.clicked.connect(lambda checked=False, step=delta: self.turn(step))
+            controls.addWidget(button)
+        controls.addSpacing(9)
+        self.lens_button = QPushButton("🔍 " + self.ui("Lupe"))
+        self.lens_button.setCheckable(True)
+        self.lens_button.toggled.connect(self.toggle_lens)
+        controls.addWidget(self.lens_button)
+        self.zoom_out = QPushButton("−")
+        self.zoom_in = QPushButton("+")
+        self.zoom_value = QLabel("—")
+        self.zoom_value.setAlignment(Qt.AlignmentFlag.AlignCenter)
+        self.zoom_value.setMinimumWidth(self.zoom_value.fontMetrics().horizontalAdvance("1000 %"))
+        for button, label, step in ((self.zoom_out, "Verkleinern", -0.2), (self.zoom_in, "Vergrößern", 0.2)):
+            button.setAccessibleName(self.ui(label))
+            button.setToolTip(self.ui(label))
+            button.clicked.connect(lambda checked=False, delta=step: self.change_zoom(delta))
+        controls.addWidget(self.zoom_out)
+        controls.addWidget(self.zoom_value)
+        controls.addWidget(self.zoom_in)
+        self.statusBar().addPermanentWidget(navigation)
+        self.set_simple_view(self.favorite_settings.value("view/simple", True, bool), remember=False)
         for key, callback in [("Ctrl+O", self.open_files), ("Ctrl+S", self.save), ("Ctrl+P", self.print_dialog),
                               ("Ctrl+K", self.command_palette),
                               ("Ctrl+G", self.jump_to_page),
@@ -1911,6 +1961,64 @@ class Window(QMainWindow):
         box.exec()
         return retry is not None and box.clickedButton() is retry
 
+    def resizeEvent(self, event):
+        super().resizeEvent(event)
+        if hasattr(self, "simple_save_button"):
+            # Keep all five actions reachable even with long translated labels.
+            compact = self.width() < self.simple_full_width
+            style = Qt.ToolButtonStyle
+            self.simple_save_button.setToolButtonStyle(style.ToolButtonIconOnly if compact else style.ToolButtonTextOnly)
+
+    def setup_simple_toolbar(self, layout):
+        from PySide6.QtWidgets import QStyle
+        self.simple_toolbar = QToolBar(self.ui("Einfache Ansicht"))
+        self.simple_toolbar.setMovable(False)
+        self.simple_toolbar.setToolButtonStyle(Qt.ToolButtonStyle.ToolButtonTextOnly)
+        self.simple_panel = QWidget()
+        row = QHBoxLayout(self.simple_panel)
+        row.setContentsMargins(0, 0, 4, 0)
+        row.addWidget(self.simple_toolbar, 1)
+        layout.addWidget(self.simple_panel)
+        for label, callback in (("Öffnen", self.open_files), ("Kopie speichern", self.save),
+                                ("Drucken", self.print_dialog), ("Rückgängig", self.undo),
+                                ("Suchen", self.search)):
+            action = self.simple_toolbar.addAction(self.ui(label))
+            action.triggered.connect(lambda checked=False, run=callback: run())
+        self.more_menu = QMenu(self.ui("Weitere"), self.simple_toolbar)
+        self.more_button = QToolButton()
+        self.more_button.setText(self.ui("Weitere"))
+        self.more_button.setMenu(self.more_menu)
+        self.more_button.setPopupMode(QToolButton.ToolButtonPopupMode.InstantPopup)
+        row.addWidget(self.more_button)
+        save_action = self.simple_toolbar.actions()[1]
+        save_action.setIcon(self.style().standardIcon(QStyle.StandardPixmap.SP_DialogSaveButton))
+        self.simple_save_button = self.simple_toolbar.widgetForAction(save_action)
+        self.simple_save_button.setAccessibleName(save_action.text())
+        self.simple_full_width = self.simple_toolbar.sizeHint().width() + self.more_button.sizeHint().width() + 32
+        self.advanced_action = self.more_menu.addAction(self.ui("Erweiterte Ansicht"))
+        self.advanced_action.triggered.connect(lambda: self.set_simple_view(False))
+        self.more_menu.addAction(self.tool_search_action)
+        self.more_menu.addAction(self.common_tasks_action)
+        self.more_menu.addSeparator()
+        for title, commands in self.groups:
+            menu = self.more_menu.addMenu(self.ui(title))
+            for label, callback in commands:
+                menu.addAction(self.ui(label)).triggered.connect(lambda checked=False, run=callback: run())
+            if title == "Info":
+                menu.addAction(self.ui("Update")).triggered.connect(self.open_update_center)
+        self.simple_action = QAction(self.ui("Einfache Ansicht"), self)
+        self.simple_action.triggered.connect(lambda: self.set_simple_view(True))
+        self.favorite_toolbar.insertAction(self.favorite_toolbar.actions()[0], self.simple_action)
+
+    def set_simple_view(self, simple, remember=True):
+        self.simple_panel.setVisible(simple)
+        self.favorite_toolbar.setVisible(not simple)
+        self.favorite_toolbar.toggleViewAction().setEnabled(not simple)
+        self.tools.setVisible(not simple)
+        self.ribbon_scroll.setVisible(not simple)
+        if remember:
+            self.favorite_settings.setValue("view/simple", simple)
+
     def update_ribbon(self, index):
         while self.ribbon.count():
             item = self.ribbon.takeAt(0)
@@ -1936,6 +2044,10 @@ class Window(QMainWindow):
             button = QPushButton(self.ui(name))
             button.clicked.connect(lambda checked=False, run=callback: run())
             self.ribbon.addWidget(button)
+        if group == "Ansicht":
+            simple = QPushButton(self.ui("Einfache Ansicht"))
+            simple.clicked.connect(self.simple_action.trigger)
+            self.ribbon.addWidget(simple)
         self.ribbon.addStretch()
         self.ribbon_scroll.setFixedHeight(self.ribbon.sizeHint().height()
                                           + self.ribbon_scroll.horizontalScrollBar().sizeHint().height())
@@ -2156,12 +2268,20 @@ class Window(QMainWindow):
             self.page_cache.move_to_end(key)
         return image
 
+    def toggle_lens(self, enabled):
+        if enabled:
+            self.canvas.setFocus()
+        self.canvas.lens_point = None
+        self.canvas.update()
+
     def render(self):
+        self.canvas.lens_point = None
         self.measure_cursor = self.measure_hover = None
         session = self.current
         self.welcome.setVisible(session is None)
         self.splitter.setVisible(session is not None)
         if not session:
+            self.zoom_value.setText("—")
             self.status.setText(self.ui("Bereit"))
             return
         page = session.doc[session.page]
@@ -2203,7 +2323,9 @@ class Window(QMainWindow):
     def update_page_status(self):
         session = self.current
         plan = self.current_plan() if session.plan_measurements else None
-        label = f"Seite {session.page + 1} von {len(session.doc)}   •   {self.scale:.0%}   •   {self.mode}"
+        self.zoom_value.setText(f"{self.scale:.0%}")
+        label = self.ui_format("Seite {0} von {1}", session.page + 1, len(session.doc))
+        label += "   •   " + self.ui(self.mode)
         if plan and plan.scale:
             label += "   •   Maßstab 1 : " + format_measure(plan.scale / METRES_PER_POINT, "").strip()
         self.status.setText(label)
@@ -2257,6 +2379,7 @@ class Window(QMainWindow):
             self.schedule_thumbnails()
 
     def set_mode(self, mode):
+        self.lens_button.setChecked(False)
         self.clear_measure_draft()
         self.mode = mode
         self.canvas.setCursor(Qt.CursorShape.ArrowCursor if mode == "Lesen" else Qt.CursorShape.CrossCursor)
@@ -10650,6 +10773,77 @@ class Window(QMainWindow):
             refresh(); dialog.resize(580, 430); dialog.exec()
         except Exception as exc: self.error(exc)
 
+    def choose_pdf_target(self, suggested):
+        from PySide6.QtCore import QStandardPaths
+        import re
+        dialog = QDialog(self)
+        dialog.setWindowTitle(self.ui("PDF-Kopie speichern"))
+        layout = QVBoxLayout(dialog)
+        layout.addWidget(QLabel(self.ui("Speicherort")))
+        folder = QLineEdit(str(suggested.parent))
+        folder.setReadOnly(True)
+        folder.setObjectName("destination")
+        folder.setLayoutDirection(Qt.LayoutDirection.LeftToRight)
+        places = QGridLayout()
+        layout.addLayout(places)
+
+        def browse():
+            selected = QFileDialog.getExistingDirectory(dialog, self.ui("Speicherort"), folder.text())
+            if selected:
+                folder.setText(selected)
+
+        for i, (label, location) in enumerate((
+                ("Desktop", QStandardPaths.DesktopLocation),
+                ("Dokumente", QStandardPaths.DocumentsLocation),
+                ("Downloads", QStandardPaths.DownloadLocation),
+                ("Anderer Ordner…", None))):
+            button = QPushButton(self.ui(label))
+            button.setAutoDefault(False)
+            button.setObjectName("place" + str(i))
+            places.addWidget(button, i // 2, i % 2)
+            if location is None:
+                button.clicked.connect(browse)
+            else:
+                path = QStandardPaths.writableLocation(location)
+                button.setEnabled(bool(path) and Path(path).is_dir())
+                button.setToolTip(path)
+                button.clicked.connect(lambda checked=False, value=path: folder.setText(value))
+        layout.addWidget(folder)
+        layout.addWidget(QLabel(self.ui("Dateiname")))
+        name = QLineEdit(suggested.name)
+        name.setObjectName("filename")
+        layout.addWidget(name)
+        actions = QHBoxLayout()
+        layout.addLayout(actions)
+        accept = QPushButton(self.ui("PDF speichern"))
+        accept.setObjectName("savePdf")
+        accept.setDefault(True)
+        accept.clicked.connect(dialog.accept)
+        cancel = QPushButton(self.ui("Abbrechen"))
+        cancel.clicked.connect(dialog.reject)
+        actions.addStretch()
+        actions.addWidget(cancel)
+        actions.addWidget(accept)
+
+        def validate(text):
+            valid = (text.strip() == text and bool(text.rstrip(". ")) and
+                     text.lower() != ".pdf" and not text.endswith(".") and
+                     not re.search(r'[<>:"/\\|?*\x00-\x1f]', text) and
+                     not re.fullmatch(r'CON|PRN|AUX|NUL|COM[1-9]|LPT[1-9]', text.split('.')[0].rstrip(), re.I))
+            accept.setEnabled(valid)
+
+        name.textChanged.connect(validate)
+        validate(name.text())
+        name.setFocus()
+        name.setSelection(0, len(suggested.stem.encode("utf-16-le")) // 2)
+        dialog.resize(510, dialog.sizeHint().height())
+        try:
+            if dialog.exec() == QDialog.DialogCode.Accepted and accept.isEnabled():
+                return str(Path(folder.text()) / name.text())
+            return ""
+        finally:
+            dialog.deleteLater()
+
     def save(self):
         session = self.current
         if not session:
@@ -10661,10 +10855,13 @@ class Window(QMainWindow):
         except Exception:
             self.error(self.ui('Prüfstand konnte nicht gelesen oder gespeichert werden.'))
             return False
-        suggested = session.path.with_stem(session.path.stem + " - bearbeitet")
+        suggested = session.path.absolute().with_suffix(".pdf")
+        suggested = suggested.with_stem(suggested.stem + " - " + self.ui("bearbeitet"))
+        previous = self.favorite_settings.value("save/lastPdfFolder", "", str)
+        if previous and Path(previous).is_absolute() and Path(previous).is_dir():
+            suggested = Path(previous) / suggested.name
         while True:
-            target, _ = QFileDialog.getSaveFileName(self, self.ui("PDF-Kopie speichern"), str(suggested), "PDF-Dateien (*.pdf)",
-                                                   options=QFileDialog.Option.DontConfirmOverwrite)
+            target = self.choose_pdf_target(suggested)
             if not target:
                 return False
             if not target.lower().endswith(".pdf"):
@@ -10693,6 +10890,7 @@ class Window(QMainWindow):
                 if not self.file_error(exc, saving=True):
                     return False
                 suggested = Path(target)
+        self.favorite_settings.setValue("save/lastPdfFolder", str(Path(target).parent))
         self.statusBar().showMessage(self.ui_format('Kopie gespeichert: {0}', Path(target).name), 6500)
         session.changed = False
         session.recovery_path = Path(target).resolve()
@@ -11410,7 +11608,15 @@ class Window(QMainWindow):
             dialog.accept()
 
         buttons.accepted.connect(submit_print)
-        retry_timer.timeout.connect(render)
+        def refresh_retry():
+            # Qt and the monotonic clock can disagree near the deadline.
+            remaining = retry_after - time.monotonic()
+            if remaining > 0:
+                retry_timer.start(int(remaining * 1000) + 1)
+            else:
+                render()
+
+        retry_timer.timeout.connect(refresh_retry)
         sync_printer(); driver_defaults = settings_values()
         load_settings(); refresh_named()
         reset_remembered.clicked.connect(reset_recent); reset_remembered.setEnabled(bool(devices))

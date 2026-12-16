@@ -55,7 +55,7 @@ with TemporaryDirectory() as tmp:
   assert w.file_error(OSError(errno.ENOSPC,'fixture'),True) is True
   # Disk-full failure + cancellation retains dirty document, history and old output.
   failed=root/(code+'-failed.pdf')
-  with patch.object(QFileDialog,'getSaveFileName',return_value=(str(failed),'')),patch.object(m,'save_copy',side_effect=OSError(errno.ENOSPC,'fixture')),patch.object(w,'file_error',return_value=False):
+  with patch.object(m.Window,'choose_pdf_target',return_value=str(failed)),patch.object(m,'save_copy',side_effect=OSError(errno.ENOSPC,'fixture')),patch.object(w,'file_error',return_value=False):
    assert not w.save()
   assert s.changed and s.doc.tobytes(no_new_id=True)==before and s.history==history and w.result_path==last and not failed.exists()
   # Retry selects another location; only the second successful save clears dirty state.
@@ -64,20 +64,20 @@ with TemporaryDirectory() as tmp:
    calls.append(target)
    if len(calls)==1:raise PermissionError(errno.EACCES,'fixture')
    return real(doc,target,**kwargs)
-  with patch.object(QFileDialog,'getSaveFileName',side_effect=[(str(failed),''),(str(saved),'')]),patch.object(m,'save_copy',side_effect=flaky),patch.object(w,'file_error',return_value=True):assert w.save()
+  with patch.object(m.Window,'choose_pdf_target',side_effect=[str(failed),str(saved)]),patch.object(m,'save_copy',side_effect=flaky),patch.object(w,'file_error',return_value=True):assert w.save()
   assert len(calls)==2 and not s.changed and w.result_path==saved
   with pdf.open(saved) as doc:assert 'EDIT' in doc[0].get_text()
   assert str(root) in w.result_label.text() and saved.name in w.result_label.text()
   # Existing destination: default No keeps the file unchanged; explicit Yes writes.
   previous=saved.read_bytes();s.doc[0].insert_text((50,110),'SECOND');w.changed()
-  with patch.object(QFileDialog,'getSaveFileName',return_value=(str(saved),'')):
+  with patch.object(m.Window,'choose_pdf_target',return_value=str(saved)):
    dismiss_box();assert not w.save()
   assert saved.read_bytes()==previous and s.changed
-  with patch.object(QFileDialog,'getSaveFileName',return_value=(str(saved),'')):
+  with patch.object(m.Window,'choose_pdf_target',return_value=str(saved)):
    dismiss_box(w.ui('Ja'));assert w.save()
   # Source protected, including hard-link aliases.
   alias=root/(code+'-alias.pdf');os.link(source,alias)
-  with patch.object(QFileDialog,'getSaveFileName',return_value=(str(alias),'')),patch.object(w,'error') as err:assert not w.save()
+  with patch.object(m.Window,'choose_pdf_target',return_value=str(alias)),patch.object(w,'error') as err:assert not w.save()
   assert err.called and source.read_bytes()==original
   if code in ('de','ar','ja'):w.grab().save(str(out/(code+'-saved.png')))
   for ss in w.sessions:ss.changed=False;ss.doc.close()

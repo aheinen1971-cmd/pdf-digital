@@ -57,7 +57,7 @@ with TemporaryDirectory() as folder,pdf.open() as doc:
     if code in ('de','ar','ja'):dialog.grab().save(str(output/('summary-'+code+'.png')))
     return QDialog.DialogCode.Rejected
    with patch.object(QDialog,'exec',overview):assert not store.summary(window,doc)
-   with patch.object(type(window),'current',new_callable=PropertyMock,return_value=SimpleNamespace(doc=doc)),patch.object(QDialog,'exec',overview),patch.object(m.QFileDialog,'getSaveFileName') as target:
+   with patch.object(type(window),'current',new_callable=PropertyMock,return_value=SimpleNamespace(doc=doc)),patch.object(QDialog,'exec',overview),patch.object(m.Window,'choose_pdf_target') as target:
     assert not window.save();target.assert_not_called()
    with patch.object(QDialog,'exec',return_value=QDialog.DialogCode.Accepted):assert store.summary(window,doc)
    def mismatch(dialog):

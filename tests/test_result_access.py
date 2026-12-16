@@ -55,7 +55,7 @@ with TemporaryDirectory() as temp:
   # Real append and save: result is a new PDF; source unchanged.
   with patch.object(QFileDialog,'getOpenFileName',return_value=(str(addition),'')):w.append()
   saved=root/(code+'-combined.pdf')
-  with patch.object(QFileDialog,'getSaveFileName',return_value=(str(saved),'')):assert w.save()
+  with patch.object(m.Window,'choose_pdf_target',return_value=str(saved)):assert w.save()
   assert w.result_path==saved
   w.result_open.click();assert len(w.current.doc)==2
   assert source.read_bytes()==original
