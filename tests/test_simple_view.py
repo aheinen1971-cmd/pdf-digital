@@ -72,11 +72,12 @@ with TemporaryDirectory() as tmp:
             for item in (w.zoom_in, w.zoom_out, w.lens_button, w.zoom_value):
                 assert item.isVisible() and not item.visibleRegion().isEmpty(), code
             height = w.scroll.height()
-            assert w.zoom_value.text() == "100%"
+            initial = w.scale
+            assert w.zoom_value.text() == f"{initial:.0%}"
             w.zoom_in.click()
-            assert w.zoom_value.text() == "120%"
+            assert w.zoom_value.text() == f"{initial + 0.2:.0%}"
             w.zoom_out.click()
-            assert w.zoom_value.text() == "100%" and '%' not in w.status.text()
+            assert w.zoom_value.text() == f"{initial:.0%}" and '%' not in w.status.text()
             w.fit_page()
             assert w.zoom_value.text() == f"{w.scale:.0%}"
             w.lens_button.click()

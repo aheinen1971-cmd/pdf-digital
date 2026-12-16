@@ -30,7 +30,7 @@ if os.name == "nt":
         os.add_dll_directory(str(qt_runtime))
 
 import pymupdf as pdf
-from PySide6.QtCore import QDate, QEventLoop, QItemSelectionModel, QLibraryInfo, QLocale, QLockFile, QMimeData, QPoint, QPointF, QRect, QRectF, QSettings, QSize, Qt, QTimer, QTranslator, QUrl
+from PySide6.QtCore import QDate, QEvent, QEventLoop, QItemSelectionModel, QLibraryInfo, QLocale, QLockFile, QMimeData, QPoint, QPointF, QRect, QRectF, QSettings, QSize, Qt, QTimer, QTranslator, QUrl
 from PySide6.QtGui import QAction, QColor, QDesktopServices, QDrag, QIcon, QImage, QPageLayout, QPageSize, QPainter, QPainterPath, QPalette, QPen, QPixmap, QPolygonF, QTransform
 from PySide6.QtPrintSupport import QPrintDialog, QPrinter, QPrinterInfo
 from PySide6.QtWidgets import (
@@ -879,8 +879,33 @@ class TransferList(QListWidget):
             event.acceptProposedAction()
 
 
+def compose_pdf_mail(path, owner, *, provider=None):
+    """Ask the Windows mail client for an interactive draft with one attachment."""
+    import ctypes as c
+
+    class Attachment(c.Structure):
+        _fields_ = [("reserved", c.c_uint32), ("flags", c.c_uint32), ("position", c.c_uint32),
+                    ("path", c.c_wchar_p), ("name", c.c_wchar_p), ("type", c.c_void_p)]
+
+    class Message(c.Structure):
+        _fields_ = [("reserved", c.c_uint32), ("subject", c.c_wchar_p), ("body", c.c_wchar_p),
+                    ("kind", c.c_wchar_p), ("date", c.c_wchar_p), ("conversation", c.c_wchar_p),
+                    ("flags", c.c_uint32), ("origin", c.c_void_p), ("recipient_count", c.c_uint32),
+                    ("recipients", c.c_void_p), ("file_count", c.c_uint32), ("files", c.POINTER(Attachment))]
+
+    if provider is None:
+        provider = c.WinDLL("mapi32.dll", winmode=0x800).MAPISendMailW  # system32 only
+        provider.argtypes = [c.c_size_t, c.c_size_t, c.POINTER(Message), c.c_uint32, c.c_uint32]
+        provider.restype = c.c_uint32
+    attachment = Attachment(position=0xffffffff, path=str(path), name=path.name)
+    message = Message(subject=path.stem, file_count=1, files=c.pointer(attachment))
+    # MAPI_DIALOG | MAPI_LOGON_UI. No recipients, no background delivery.
+    return provider(0, owner, c.pointer(message), 0x8 | 0x1, 0)
+
+
 class Session:
     def __init__(self, path, password=None, snapshot=None):
+        self.manual_zoom = None
         self.path = Path(path)
         self.doc = pdf.open(stream=snapshot, filetype="pdf") if snapshot is not None else pdf.open(path)
         self.password = password
@@ -1157,7 +1182,7 @@ class Window(QMainWindow):
         self.grid_mm = 0
         self.transfer_history = []
         self.transfer_redo = []
-        self.zoom = 1.0
+        self._zoom = 1.0
         self.scale = 1.0
         self.mode = "Lesen"
         self.search_text = ""
@@ -1188,11 +1213,13 @@ class Window(QMainWindow):
         result_layout.addWidget(self.result_label, 1)
         self.result_open = QPushButton(self.ui("Ergebnis öffnen")); self.result_open.setObjectName("openSavedResult")
         self.result_folder = QPushButton(self.ui("Ordner anzeigen")); self.result_folder.setObjectName("showResultFolder")
+        self.result_mail = QPushButton(self.ui("PDF per E-Mail"))
+        self.result_mail.clicked.connect(lambda: self.email_pdf(self.result_path, self.result_stamp))
         result_close = QPushButton(self.ui("Schließen"))
         self.result_open.clicked.connect(self.open_saved_result)
         self.result_folder.clicked.connect(lambda: self.open_saved_result(folder=True))
         result_close.clicked.connect(self.result_bar.hide)
-        for button in (self.result_open, self.result_folder, result_close): result_layout.addWidget(button)
+        for button in (self.result_open, self.result_folder, self.result_mail, result_close): result_layout.addWidget(button)
         layout.addWidget(self.result_bar); self.result_bar.hide()
 
         self.tools = QTabBar()
@@ -1226,7 +1253,7 @@ class Window(QMainWindow):
                         ("Seiten zwischen PDFs", self.page_transfer_dialog)]),
             ("Bearbeiten", [("Text korrigieren", lambda: self.set_mode("Text")), ("Text einfügen", lambda: self.set_mode("Text einfügen")), ("Text formatieren", lambda: self.set_mode("Textformat")), ("Absatz bearbeiten", lambda: self.set_mode("Absatz")), ("Schwärzen", lambda: self.set_mode("Schwärzen")), ("OCR für diese Seite", self.ocr), ("OCR für das Dokument", lambda: self.ocr(True)), ("OCR-Korrektur", self.correct_ocr), ("OCR-Sprache", self.choose_ocr_language)]),
             ("Werkzeuge", [("Seiten extrahieren", self.extract), ("Scan-PDF verkleinern", self.compress), ("Scanqualität prüfen", self.review_scan_quality),
-                           ("PDF-Versionen vergleichen", self.compare), ("Versandkopie", self.prepare_send),
+                           ("PDF-Versionen vergleichen", self.compare), ("Versandkopie", self.prepare_send), ("PDF per E-Mail", self.email_current_pdf),
                            ("Versandcheck", self.dispatch_check), ("Schwärzung prüfen", self.verify_redaction)]),
             ("Messen", [("Maßstab eingeben", self.set_plan_scale),
                         ("Kalibrieren", lambda: self.start_measure("Kalibrieren")),
@@ -1308,6 +1335,9 @@ class Window(QMainWindow):
         self.scroll.setAlignment(Qt.AlignmentFlag.AlignCenter)
         self.canvas = Canvas(self)
         self.scroll.setWidget(self.canvas)
+        self.fit_timer = QTimer(self, singleShot=True, interval=80)
+        self.fit_timer.timeout.connect(self.refit_visible_page)
+        self.scroll.viewport().installEventFilter(self)
         self.splitter.addWidget(self.scroll)
         self.splitter.setSizes([170, 1030])
         self.splitter.setStretchFactor(1, 1)
@@ -1371,7 +1401,7 @@ class Window(QMainWindow):
                               ("Ctrl+K", self.command_palette),
                               ("Ctrl+G", self.jump_to_page),
                               ("Ctrl+Z", self.undo), ("Ctrl+Y", self.redo), ("Ctrl+F", self.search), ("PgUp", lambda: self.turn(-1)),
-                              ("PgDown", lambda: self.turn(1)), ("Escape", lambda: self.set_mode("Lesen"))]:
+                              ("PgDown", lambda: self.turn(1)), ("Escape", lambda: self.lens_button.setChecked(False) if self.lens_button.isChecked() else self.set_mode("Lesen"))]:
             action = QAction(self)
             action.setShortcut(key)
             action.triggered.connect(callback)
@@ -2052,12 +2082,19 @@ class Window(QMainWindow):
         self.ribbon_scroll.setFixedHeight(self.ribbon.sizeHint().height()
                                           + self.ribbon_scroll.horizontalScrollBar().sizeHint().height())
 
-    def offer_saved_result(self, path, description=""):
+    def offer_saved_result(self, path, description="", *, saved=True):
         self.result_path = Path(path).resolve()
-        text = self.ui_format('Kopie gespeichert: {0}', self.result_path.name)
+        text = self.ui_format('Kopie gespeichert: {0}', self.result_path.name) if saved else self.result_path.name
         self.result_label.setText(text + "\n" + self.ui_format("Speicherort: {0}", str(self.result_path.parent))
                                   + ("\n" + description if description else ""))
         self.result_label.setToolTip(str(self.result_path))
+        self.result_stamp = None
+        if self.result_path.suffix.lower() == ".pdf":
+            try:
+                self.result_stamp = file_signature(self.result_path)
+            except OSError:
+                pass
+        self.result_mail.setVisible(self.result_stamp is not None)
         self.result_bar.show()
 
     def open_saved_result(self, checked=False, folder=False):
@@ -2286,6 +2323,14 @@ class Window(QMainWindow):
             return
         page = session.doc[session.page]
         try:
+            if session.manual_zoom is None:
+                self.centralWidget().layout().activate()
+                viewport = self.scroll.maximumViewportSize()
+                self.fit_size = viewport
+                self._zoom = max(0.001, min((viewport.width() - 26) / page.rect.width,
+                                             (viewport.height() - 26) / page.rect.height, 4.0))
+            else:
+                self._zoom = session.manual_zoom
             self.scale = min(self.zoom, 4096 / max(page.rect.width, page.rect.height))
             image = self.displayed_page(session, page)
             fields = self.form_highlights(session, page)
@@ -2350,6 +2395,26 @@ class Window(QMainWindow):
             if ok:
                 self.thumbs.setCurrentRow(page - 1)
 
+    @property
+    def zoom(self):
+        return self._zoom
+
+    @zoom.setter
+    def zoom(self, value):
+        self._zoom = value
+        if self.current:
+            self.current.manual_zoom = value
+
+    def eventFilter(self, watched, event):
+        if event.type() == QEvent.Type.Resize and watched is self.scroll.viewport():
+            self.fit_timer.start()
+        return super().eventFilter(watched, event)
+
+    def refit_visible_page(self):
+        if (self.current and self.current.manual_zoom is None and self.isVisible()
+                and self.scroll.maximumViewportSize() != getattr(self, "fit_size", None)):
+            self.render()
+
     def change_zoom(self, delta):
         self.zoom = max(0.2, min(4, self.zoom + delta))
         self.render()
@@ -2362,10 +2427,7 @@ class Window(QMainWindow):
 
     def fit_page(self):
         if self.current:
-            page = self.current.doc[self.current.page]
-            viewport = self.scroll.viewport()
-            self.zoom = max(0.01, min((viewport.width() - 26) / page.rect.width,
-                                      (viewport.height() - 26) / page.rect.height))
+            self.current.manual_zoom = None
             self.render()
             self.scroll.horizontalScrollBar().setValue(0)
             self.scroll.verticalScrollBar().setValue(0)
@@ -9188,6 +9250,32 @@ class Window(QMainWindow):
             dialog.deleteLater()
 
 
+    def email_current_pdf(self):
+        session = self.current
+        if not session:
+            selected, _ = QFileDialog.getOpenFileName(self, self.ui("PDF öffnen"), "", "PDF (*.pdf)")
+            if not selected:
+                return
+            session = self.open_path(selected)
+            if not session:
+                return
+        if session.changed and not self.save():
+            return
+        self.email_pdf(session.recovery_path, session.plan_source_stamp)
+
+    def email_pdf(self, path, stamp):
+        try:
+            if (not path or path.suffix.lower() != ".pdf" or not path.is_file()
+                    or stamp is None or file_signature(path) != stamp):
+                self.error(self.ui("Datei geändert oder nicht verfügbar. Bitte erneut als Kopie speichern."))
+                return
+            result = compose_pdf_mail(path, int(self.winId()))
+        except (AttributeError, OSError):
+            result = -1
+        if result not in (0, 1):  # user cancellation is normal
+            self.offer_saved_result(path, saved=False)
+            self.error(self.ui("Kein passendes E-Mail-Programm verfügbar. Öffne den Ordner und füge die PDF selbst an."))
+
     def prepare_send(self):
         session = self.current
         if not session:
@@ -9247,6 +9335,8 @@ class Window(QMainWindow):
                         os.replace(temp, target)
                     finally:
                         Path(temp).unlink(missing_ok=True)
+                    self.remember_pdf_folder(target.absolute().parent)
+                    self.offer_saved_result(target)
                     self.statusBar().showMessage(self.ui_format('Versandkopie gespeichert: {0}', target.name), 6500)
         except Exception as exc:
             self.error(exc)
@@ -10773,6 +10863,25 @@ class Window(QMainWindow):
             refresh(); dialog.resize(580, 430); dialog.exec()
         except Exception as exc: self.error(exc)
 
+    def recent_pdf_folders(self):
+        saved = self.favorite_settings.value("save/recentPdfFolders", [])
+        last = self.favorite_settings.value("save/lastPdfFolder", "", str)
+        folders = []
+        for raw in [last] + (saved if isinstance(saved, list) else []):
+            if not isinstance(raw, str) or not raw or "\x00" in raw:
+                continue
+            path = Path(raw)
+            if path.is_absolute() and path not in folders:
+                folders.append(path)
+            if len(folders) == 5:
+                break
+        return folders
+
+    def remember_pdf_folder(self, path):
+        history = [str(path)] + [str(p) for p in self.recent_pdf_folders() if p != path]
+        self.favorite_settings.setValue("save/recentPdfFolders", history[:5])
+        self.favorite_settings.setValue("save/lastPdfFolder", str(path))
+
     def choose_pdf_target(self, suggested):
         from PySide6.QtCore import QStandardPaths
         import re
@@ -10808,6 +10917,28 @@ class Window(QMainWindow):
                 button.setEnabled(bool(path) and Path(path).is_dir())
                 button.setToolTip(path)
                 button.clicked.connect(lambda checked=False, value=path: folder.setText(value))
+        folders = self.recent_pdf_folders()
+        if folders:
+            recent = QComboBox()
+            recent.setObjectName("recentPdfFolders")
+            recent.setAccessibleName(self.ui("Zuletzt verwendete Ordner"))
+            recent.setSizeAdjustPolicy(QComboBox.SizeAdjustPolicy.AdjustToMinimumContentsLengthWithIcon)
+            recent.addItem(self.ui("Zuletzt verwendete Ordner"))
+            for path in folders:
+                recent.addItem(str(path))
+                recent.setItemData(recent.count()-1, str(path), Qt.ItemDataRole.ToolTipRole)
+
+            def select_folder(index):
+                recent.setCurrentIndex(0)
+                if index > 0:
+                    path = folders[index-1]
+                    if path.is_dir():
+                        folder.setText(str(path))
+                    else:
+                        self.error(self.ui("Ordner nicht verfügbar. Bitte einen anderen Ordner wählen."))
+
+            recent.activated.connect(select_folder)
+            layout.addWidget(recent)
         layout.addWidget(folder)
         layout.addWidget(QLabel(self.ui("Dateiname")))
         name = QLineEdit(suggested.name)
@@ -10857,9 +10988,9 @@ class Window(QMainWindow):
             return False
         suggested = session.path.absolute().with_suffix(".pdf")
         suggested = suggested.with_stem(suggested.stem + " - " + self.ui("bearbeitet"))
-        previous = self.favorite_settings.value("save/lastPdfFolder", "", str)
-        if previous and Path(previous).is_absolute() and Path(previous).is_dir():
-            suggested = Path(previous) / suggested.name
+        previous = next((p for p in self.recent_pdf_folders() if p.is_dir()), None)
+        if previous:
+            suggested = previous / suggested.name
         while True:
             target = self.choose_pdf_target(suggested)
             if not target:
@@ -10890,7 +11021,7 @@ class Window(QMainWindow):
                 if not self.file_error(exc, saving=True):
                     return False
                 suggested = Path(target)
-        self.favorite_settings.setValue("save/lastPdfFolder", str(Path(target).parent))
+        self.remember_pdf_folder(Path(target).absolute().parent)
         self.statusBar().showMessage(self.ui_format('Kopie gespeichert: {0}', Path(target).name), 6500)
         session.changed = False
         session.recovery_path = Path(target).resolve()

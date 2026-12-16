@@ -1,5 +1,10 @@
 {
   "en-US": {
+    "Zuletzt verwendete Ordner": "Recent folders",
+    "Ordner nicht verfügbar. Bitte einen anderen Ordner wählen.": "Folder unavailable. Choose another folder.",
+    "PDF per E-Mail": "Email PDF",
+    "Datei geändert oder nicht verfügbar. Bitte erneut als Kopie speichern.": "File changed or unavailable. Save a new copy.",
+    "Kein passendes E-Mail-Programm verfügbar. Öffne den Ordner und füge die PDF selbst an.": "No compatible email app available. Open the folder and attach the PDF manually.",
     "Weitere": "More",
     "Einfache Ansicht": "Simple view",
     "Erweiterte Ansicht": "Advanced view",
@@ -1495,6 +1500,11 @@
     "Update erfolgreich. Sprache, Werkzeugleiste, Druckvorlagen und Lesestellen sind unverändert.": "Update successful. Language, toolbar, print presets and reading positions are unchanged."
   },
   "fr": {
+    "Zuletzt verwendete Ordner": "Dossiers récents",
+    "Ordner nicht verfügbar. Bitte einen anderen Ordner wählen.": "Dossier indisponible. Choisissez un autre dossier.",
+    "PDF per E-Mail": "PDF par e-mail",
+    "Datei geändert oder nicht verfügbar. Bitte erneut als Kopie speichern.": "Fichier modifié ou indisponible. Enregistrez une nouvelle copie.",
+    "Kein passendes E-Mail-Programm verfügbar. Öffne den Ordner und füge die PDF selbst an.": "Aucune application de messagerie compatible. Ouvrez le dossier et joignez le PDF manuellement.",
     "Weitere": "Plus",
     "Einfache Ansicht": "Vue simple",
     "Erweiterte Ansicht": "Vue avancée",
@@ -2990,6 +3000,11 @@
     "Update erfolgreich. Sprache, Werkzeugleiste, Druckvorlagen und Lesestellen sind unverändert.": "Mise à jour réussie. La langue, la barre d’outils, les préréglages d’impression et les positions de lecture sont inchangés."
   },
   "es-ES": {
+    "Zuletzt verwendete Ordner": "Carpetas recientes",
+    "Ordner nicht verfügbar. Bitte einen anderen Ordner wählen.": "Carpeta no disponible. Elige otra.",
+    "PDF per E-Mail": "PDF por correo",
+    "Datei geändert oder nicht verfügbar. Bitte erneut als Kopie speichern.": "Archivo modificado o no disponible. Guarda otra copia.",
+    "Kein passendes E-Mail-Programm verfügbar. Öffne den Ordner und füge die PDF selbst an.": "No hay una aplicación de correo compatible. Abre la carpeta y adjunta el PDF manualmente.",
     "Weitere": "Más",
     "Einfache Ansicht": "Vista sencilla",
     "Erweiterte Ansicht": "Vista avanzada",
@@ -4485,6 +4500,11 @@
     "Update erfolgreich. Sprache, Werkzeugleiste, Druckvorlagen und Lesestellen sind unverändert.": "Actualización completada. El idioma, la barra de herramientas, los ajustes de impresión y las posiciones de lectura no han cambiado."
   },
   "nl": {
+    "Zuletzt verwendete Ordner": "Recente mappen",
+    "Ordner nicht verfügbar. Bitte einen anderen Ordner wählen.": "Map niet beschikbaar. Kies een andere map.",
+    "PDF per E-Mail": "PDF e-mailen",
+    "Datei geändert oder nicht verfügbar. Bitte erneut als Kopie speichern.": "Bestand gewijzigd of niet beschikbaar. Sla een nieuwe kopie op.",
+    "Kein passendes E-Mail-Programm verfügbar. Öffne den Ordner und füge die PDF selbst an.": "Geen geschikt e-mailprogramma beschikbaar. Open de map en voeg de PDF zelf toe.",
     "Weitere": "Meer",
     "Einfache Ansicht": "Eenvoudige weergave",
     "Erweiterte Ansicht": "Geavanceerde weergave",
@@ -5980,6 +6000,11 @@
     "Update erfolgreich. Sprache, Werkzeugleiste, Druckvorlagen und Lesestellen sind unverändert.": "Update geslaagd. Taal, werkbalk, afdrukinstellingen en leesposities zijn ongewijzigd."
   },
   "it": {
+    "Zuletzt verwendete Ordner": "Cartelle recenti",
+    "Ordner nicht verfügbar. Bitte einen anderen Ordner wählen.": "Cartella non disponibile. Scegline un’altra.",
+    "PDF per E-Mail": "PDF via e-mail",
+    "Datei geändert oder nicht verfügbar. Bitte erneut als Kopie speichern.": "File modificato o non disponibile. Salva una nuova copia.",
+    "Kein passendes E-Mail-Programm verfügbar. Öffne den Ordner und füge die PDF selbst an.": "Nessun programma di posta compatibile. Apri la cartella e allega il PDF manualmente.",
     "Weitere": "Altro",
     "Einfache Ansicht": "Vista semplice",
     "Erweiterte Ansicht": "Vista avanzata",
@@ -7475,6 +7500,11 @@
     "Update erfolgreich. Sprache, Werkzeugleiste, Druckvorlagen und Lesestellen sind unverändert.": "Aggiornamento riuscito. Lingua, barra degli strumenti, impostazioni di stampa e posizioni di lettura sono invariate."
   },
   "pt-PT": {
+    "Zuletzt verwendete Ordner": "Pastas recentes",
+    "Ordner nicht verfügbar. Bitte einen anderen Ordner wählen.": "Pasta indisponível. Escolha outra.",
+    "PDF per E-Mail": "PDF por e-mail",
+    "Datei geändert oder nicht verfügbar. Bitte erneut als Kopie speichern.": "Ficheiro alterado ou indisponível. Guarde outra cópia.",
+    "Kein passendes E-Mail-Programm verfügbar. Öffne den Ordner und füge die PDF selbst an.": "Não há uma aplicação de correio compatível. Abra a pasta e anexe o PDF manualmente.",
     "Weitere": "Mais",
     "Einfache Ansicht": "Vista simples",
     "Erweiterte Ansicht": "Vista avançada",
@@ -8970,6 +9000,11 @@
     "Update erfolgreich. Sprache, Werkzeugleiste, Druckvorlagen und Lesestellen sind unverändert.": "Atualização concluída. O idioma, a barra de ferramentas, as predefinições de impressão e as posições de leitura não mudaram."
   },
   "pl": {
+    "Zuletzt verwendete Ordner": "Ostatnie foldery",
+    "Ordner nicht verfügbar. Bitte einen anderen Ordner wählen.": "Folder niedostępny. Wybierz inny.",
+    "PDF per E-Mail": "PDF e-mailem",
+    "Datei geändert oder nicht verfügbar. Bitte erneut als Kopie speichern.": "Plik zmieniony lub niedostępny. Zapisz nową kopię.",
+    "Kein passendes E-Mail-Programm verfügbar. Öffne den Ordner und füge die PDF selbst an.": "Brak zgodnego programu pocztowego. Otwórz folder i ręcznie załącz PDF.",
     "Weitere": "Więcej",
     "Einfache Ansicht": "Widok prosty",
     "Erweiterte Ansicht": "Widok zaawansowany",
@@ -10465,6 +10500,11 @@
     "Update erfolgreich. Sprache, Werkzeugleiste, Druckvorlagen und Lesestellen sind unverändert.": "Aktualizacja zakończona. Język, pasek narzędzi, ustawienia drukowania i miejsca czytania pozostały bez zmian."
   },
   "cs": {
+    "Zuletzt verwendete Ordner": "Poslední složky",
+    "Ordner nicht verfügbar. Bitte einen anderen Ordner wählen.": "Složka není dostupná. Vyberte jinou.",
+    "PDF per E-Mail": "PDF e-mailem",
+    "Datei geändert oder nicht verfügbar. Bitte erneut als Kopie speichern.": "Soubor se změnil nebo není dostupný. Uložte novou kopii.",
+    "Kein passendes E-Mail-Programm verfügbar. Öffne den Ordner und füge die PDF selbst an.": "Chybí kompatibilní poštovní aplikace. Otevřete složku a přiložte PDF ručně.",
     "Weitere": "Další",
     "Einfache Ansicht": "Jednoduché zobrazení",
     "Erweiterte Ansicht": "Pokročilé zobrazení",
@@ -11960,6 +12000,11 @@
     "Update erfolgreich. Sprache, Werkzeugleiste, Druckvorlagen und Lesestellen sind unverändert.": "Aktualizace proběhla úspěšně. Jazyk, panel nástrojů, předvolby tisku a místa čtení zůstaly beze změny."
   },
   "da": {
+    "Zuletzt verwendete Ordner": "Seneste mapper",
+    "Ordner nicht verfügbar. Bitte einen anderen Ordner wählen.": "Mappen er ikke tilgængelig. Vælg en anden.",
+    "PDF per E-Mail": "PDF via mail",
+    "Datei geändert oder nicht verfügbar. Bitte erneut als Kopie speichern.": "Filen er ændret eller utilgængelig. Gem en ny kopi.",
+    "Kein passendes E-Mail-Programm verfügbar. Öffne den Ordner und füge die PDF selbst an.": "Intet kompatibelt mailprogram. Åbn mappen og vedhæft PDF-filen manuelt.",
     "Weitere": "Mere",
     "Einfache Ansicht": "Enkel visning",
     "Erweiterte Ansicht": "Avanceret visning",
@@ -13455,6 +13500,11 @@
     "Update erfolgreich. Sprache, Werkzeugleiste, Druckvorlagen und Lesestellen sind unverändert.": "Opdateringen lykkedes. Sprog, værktøjslinje, udskriftsindstillinger og læsepositioner er uændrede."
   },
   "sv-SE": {
+    "Zuletzt verwendete Ordner": "Senaste mappar",
+    "Ordner nicht verfügbar. Bitte einen anderen Ordner wählen.": "Mappen är inte tillgänglig. Välj en annan.",
+    "PDF per E-Mail": "PDF via e-post",
+    "Datei geändert oder nicht verfügbar. Bitte erneut als Kopie speichern.": "Filen har ändrats eller är inte tillgänglig. Spara en ny kopia.",
+    "Kein passendes E-Mail-Programm verfügbar. Öffne den Ordner und füge die PDF selbst an.": "Inget kompatibelt e-postprogram. Öppna mappen och bifoga PDF-filen manuellt.",
     "Weitere": "Mer",
     "Einfache Ansicht": "Enkel vy",
     "Erweiterte Ansicht": "Avancerad vy",
@@ -14950,6 +15000,11 @@
     "Update erfolgreich. Sprache, Werkzeugleiste, Druckvorlagen und Lesestellen sind unverändert.": "Uppdateringen lyckades. Språk, verktygsfält, utskriftsinställningar och läspositioner är oförändrade."
   },
   "nb-NO": {
+    "Zuletzt verwendete Ordner": "Siste mapper",
+    "Ordner nicht verfügbar. Bitte einen anderen Ordner wählen.": "Mappen er ikke tilgjengelig. Velg en annen.",
+    "PDF per E-Mail": "PDF via e-post",
+    "Datei geändert oder nicht verfügbar. Bitte erneut als Kopie speichern.": "Filen er endret eller utilgjengelig. Lagre en ny kopi.",
+    "Kein passendes E-Mail-Programm verfügbar. Öffne den Ordner und füge die PDF selbst an.": "Ingen kompatibel e-postapp. Åpne mappen og legg ved PDF-filen manuelt.",
     "Weitere": "Mer",
     "Einfache Ansicht": "Enkel visning",
     "Erweiterte Ansicht": "Avansert visning",
@@ -16445,6 +16500,11 @@
     "Update erfolgreich. Sprache, Werkzeugleiste, Druckvorlagen und Lesestellen sind unverändert.": "Oppdateringen var vellykket. Språk, verktøylinje, utskriftsinnstillinger og leseposisjoner er uendret."
   },
   "fi": {
+    "Zuletzt verwendete Ordner": "Viimeksi käytetyt kansiot",
+    "Ordner nicht verfügbar. Bitte einen anderen Ordner wählen.": "Kansio ei ole käytettävissä. Valitse toinen.",
+    "PDF per E-Mail": "PDF sähköpostiin",
+    "Datei geändert oder nicht verfügbar. Bitte erneut als Kopie speichern.": "Tiedosto on muuttunut tai ei ole käytettävissä. Tallenna uusi kopio.",
+    "Kein passendes E-Mail-Programm verfügbar. Öffne den Ordner und füge die PDF selbst an.": "Yhteensopivaa sähköpostiohjelmaa ei ole. Avaa kansio ja liitä PDF itse.",
     "Weitere": "Lisää",
     "Einfache Ansicht": "Yksinkertainen näkymä",
     "Erweiterte Ansicht": "Laajennettu näkymä",
@@ -17940,6 +18000,11 @@
     "Update erfolgreich. Sprache, Werkzeugleiste, Druckvorlagen und Lesestellen sind unverändert.": "Päivitys onnistui. Kieli, työkalupalkki, tulostusasetukset ja lukukohdat ovat ennallaan."
   },
   "tr": {
+    "Zuletzt verwendete Ordner": "Son klasörler",
+    "Ordner nicht verfügbar. Bitte einen anderen Ordner wählen.": "Klasör kullanılamıyor. Başka bir klasör seçin.",
+    "PDF per E-Mail": "PDF’yi e-postaya ekle",
+    "Datei geändert oder nicht verfügbar. Bitte erneut als Kopie speichern.": "Dosya değişti veya kullanılamıyor. Yeni bir kopya kaydedin.",
+    "Kein passendes E-Mail-Programm verfügbar. Öffne den Ordner und füge die PDF selbst an.": "Uyumlu e-posta uygulaması yok. Klasörü açın ve PDF’yi elle ekleyin.",
     "Weitere": "Diğer",
     "Einfache Ansicht": "Basit görünüm",
     "Erweiterte Ansicht": "Gelişmiş görünüm",
@@ -19435,6 +19500,11 @@
     "Update erfolgreich. Sprache, Werkzeugleiste, Druckvorlagen und Lesestellen sind unverändert.": "Güncelleme başarılı. Dil, araç çubuğu, yazdırma ön ayarları ve okuma konumları değişmedi."
   },
   "uk": {
+    "Zuletzt verwendete Ordner": "Останні папки",
+    "Ordner nicht verfügbar. Bitte einen anderen Ordner wählen.": "Папка недоступна. Виберіть іншу.",
+    "PDF per E-Mail": "PDF поштою",
+    "Datei geändert oder nicht verfügbar. Bitte erneut als Kopie speichern.": "Файл змінено або він недоступний. Збережіть нову копію.",
+    "Kein passendes E-Mail-Programm verfügbar. Öffne den Ordner und füge die PDF selbst an.": "Немає сумісної поштової програми. Відкрийте папку й додайте PDF вручну.",
     "Weitere": "Ще",
     "Einfache Ansicht": "Простий вигляд",
     "Erweiterte Ansicht": "Розширений вигляд",
@@ -20930,6 +21000,11 @@
     "Update erfolgreich. Sprache, Werkzeugleiste, Druckvorlagen und Lesestellen sind unverändert.": "Оновлення успішне. Мова, панель інструментів, налаштування друку та місця читання не змінилися."
   },
   "el": {
+    "Zuletzt verwendete Ordner": "Πρόσφατοι φάκελοι",
+    "Ordner nicht verfügbar. Bitte einen anderen Ordner wählen.": "Μη διαθέσιμος φάκελος. Επιλέξτε άλλον.",
+    "PDF per E-Mail": "PDF με email",
+    "Datei geändert oder nicht verfügbar. Bitte erneut als Kopie speichern.": "Το αρχείο άλλαξε ή δεν είναι διαθέσιμο. Αποθηκεύστε νέο αντίγραφο.",
+    "Kein passendes E-Mail-Programm verfügbar. Öffne den Ordner und füge die PDF selbst an.": "Δεν υπάρχει συμβατή εφαρμογή email. Ανοίξτε τον φάκελο και επισυνάψτε το PDF χειροκίνητα.",
     "Weitere": "Περισσότερα",
     "Einfache Ansicht": "Απλή προβολή",
     "Erweiterte Ansicht": "Σύνθετη προβολή",
@@ -22425,6 +22500,11 @@
     "Update erfolgreich. Sprache, Werkzeugleiste, Druckvorlagen und Lesestellen sind unverändert.": "Η ενημέρωση ολοκληρώθηκε. Η γλώσσα, η γραμμή εργαλείων, οι ρυθμίσεις εκτύπωσης και οι θέσεις ανάγνωσης παρέμειναν ίδιες."
   },
   "ja": {
+    "Zuletzt verwendete Ordner": "最近のフォルダー",
+    "Ordner nicht verfügbar. Bitte einen anderen Ordner wählen.": "このフォルダーは使用できません。別のフォルダーを選択してください。",
+    "PDF per E-Mail": "PDFをメールに添付",
+    "Datei geändert oder nicht verfügbar. Bitte erneut als Kopie speichern.": "ファイルが変更されたか使用できません。新しいコピーを保存してください。",
+    "Kein passendes E-Mail-Programm verfügbar. Öffne den Ordner und füge die PDF selbst an.": "対応するメールアプリがありません。フォルダーを開いてPDFを手動で添付してください。",
     "Weitere": "その他",
     "Einfache Ansicht": "シンプル表示",
     "Erweiterte Ansicht": "詳細表示",
@@ -23920,6 +24000,11 @@
     "Update erfolgreich. Sprache, Werkzeugleiste, Druckvorlagen und Lesestellen sind unverändert.": "更新が完了しました。言語、ツールバー、印刷設定、読みかけの位置は変更されていません。"
   },
   "ko": {
+    "Zuletzt verwendete Ordner": "최근 폴더",
+    "Ordner nicht verfügbar. Bitte einen anderen Ordner wählen.": "폴더를 사용할 수 없습니다. 다른 폴더를 선택하세요.",
+    "PDF per E-Mail": "PDF 메일 첨부",
+    "Datei geändert oder nicht verfügbar. Bitte erneut als Kopie speichern.": "파일이 변경되었거나 사용할 수 없습니다. 새 사본을 저장하세요.",
+    "Kein passendes E-Mail-Programm verfügbar. Öffne den Ordner und füge die PDF selbst an.": "호환되는 메일 앱이 없습니다. 폴더를 열어 PDF를 직접 첨부하세요.",
     "Weitere": "더 보기",
     "Einfache Ansicht": "간단히 보기",
     "Erweiterte Ansicht": "고급 보기",
@@ -25415,6 +25500,11 @@
     "Update erfolgreich. Sprache, Werkzeugleiste, Druckvorlagen und Lesestellen sind unverändert.": "업데이트가 완료되었습니다. 언어, 도구 모음, 인쇄 설정 및 읽던 위치가 그대로 유지되었습니다."
   },
   "ar": {
+    "Zuletzt verwendete Ordner": "المجلدات الأخيرة",
+    "Ordner nicht verfügbar. Bitte einen anderen Ordner wählen.": "المجلد غير متاح. اختر مجلدًا آخر.",
+    "PDF per E-Mail": "إرفاق PDF بالبريد",
+    "Datei geändert oder nicht verfügbar. Bitte erneut als Kopie speichern.": "تغير الملف أو لم يعد متاحًا. احفظ نسخة جديدة.",
+    "Kein passendes E-Mail-Programm verfügbar. Öffne den Ordner und füge die PDF selbst an.": "لا يوجد تطبيق بريد متوافق. افتح المجلد وأرفق ملف PDF يدويًا.",
     "Weitere": "المزيد",
     "Einfache Ansicht": "عرض مبسط",
     "Erweiterte Ansicht": "عرض متقدم",
@@ -26910,6 +27000,11 @@
     "Update erfolgreich. Sprache, Werkzeugleiste, Druckvorlagen und Lesestellen sind unverändert.": "اكتمل التحديث. لم تتغير اللغة وشريط الأدوات وإعدادات الطباعة ومواضع القراءة."
   },
   "he": {
+    "Zuletzt verwendete Ordner": "תיקיות אחרונות",
+    "Ordner nicht verfügbar. Bitte einen anderen Ordner wählen.": "התיקייה אינה זמינה. יש לבחור תיקייה אחרת.",
+    "PDF per E-Mail": "צירוף PDF למייל",
+    "Datei geändert oder nicht verfügbar. Bitte erneut als Kopie speichern.": "הקובץ השתנה או אינו זמין. יש לשמור עותק חדש.",
+    "Kein passendes E-Mail-Programm verfügbar. Öffne den Ordner und füge die PDF selbst an.": "אין יישום דואר תואם. יש לפתוח את התיקייה ולצרף את קובץ ה־PDF ידנית.",
     "Weitere": "עוד",
     "Einfache Ansicht": "תצוגה פשוטה",
     "Erweiterte Ansicht": "תצוגה מתקדמת",

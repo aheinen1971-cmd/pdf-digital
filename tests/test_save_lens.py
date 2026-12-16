@@ -32,6 +32,7 @@ with TemporaryDirectory() as temp:
         app.processEvents()
         assert w.ui_language == code
         assert w.lens_button.isVisible() and w.ui('Lupe') in w.lens_button.text()
+        QTest.qWait(120)  # let the initial viewport settle before using the lens
         scale = w.scale
         before = w.canvas.grab().toImage()
         w.lens_button.click()
@@ -41,7 +42,7 @@ with TemporaryDirectory() as temp:
         QTest.mouseClick(w.canvas, Qt.LeftButton, pos=point)
         assert w.canvas.lens_point == point and w.canvas.grab().toImage() != before
         QTest.keyClick(w.canvas, Qt.Key_Escape)
-        assert w.canvas.grab().toImage() == before and not w.current.changed and w.scale == scale
+        assert w.canvas.grab().toImage() == before and not w.current.changed and w.scale == scale, (scale,w.scale,before.size(),w.canvas.size(),w.canvas.lens_point)
         errors = []
         def select(cancel=False):
             dlg = app.activeModalWidget()
