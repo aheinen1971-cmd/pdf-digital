@@ -1,6 +1,10 @@
-# PDF Digital 1.98.0 für Windows
+# PDF Digital 1.99.0 für Windows
 
 **Alles finden und bearbeiten**
+
+### Neu in 1.99.0 – Sicherere Wiederherstellung
+
+Bei einem Speicherfehler bleibt die letzte vollständige Sitzungssicherung erhalten. Beim nächsten Start siehst du die Zahl offener PDFs und ungespeicherter Dokumente. Vor dem endgültigen Verwerfen fragt PDF Digital noch einmal nach.
 
 ### Neu in 1.98.0: Seitenanpassung, Speicherordner und E-Mail
 
@@ -262,7 +266,7 @@ speichert und druckt ohne Demo-Wasserzeichen.
 
 ## Starten
 
-1. Windows-ZIP vollständig entpacken und `PDF-Werkbank-1.98.0.exe` starten.
+1. Windows-ZIP vollständig entpacken und `PDF-Werkbank-1.99.0.exe` starten.
 2. Beim ersten Start den Download der Laufzeitpakete bestätigen. Der
    Starter lädt rund 200 MB aus den in `DEPENDENCIES.tsv` dokumentierten
    Originalquellen und prüft jede Datei mit SHA-256. Die Einrichtung

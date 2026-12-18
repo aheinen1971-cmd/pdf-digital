@@ -79,6 +79,7 @@ with TemporaryDirectory() as folder:
             assert "/N" in check.xref_object(field.xref)
             assert check[0].get_images(full=True)[0][2] < doc[0].get_images(full=True)[0][2]
             check[0].get_pixmap().save(root / "compact-preview.png")
+        pdf.TOOLS.store_shrink(100)
         original_pixels = doc[0].get_pixmap().samples
 
     window = Window()
@@ -91,12 +92,20 @@ with TemporaryDirectory() as folder:
     assert reports[0][3][0] == 3 and reports[0][3][2], reports
     for index in (0, 1):
         assert "Prüfung für die PDF Werkbank" in window.current.doc[index].get_text()
+        pdf.TOOLS.store_shrink(100)
         assert window.current.doc[index].get_pixmap().samples == original_pixels
     searchable = folder / "Durchsuchbar.pdf"
     save_copy(window.current.doc, searchable)
-    with pdf.open(searchable) as check:
+    with pdf.open(original) as pre, pdf.open(searchable) as check:
+        for i in (0, 1):
+            pdf.TOOLS.store_shrink(100)
+            before_pixels = pre[i].get_pixmap().samples
+            pdf.TOOLS.store_shrink(100)
+            assert check[i].get_pixmap().samples == before_pixels
+            assert pre.xref_stream(pre[i].get_images()[0][0]) == check.xref_stream(check[i].get_images()[0][0])
         assert all(check[i].search_for("Prüfung") for i in (0, 1))
         assert check[2].get_text().startswith("Vorhandener Text")
     window.undo()
     assert not window.current.doc[0].get_text().strip()
+    window.current.doc.close()
     print(f"Auszug, Vergleich, Komprimierung ({size_before} → {size_after} Byte), Dokument-OCR und Rückgängig geprüft.")

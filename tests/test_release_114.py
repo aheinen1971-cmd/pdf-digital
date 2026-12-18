@@ -64,7 +64,7 @@ try:
         settings.remove("workspace/maps")
         with patch.object(QInputDialog, "getText", return_value=("Testvorgang", True)), patch.object(
                 QMessageBox, "question", return_value=QMessageBox.StandardButton.Yes), patch.object(
-                QFileDialog, "getSaveFileName", return_value=(str(edited), "")):
+                window, "choose_pdf_target", return_value=str(edited)):
             window.save_workspace()
         records = json.loads(settings.value("workspace/maps", "", str))["Testvorgang"]
         assert Path(records[0]["path"]) == edited and records[0]["page"] == 199 and records[1]["active"]
