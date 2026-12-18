@@ -28,6 +28,7 @@ class Recovery:
         self.folder.mkdir(parents=True)
         self.lock = self.acquire(self.folder)
         self.last_manifest = None
+        self.snapshots = {}
         if self.lock is None:
             raise OSError("Die lokale Wiederherstellung konnte nicht eingerichtet werden.")
 
@@ -40,7 +41,7 @@ class Recovery:
     @staticmethod
     def records(folder):
         entries = json.loads((folder / "tabs.json").read_text(encoding="utf-8"))
-        if not isinstance(entries, list):
+        if not isinstance(entries, list) or not all(isinstance(item, dict) for item in entries):
             raise ValueError("Ungültige Wiederherstellungsdatei.")
         return entries
 
@@ -53,20 +54,38 @@ class Recovery:
 
     def save(self, sessions, current):
         records = []
-        keep = set()
-        for session in sessions:
-            filename = session.recovery_id + ".pdf"
-            path = self.folder / filename
-            if session.changed:
-                if session.recovery_dirty or not path.exists():
-                    atomic_write(path, session.doc.tobytes(encryption=pdf.PDF_ENCRYPT_KEEP))
-                    session.recovery_dirty = False
-                keep.add(filename)
-            records.append({"path": str(session.recovery_path), "page": session.page,
-                            "snapshot": filename if session.changed else None, "active": session is current})
-        if records != self.last_manifest:
-            atomic_write(self.folder / "tabs.json", json.dumps(records, ensure_ascii=False).encode("utf-8"))
-            self.last_manifest = records
+        snapshots = {}
+        saved = []
+        staged = []
+        try:
+            for session in sessions:
+                filename = self.snapshots.get(session.recovery_id)
+                if session.changed:
+                    if session.recovery_dirty or not filename or not (self.folder / filename).is_file():
+                        # Keep every file named by the last committed manifest intact
+                        # until ALL documents and the new tab list have been saved.
+                        filename = uuid.uuid4().hex + ".pdf"
+                        atomic_write(self.folder / filename, session.doc.tobytes(encryption=pdf.PDF_ENCRYPT_KEEP))
+                        staged.append(self.folder / filename)
+                        saved.append(session)
+                    snapshots[session.recovery_id] = filename
+                records.append({"path": str(session.recovery_path), "page": session.page,
+                                "snapshot": filename if session.changed else None, "active": session is current})
+            if records != self.last_manifest:
+                atomic_write(self.folder / "tabs.json", json.dumps(records, ensure_ascii=False).encode("utf-8"))
+                self.last_manifest = records
+        except Exception:
+            # Remove only this attempt's new files, never committed snapshots.
+            for path in staged:
+                try:
+                    path.unlink(missing_ok=True)
+                except OSError:
+                    pass
+            raise
+        self.snapshots = snapshots
+        for session in saved:
+            session.recovery_dirty = False
+        keep = set(snapshots.values())
         for path in self.folder.glob("*.pdf"):
             if path.name not in keep:
                 path.unlink(missing_ok=True)

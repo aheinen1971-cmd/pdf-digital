@@ -1,5 +1,7 @@
 {
   "en-US": {
+    "Offene PDFs: {0}. Mit ungespeicherten Änderungen: {1}. Sitzung wiederherstellen?": "Open PDFs: {0}. With unsaved changes: {1}. Restore the session?",
+    "Ungespeicherte Änderungen endgültig verwerfen? Abbrechen behält die Sicherung.": "Discard unsaved changes permanently? Cancel keeps the backup.",
     "Zuletzt verwendete Ordner": "Recent folders",
     "Ordner nicht verfügbar. Bitte einen anderen Ordner wählen.": "Folder unavailable. Choose another folder.",
     "PDF per E-Mail": "Email PDF",
@@ -1500,6 +1502,8 @@
     "Update erfolgreich. Sprache, Werkzeugleiste, Druckvorlagen und Lesestellen sind unverändert.": "Update successful. Language, toolbar, print presets and reading positions are unchanged."
   },
   "fr": {
+    "Offene PDFs: {0}. Mit ungespeicherten Änderungen: {1}. Sitzung wiederherstellen?": "PDF ouverts : {0}. Avec des modifications non enregistrées : {1}. Restaurer la session ?",
+    "Ungespeicherte Änderungen endgültig verwerfen? Abbrechen behält die Sicherung.": "Supprimer définitivement les modifications non enregistrées ? Annuler conserve la sauvegarde.",
     "Zuletzt verwendete Ordner": "Dossiers récents",
     "Ordner nicht verfügbar. Bitte einen anderen Ordner wählen.": "Dossier indisponible. Choisissez un autre dossier.",
     "PDF per E-Mail": "PDF par e-mail",
@@ -3000,6 +3004,8 @@
     "Update erfolgreich. Sprache, Werkzeugleiste, Druckvorlagen und Lesestellen sind unverändert.": "Mise à jour réussie. La langue, la barre d’outils, les préréglages d’impression et les positions de lecture sont inchangés."
   },
   "es-ES": {
+    "Offene PDFs: {0}. Mit ungespeicherten Änderungen: {1}. Sitzung wiederherstellen?": "PDF abiertos: {0}. Con cambios sin guardar: {1}. ¿Restaurar la sesión?",
+    "Ungespeicherte Änderungen endgültig verwerfen? Abbrechen behält die Sicherung.": "¿Descartar definitivamente los cambios sin guardar? Cancelar conserva la copia de seguridad.",
     "Zuletzt verwendete Ordner": "Carpetas recientes",
     "Ordner nicht verfügbar. Bitte einen anderen Ordner wählen.": "Carpeta no disponible. Elige otra.",
     "PDF per E-Mail": "PDF por correo",
@@ -4500,6 +4506,8 @@
     "Update erfolgreich. Sprache, Werkzeugleiste, Druckvorlagen und Lesestellen sind unverändert.": "Actualización completada. El idioma, la barra de herramientas, los ajustes de impresión y las posiciones de lectura no han cambiado."
   },
   "nl": {
+    "Offene PDFs: {0}. Mit ungespeicherten Änderungen: {1}. Sitzung wiederherstellen?": "Geopende pdf’s: {0}. Met niet-opgeslagen wijzigingen: {1}. Sessie herstellen?",
+    "Ungespeicherte Änderungen endgültig verwerfen? Abbrechen behält die Sicherung.": "Niet-opgeslagen wijzigingen definitief verwijderen? Kies Annuleren om de reservekopie te bewaren.",
     "Zuletzt verwendete Ordner": "Recente mappen",
     "Ordner nicht verfügbar. Bitte einen anderen Ordner wählen.": "Map niet beschikbaar. Kies een andere map.",
     "PDF per E-Mail": "PDF e-mailen",
@@ -6000,6 +6008,8 @@
     "Update erfolgreich. Sprache, Werkzeugleiste, Druckvorlagen und Lesestellen sind unverändert.": "Update geslaagd. Taal, werkbalk, afdrukinstellingen en leesposities zijn ongewijzigd."
   },
   "it": {
+    "Offene PDFs: {0}. Mit ungespeicherten Änderungen: {1}. Sitzung wiederherstellen?": "PDF aperti: {0}. Con modifiche non salvate: {1}. Ripristinare la sessione?",
+    "Ungespeicherte Änderungen endgültig verwerfen? Abbrechen behält die Sicherung.": "Eliminare definitivamente le modifiche non salvate? Annulla conserva il backup.",
     "Zuletzt verwendete Ordner": "Cartelle recenti",
     "Ordner nicht verfügbar. Bitte einen anderen Ordner wählen.": "Cartella non disponibile. Scegline un’altra.",
     "PDF per E-Mail": "PDF via e-mail",
@@ -7500,6 +7510,8 @@
     "Update erfolgreich. Sprache, Werkzeugleiste, Druckvorlagen und Lesestellen sind unverändert.": "Aggiornamento riuscito. Lingua, barra degli strumenti, impostazioni di stampa e posizioni di lettura sono invariate."
   },
   "pt-PT": {
+    "Offene PDFs: {0}. Mit ungespeicherten Änderungen: {1}. Sitzung wiederherstellen?": "PDF abertos: {0}. Com alterações por guardar: {1}. Restaurar a sessão?",
+    "Ungespeicherte Änderungen endgültig verwerfen? Abbrechen behält die Sicherung.": "Eliminar definitivamente as alterações por guardar? Cancelar mantém a cópia de segurança.",
     "Zuletzt verwendete Ordner": "Pastas recentes",
     "Ordner nicht verfügbar. Bitte einen anderen Ordner wählen.": "Pasta indisponível. Escolha outra.",
     "PDF per E-Mail": "PDF por e-mail",
@@ -9000,6 +9012,8 @@
     "Update erfolgreich. Sprache, Werkzeugleiste, Druckvorlagen und Lesestellen sind unverändert.": "Atualização concluída. O idioma, a barra de ferramentas, as predefinições de impressão e as posições de leitura não mudaram."
   },
   "pl": {
+    "Offene PDFs: {0}. Mit ungespeicherten Änderungen: {1}. Sitzung wiederherstellen?": "Otwarte pliki PDF: {0}. Z niezapisanymi zmianami: {1}. Przywrócić sesję?",
+    "Ungespeicherte Änderungen endgültig verwerfen? Abbrechen behält die Sicherung.": "Trwale odrzucić niezapisane zmiany? Wybierz Anuluj, aby zachować kopię zapasową.",
     "Zuletzt verwendete Ordner": "Ostatnie foldery",
     "Ordner nicht verfügbar. Bitte einen anderen Ordner wählen.": "Folder niedostępny. Wybierz inny.",
     "PDF per E-Mail": "PDF e-mailem",
@@ -10500,6 +10514,8 @@
     "Update erfolgreich. Sprache, Werkzeugleiste, Druckvorlagen und Lesestellen sind unverändert.": "Aktualizacja zakończona. Język, pasek narzędzi, ustawienia drukowania i miejsca czytania pozostały bez zmian."
   },
   "cs": {
+    "Offene PDFs: {0}. Mit ungespeicherten Änderungen: {1}. Sitzung wiederherstellen?": "Otevřené soubory PDF: {0}. S neuloženými změnami: {1}. Obnovit relaci?",
+    "Ungespeicherte Änderungen endgültig verwerfen? Abbrechen behält die Sicherung.": "Trvale zahodit neuložené změny? Zrušením zachováte zálohu.",
     "Zuletzt verwendete Ordner": "Poslední složky",
     "Ordner nicht verfügbar. Bitte einen anderen Ordner wählen.": "Složka není dostupná. Vyberte jinou.",
     "PDF per E-Mail": "PDF e-mailem",
@@ -12000,6 +12016,8 @@
     "Update erfolgreich. Sprache, Werkzeugleiste, Druckvorlagen und Lesestellen sind unverändert.": "Aktualizace proběhla úspěšně. Jazyk, panel nástrojů, předvolby tisku a místa čtení zůstaly beze změny."
   },
   "da": {
+    "Offene PDFs: {0}. Mit ungespeicherten Änderungen: {1}. Sitzung wiederherstellen?": "Åbne PDF-filer: {0}. Med ændringer, der ikke er gemt: {1}. Gendan sessionen?",
+    "Ungespeicherte Änderungen endgültig verwerfen? Abbrechen behält die Sicherung.": "Vil du kassere ændringerne permanent? Annuller bevarer sikkerhedskopien.",
     "Zuletzt verwendete Ordner": "Seneste mapper",
     "Ordner nicht verfügbar. Bitte einen anderen Ordner wählen.": "Mappen er ikke tilgængelig. Vælg en anden.",
     "PDF per E-Mail": "PDF via mail",
@@ -13500,6 +13518,8 @@
     "Update erfolgreich. Sprache, Werkzeugleiste, Druckvorlagen und Lesestellen sind unverändert.": "Opdateringen lykkedes. Sprog, værktøjslinje, udskriftsindstillinger og læsepositioner er uændrede."
   },
   "sv-SE": {
+    "Offene PDFs: {0}. Mit ungespeicherten Änderungen: {1}. Sitzung wiederherstellen?": "Öppna PDF-filer: {0}. Med osparade ändringar: {1}. Återställ sessionen?",
+    "Ungespeicherte Änderungen endgültig verwerfen? Abbrechen behält die Sicherung.": "Vill du ta bort osparade ändringar permanent? Avbryt behåller säkerhetskopian.",
     "Zuletzt verwendete Ordner": "Senaste mappar",
     "Ordner nicht verfügbar. Bitte einen anderen Ordner wählen.": "Mappen är inte tillgänglig. Välj en annan.",
     "PDF per E-Mail": "PDF via e-post",
@@ -15000,6 +15020,8 @@
     "Update erfolgreich. Sprache, Werkzeugleiste, Druckvorlagen und Lesestellen sind unverändert.": "Uppdateringen lyckades. Språk, verktygsfält, utskriftsinställningar och läspositioner är oförändrade."
   },
   "nb-NO": {
+    "Offene PDFs: {0}. Mit ungespeicherten Änderungen: {1}. Sitzung wiederherstellen?": "Åpne PDF-filer: {0}. Med ulagrede endringer: {1}. Gjenopprette økten?",
+    "Ungespeicherte Änderungen endgültig verwerfen? Abbrechen behält die Sicherung.": "Forkaste ulagrede endringer permanent? Avbryt beholder sikkerhetskopien.",
     "Zuletzt verwendete Ordner": "Siste mapper",
     "Ordner nicht verfügbar. Bitte einen anderen Ordner wählen.": "Mappen er ikke tilgjengelig. Velg en annen.",
     "PDF per E-Mail": "PDF via e-post",
@@ -16500,6 +16522,8 @@
     "Update erfolgreich. Sprache, Werkzeugleiste, Druckvorlagen und Lesestellen sind unverändert.": "Oppdateringen var vellykket. Språk, verktøylinje, utskriftsinnstillinger og leseposisjoner er uendret."
   },
   "fi": {
+    "Offene PDFs: {0}. Mit ungespeicherten Änderungen: {1}. Sitzung wiederherstellen?": "Avoimia PDF-tiedostoja: {0}. Tallentamattomia muutoksia sisältäviä: {1}. Palautetaanko istunto?",
+    "Ungespeicherte Änderungen endgültig verwerfen? Abbrechen behält die Sicherung.": "Hylätäänkö tallentamattomat muutokset pysyvästi? Peruuta säilyttää varmuuskopion.",
     "Zuletzt verwendete Ordner": "Viimeksi käytetyt kansiot",
     "Ordner nicht verfügbar. Bitte einen anderen Ordner wählen.": "Kansio ei ole käytettävissä. Valitse toinen.",
     "PDF per E-Mail": "PDF sähköpostiin",
@@ -18000,6 +18024,8 @@
     "Update erfolgreich. Sprache, Werkzeugleiste, Druckvorlagen und Lesestellen sind unverändert.": "Päivitys onnistui. Kieli, työkalupalkki, tulostusasetukset ja lukukohdat ovat ennallaan."
   },
   "tr": {
+    "Offene PDFs: {0}. Mit ungespeicherten Änderungen: {1}. Sitzung wiederherstellen?": "Açık PDF sayısı: {0}. Kaydedilmemiş değişiklik içeren: {1}. Oturum geri yüklensin mi?",
+    "Ungespeicherte Änderungen endgültig verwerfen? Abbrechen behält die Sicherung.": "Kaydedilmemiş değişiklikler kalıcı olarak silinsin mi? İptal ederseniz yedek korunur.",
     "Zuletzt verwendete Ordner": "Son klasörler",
     "Ordner nicht verfügbar. Bitte einen anderen Ordner wählen.": "Klasör kullanılamıyor. Başka bir klasör seçin.",
     "PDF per E-Mail": "PDF’yi e-postaya ekle",
@@ -19500,6 +19526,8 @@
     "Update erfolgreich. Sprache, Werkzeugleiste, Druckvorlagen und Lesestellen sind unverändert.": "Güncelleme başarılı. Dil, araç çubuğu, yazdırma ön ayarları ve okuma konumları değişmedi."
   },
   "uk": {
+    "Offene PDFs: {0}. Mit ungespeicherten Änderungen: {1}. Sitzung wiederherstellen?": "Відкриті PDF: {0}. З незбереженими змінами: {1}. Відновити сеанс?",
+    "Ungespeicherte Änderungen endgültig verwerfen? Abbrechen behält die Sicherung.": "Остаточно відхилити незбережені зміни? Скасування збереже резервну копію.",
     "Zuletzt verwendete Ordner": "Останні папки",
     "Ordner nicht verfügbar. Bitte einen anderen Ordner wählen.": "Папка недоступна. Виберіть іншу.",
     "PDF per E-Mail": "PDF поштою",
@@ -21000,6 +21028,8 @@
     "Update erfolgreich. Sprache, Werkzeugleiste, Druckvorlagen und Lesestellen sind unverändert.": "Оновлення успішне. Мова, панель інструментів, налаштування друку та місця читання не змінилися."
   },
   "el": {
+    "Offene PDFs: {0}. Mit ungespeicherten Änderungen: {1}. Sitzung wiederherstellen?": "Ανοιχτά PDF: {0}. Με μη αποθηκευμένες αλλαγές: {1}. Επαναφορά συνεδρίας;",
+    "Ungespeicherte Änderungen endgültig verwerfen? Abbrechen behält die Sicherung.": "Οριστική απόρριψη των μη αποθηκευμένων αλλαγών; Με την ακύρωση διατηρείται το αντίγραφο ασφαλείας.",
     "Zuletzt verwendete Ordner": "Πρόσφατοι φάκελοι",
     "Ordner nicht verfügbar. Bitte einen anderen Ordner wählen.": "Μη διαθέσιμος φάκελος. Επιλέξτε άλλον.",
     "PDF per E-Mail": "PDF με email",
@@ -22500,6 +22530,8 @@
     "Update erfolgreich. Sprache, Werkzeugleiste, Druckvorlagen und Lesestellen sind unverändert.": "Η ενημέρωση ολοκληρώθηκε. Η γλώσσα, η γραμμή εργαλείων, οι ρυθμίσεις εκτύπωσης και οι θέσεις ανάγνωσης παρέμειναν ίδιες."
   },
   "ja": {
+    "Offene PDFs: {0}. Mit ungespeicherten Änderungen: {1}. Sitzung wiederherstellen?": "開いていた PDF：{0} 件。未保存の変更がある PDF：{1} 件。セッションを復元しますか？",
+    "Ungespeicherte Änderungen endgültig verwerfen? Abbrechen behält die Sicherung.": "未保存の変更を完全に破棄しますか？ キャンセルするとバックアップが残ります。",
     "Zuletzt verwendete Ordner": "最近のフォルダー",
     "Ordner nicht verfügbar. Bitte einen anderen Ordner wählen.": "このフォルダーは使用できません。別のフォルダーを選択してください。",
     "PDF per E-Mail": "PDFをメールに添付",
@@ -24000,6 +24032,8 @@
     "Update erfolgreich. Sprache, Werkzeugleiste, Druckvorlagen und Lesestellen sind unverändert.": "更新が完了しました。言語、ツールバー、印刷設定、読みかけの位置は変更されていません。"
   },
   "ko": {
+    "Offene PDFs: {0}. Mit ungespeicherten Änderungen: {1}. Sitzung wiederherstellen?": "열린 PDF: {0}개. 저장하지 않은 변경 사항이 있는 PDF: {1}개. 세션을 복원할까요?",
+    "Ungespeicherte Änderungen endgültig verwerfen? Abbrechen behält die Sicherung.": "저장하지 않은 변경 사항을 영구적으로 삭제할까요? 취소하면 백업이 유지됩니다.",
     "Zuletzt verwendete Ordner": "최근 폴더",
     "Ordner nicht verfügbar. Bitte einen anderen Ordner wählen.": "폴더를 사용할 수 없습니다. 다른 폴더를 선택하세요.",
     "PDF per E-Mail": "PDF 메일 첨부",
@@ -25500,6 +25534,8 @@
     "Update erfolgreich. Sprache, Werkzeugleiste, Druckvorlagen und Lesestellen sind unverändert.": "업데이트가 완료되었습니다. 언어, 도구 모음, 인쇄 설정 및 읽던 위치가 그대로 유지되었습니다."
   },
   "ar": {
+    "Offene PDFs: {0}. Mit ungespeicherten Änderungen: {1}. Sitzung wiederherstellen?": "ملفات PDF المفتوحة: {0}. الملفات التي تحتوي على تغييرات غير محفوظة: {1}. هل تريد استعادة الجلسة؟",
+    "Ungespeicherte Änderungen endgültig verwerfen? Abbrechen behält die Sicherung.": "هل تريد تجاهل التغييرات غير المحفوظة نهائيًا؟ يؤدي الإلغاء إلى الاحتفاظ بالنسخة الاحتياطية.",
     "Zuletzt verwendete Ordner": "المجلدات الأخيرة",
     "Ordner nicht verfügbar. Bitte einen anderen Ordner wählen.": "المجلد غير متاح. اختر مجلدًا آخر.",
     "PDF per E-Mail": "إرفاق PDF بالبريد",
@@ -27000,6 +27036,8 @@
     "Update erfolgreich. Sprache, Werkzeugleiste, Druckvorlagen und Lesestellen sind unverändert.": "اكتمل التحديث. لم تتغير اللغة وشريط الأدوات وإعدادات الطباعة ومواضع القراءة."
   },
   "he": {
+    "Offene PDFs: {0}. Mit ungespeicherten Änderungen: {1}. Sitzung wiederherstellen?": "קובצי PDF פתוחים: {0}. עם שינויים שלא נשמרו: {1}. לשחזר את ההפעלה?",
+    "Ungespeicherte Änderungen endgültig verwerfen? Abbrechen behält die Sicherung.": "למחוק לצמיתות שינויים שלא נשמרו? ביטול ישמור את הגיבוי.",
     "Zuletzt verwendete Ordner": "תיקיות אחרונות",
     "Ordner nicht verfügbar. Bitte einen anderen Ordner wählen.": "התיקייה אינה זמינה. יש לבחור תיקייה אחרת.",
     "PDF per E-Mail": "צירוף PDF למייל",

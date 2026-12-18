@@ -2187,13 +2187,22 @@ class Window(QMainWindow):
                     if not records:
                         self.recovery.clear(folder, lock)
                         continue
+                    unsaved = sum(bool(entry.get("snapshot")) for entry in records)
+                    question = (self.ui_format("Offene PDFs: {0}. Mit ungespeicherten Änderungen: {1}. Sitzung wiederherstellen?", len(records), unsaved)
+                                if unsaved else self.ui_format('{0} offene PDF-Tabs aus einer früheren Sitzung wiederherstellen?', len(records)))
                     choice = QMessageBox.question(self, self.ui("Sitzung wiederherstellen"),
-                                                  self.ui_format('{0} offene PDF-Tabs aus einer früheren Sitzung wiederherstellen?', len(records)),
+                                                  question,
                                                   QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No |
                                                   QMessageBox.StandardButton.Cancel, QMessageBox.StandardButton.Yes)
                     if choice == QMessageBox.StandardButton.Cancel:
                         continue
                     if choice == QMessageBox.StandardButton.No:
+                        if unsaved and QMessageBox.warning(
+                                self, self.ui("Sitzung wiederherstellen"),
+                                self.ui("Ungespeicherte Änderungen endgültig verwerfen? Abbrechen behält die Sicherung."),
+                                QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.Cancel,
+                                QMessageBox.StandardButton.Cancel) != QMessageBox.StandardButton.Yes:
+                            continue
                         self.recovery.clear(folder, lock)
                         continue
                     active, failures = None, []
