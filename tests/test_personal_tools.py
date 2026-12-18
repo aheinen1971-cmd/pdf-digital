@@ -50,10 +50,10 @@ with TemporaryDirectory(ignore_cleanup_errors=True) as directory:
     with patch.object(QDialog,'exec',review),patch.object(w,'save') as save:
         assert not w.compare_and_save();save.assert_not_called()
     assert w.current.changed and source.read_bytes()==original
-    with patch.object(QDialog,'exec',lambda d: QDialog.DialogCode.Accepted),patch.object(QFileDialog,'getSaveFileName',return_value=('', '')):
+    with patch.object(QDialog,'exec',lambda d: QDialog.DialogCode.Accepted),patch.object(w,'choose_pdf_target',return_value=''):
         assert not w.compare_and_save()
     assert w.current.changed
-    with patch.object(QDialog,'exec',lambda d: QDialog.DialogCode.Accepted),patch.object(QFileDialog,'getSaveFileName',return_value=(str(target),'PDF')):
+    with patch.object(QDialog,'exec',lambda d: QDialog.DialogCode.Accepted),patch.object(w,'choose_pdf_target',return_value=str(target)):
         assert w.compare_and_save()
     assert source.read_bytes()==original
     with pdf.open(target) as d:assert 'Unsaved edit' in d[0].get_text()
@@ -132,7 +132,7 @@ with TemporaryDirectory(ignore_cleanup_errors=True) as directory:
     w=Window();w.error=fail
     with patch.object(QInputDialog,'getText',return_value=('owner',True)):w.open_path(str(protected))
     w.current.doc[0].insert_text((40,120),'Protected edit');w.changed()
-    with patch.object(QDialog,'exec',lambda d: QDialog.DialogCode.Accepted),patch.object(QFileDialog,'getSaveFileName',return_value=(str(out),'PDF')):
+    with patch.object(QDialog,'exec',lambda d: QDialog.DialogCode.Accepted),patch.object(w,'choose_pdf_target',return_value=str(out)):
         assert w.compare_and_save()
     with pdf.open(out) as d:assert d.needs_pass and d.authenticate('owner') and 'Protected edit' in d[0].get_text()
     close(w)
