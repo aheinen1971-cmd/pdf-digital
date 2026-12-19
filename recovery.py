@@ -71,7 +71,7 @@ class Recovery:
                     snapshots[session.recovery_id] = filename
                 records.append({"path": str(session.recovery_path), "page": session.page,
                                 "snapshot": filename if session.changed else None, "active": session is current})
-            if records != self.last_manifest:
+            if records != self.last_manifest or not (self.folder / "tabs.json").is_file():
                 atomic_write(self.folder / "tabs.json", json.dumps(records, ensure_ascii=False).encode("utf-8"))
                 self.last_manifest = records
         except Exception:

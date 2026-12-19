@@ -371,6 +371,80 @@ def compare_images(left, right, zoom=1.0):
     return [QPixmap.fromImage(image) for image in previews], bool(changes)
 
 
+def suggested_pdf_name(doc, fallback):
+    """Offer a local, editable basename. Never use document text as a path."""
+    import unicodedata
+    def candidates():
+        yield (doc.metadata or {}).get("title") or ""
+        if len(doc):
+            yield from doc[0].get_text("text").splitlines()[:12]
+    try:
+        for value in candidates():
+            value = "".join(c if not unicodedata.category(c).startswith("C") else " " for c in value)
+            value = " ".join(re.sub(r'[<>:"/\\|?*]', " ", value).split()).strip(". ")
+            value = re.sub(r"(?i)\.pdf$", "", value)[:80].rstrip(". ")
+            if len(value) < 3 or not any(c.isalpha() for c in value):
+                continue
+            if re.match(r"(?i)^(untitled|unbenannt|con|aux|nul|prn|com\d|lpt\d) *(\.|$)", value):
+                continue
+            return value + ".pdf"
+    except Exception:
+        pass
+    return fallback
+
+
+class ReadingPane(QWidget):
+    def __init__(self, owner, initial):
+        super().__init__()
+        self.owner = owner
+        layout = QVBoxLayout(self)
+        self.files = QComboBox()
+        self.files.setSizeAdjustPolicy(QComboBox.SizeAdjustPolicy.AdjustToMinimumContentsLengthWithIcon)
+        for i, session in enumerate(owner.sessions):
+            self.files.addItem(f"{i+1} · {session.path.name}")
+            self.files.setItemData(i, str(session.path), Qt.ItemDataRole.ToolTipRole)
+        self.files.setCurrentIndex(initial)
+        layout.addWidget(self.files)
+        self.page = QSpinBox()
+        self.page.setMinimum(1)
+        self.page.setPrefix(owner.ui("PDF-Seite") + " ")
+        layout.addWidget(self.page)
+        self.area = QScrollArea()
+        self.area.setAlignment(Qt.AlignmentFlag.AlignCenter)
+        self.image = QLabel()
+        self.image.setTextFormat(Qt.TextFormat.PlainText)
+        self.area.setWidget(self.image)
+        layout.addWidget(self.area, 1)
+        self.files.currentIndexChanged.connect(self.select_document)
+        self.page.valueChanged.connect(self.draw)
+        self.select_document(initial)
+
+    def select_document(self, index):
+        self.session = self.owner.sessions[index]
+        self.page.blockSignals(True)
+        self.page.setMaximum(len(self.session.doc))
+        self.page.setSuffix(f" / {len(self.session.doc)}")
+        self.page.setValue(self.session.page + 1)
+        self.page.blockSignals(False)
+        self.draw()
+
+    def draw(self):
+        try:
+            page = self.session.doc[self.page.value()-1]
+            rect = page.rect
+            scale = min(3, max(100, self.area.viewport().width()-24)/rect.width, 2400/max(rect.width, rect.height))
+            self.image.setPixmap(pixmap(page, scale))
+        except Exception as exc:
+            self.image.setText(str(exc))
+        self.image.adjustSize()
+        self.area.verticalScrollBar().setValue(0)
+
+    def resizeEvent(self, event):
+        super().resizeEvent(event)
+        if hasattr(self, "session"):
+            self.draw()
+
+
 class CompareDialog(QDialog):
     def __init__(self, parent, left, right, names, pairs, save_review=False):
         super().__init__(parent)
@@ -1253,7 +1327,7 @@ class Window(QMainWindow):
                         ("Seiten zwischen PDFs", self.page_transfer_dialog)]),
             ("Bearbeiten", [("Text korrigieren", lambda: self.set_mode("Text")), ("Text einfügen", lambda: self.set_mode("Text einfügen")), ("Text formatieren", lambda: self.set_mode("Textformat")), ("Absatz bearbeiten", lambda: self.set_mode("Absatz")), ("Schwärzen", lambda: self.set_mode("Schwärzen")), ("OCR für diese Seite", self.ocr), ("OCR für das Dokument", lambda: self.ocr(True)), ("OCR-Korrektur", self.correct_ocr), ("OCR-Sprache", self.choose_ocr_language)]),
             ("Werkzeuge", [("Seiten extrahieren", self.extract), ("Scan-PDF verkleinern", self.compress), ("Scanqualität prüfen", self.review_scan_quality),
-                           ("PDF-Versionen vergleichen", self.compare), ("Versandkopie", self.prepare_send), ("PDF per E-Mail", self.email_current_pdf),
+                           ("PDF-Versionen vergleichen", self.compare), ("Nebeneinander lesen", self.read_together), ("Versandkopie", self.prepare_send), ("PDF per E-Mail", self.email_current_pdf),
                            ("Versandcheck", self.dispatch_check), ("Schwärzung prüfen", self.verify_redaction)]),
             ("Messen", [("Maßstab eingeben", self.set_plan_scale),
                         ("Kalibrieren", lambda: self.start_measure("Kalibrieren")),
@@ -1362,6 +1436,10 @@ class Window(QMainWindow):
         self.splitter.splitterMoved.connect(self.schedule_thumbnails)
         self.status = QLabel(self.ui("Bereit"))
         self.statusBar().addWidget(self.status, 1)
+        self.recovery_warning = QPushButton(self.ui("Sicherung wiederholen"))
+        self.recovery_warning.clicked.connect(self.write_recovery)
+        self.statusBar().addPermanentWidget(self.recovery_warning)
+        self.recovery_warning.hide()
         self.invoice_badge = QPushButton(self.ui("Rechnungen"))
         self.invoice_badge.setToolTip(self.ui("Überwachten Rechnungseingang öffnen"))
         self.invoice_badge.clicked.connect(lambda: self.invoice_folder())
@@ -2239,8 +2317,12 @@ class Window(QMainWindow):
             return False
         try:
             self.recovery.save(self.sessions, self.current)
+            if not self.recovery_warning.isHidden():
+                self.recovery_warning.hide()
+                self.statusBar().clearMessage()
             return True
         except Exception as exc:
+            self.recovery_warning.show()
             self.statusBar().showMessage(self.ui_format('Wiederherstellung konnte nicht gesichert werden: {0}', exc), 8000)
             return False
 
@@ -9560,6 +9642,31 @@ class Window(QMainWindow):
                    if saved else f"{target.name}\nMit diesem Profil wurde die Kopie nicht merklich kleiner.")
         QMessageBox.information(self, self.ui("Komprimierung abgeschlossen"), message)
 
+    def read_together(self):
+        if not self.current:
+            return
+        if len(self.sessions) < 2:
+            path, _ = QFileDialog.getOpenFileName(self, self.ui("Nebeneinander lesen"), "", "PDF (*.pdf)")
+            if not path:
+                return
+            self.open_path(path)
+            if len(self.sessions) < 2:
+                return
+            self.tabs.setCurrentIndex(0)
+        dialog = QDialog(self)
+        dialog.setWindowTitle(self.ui("Nebeneinander lesen"))
+        layout = QHBoxLayout(dialog)
+        split = QSplitter()
+        layout.addWidget(split)
+        current = self.tabs.currentIndex()
+        for index in (current, (current+1) % len(self.sessions)):
+            split.addWidget(ReadingPane(self, index))
+        dialog.resize(1150, 780)
+        try:
+            dialog.exec()
+        finally:
+            dialog.deleteLater()
+
     def compare(self):
         session = self.current
         if not session:
@@ -10953,6 +11060,19 @@ class Window(QMainWindow):
         name = QLineEdit(suggested.name)
         name.setObjectName("filename")
         layout.addWidget(name)
+        if self.current:
+            suggest = QPushButton(self.ui("Namen vorschlagen"))
+            suggest.setObjectName("suggestName")
+            suggest.setAutoDefault(False)
+            def propose():
+                value = suggested_pdf_name(self.current.doc, suggested.name)
+                if value.casefold() == self.current.path.name.casefold():
+                    value = suggested.name
+                name.setText(value)
+                name.setFocus()
+                name.setSelection(0, len(Path(value).stem.encode("utf-16-le")) // 2)
+            suggest.clicked.connect(propose)
+            layout.addWidget(suggest)
         actions = QHBoxLayout()
         layout.addLayout(actions)
         accept = QPushButton(self.ui("PDF speichern"))
