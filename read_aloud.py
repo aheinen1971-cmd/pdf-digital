@@ -53,11 +53,18 @@ def show_reader(parent, text):
     generation = 0
     selection_offset = 0
     spoken_length = 0
+    original_cursor = None
+    def clear_mark():
+        nonlocal original_cursor
+        preview.setExtraSelections([])
+        if original_cursor is not None:
+            preview.setTextCursor(original_cursor)
+            original_cursor = None
     def fail():
         nonlocal failed
         if failed:return
         failed=True
-        preview.setExtraSelections([])
+        clear_mark()
         process.kill()
         status.setText(tr(UNAVAILABLE));timer.stop()
         for key,button in buttons.items():button.setEnabled(key=='Schließen')
@@ -82,7 +89,7 @@ def show_reader(parent, text):
                         voice_notice.setText(tr('Keine passende installierte Stimme. Bitte eine Stimme auswählen.'))
                     timer.start()
                 state=data.get('state','Ready')
-                if state=='Ready':preview.setExtraSelections([])
+                if state=='Ready':clear_mark()
                 elif data.get('id')==generation:
                     position=data.get('position',-1);length=data.get('length',0)
                     if type(position) is int and type(length) is int and 0<=position<spoken_length and 0<length<=spoken_length-position:
@@ -104,11 +111,14 @@ def show_reader(parent, text):
                 buttons['Stoppen'].setEnabled(state in ('Speaking','Paused'))
             except (ValueError,KeyError,TypeError):fail()
     def start():
-        nonlocal generation,selection_offset,spoken_length
+        nonlocal generation,selection_offset,spoken_length,original_cursor
         if voices.currentIndex()<0:return
+        if original_cursor is not None and not preview.textCursor().hasSelection():
+            clear_mark()
+        original_cursor = preview.textCursor() if preview.textCursor().hasSelection() else None
         selected=preview.textCursor().selectedText().replace('\u2029','\n')
         selection_offset=preview.textCursor().selectionStart() if selected else 0
-        spoken=selected or text
+        spoken=selected or preview.toPlainText()
         spoken_length=len(spoken.encode('utf-16-le'))//2
         generation+=1;preview.setExtraSelections([])
         send('start',text=spoken,voice=voices.currentData(),rate=speed.value(),id=generation)

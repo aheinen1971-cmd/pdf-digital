@@ -117,8 +117,12 @@ with pdf.open() as doc:
                 buttons[window.ui('Vorlesen')].click()
                 proc=FakeProcess.instances[-1]
                 assert proc.commands[-1]['text']=='Hallo' and proc.commands[-1]['rate']==3
+                proc.reply(dict(id=1,state='Speaking',position=1,length=3))
+                marks = view.extraSelections()
+                assert marks[0].cursor.selectedText()=='all'
                 for label,action in [('Pause','pause'),('Fortsetzen','resume'),('Stoppen','stop')]:
                     assert buttons[window.ui(label)].isEnabled();buttons[window.ui(label)].click();assert proc.commands[-1]['action']==action
+                assert view.textCursor().selectedText()=='Hallo' and not view.extraSelections()
                 cursor.clearSelection();view.setTextCursor(cursor);buttons[window.ui('Vorlesen')].click()
                 assert proc.commands[-1]['text']=='Hallo العربية עברית 日本語'
                 dialog.show();app.processEvents();dialog.grab().save(str(output/('speech-'+code+'.png')))

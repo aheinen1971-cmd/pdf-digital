@@ -1525,7 +1525,13 @@
     "KI · Fristen": "Deadlines",
     "KI · Einfache Sprache": "Plain language",
     "KI · Frage oder Suchbegriff": "Question or search term",
-    "KI · Nur Text prüfen – Treffer können fehlen.": "Text only – matches may be missed."
+    "KI · Nur Text prüfen – Treffer können fehlen.": "Text only – matches may be missed.",
+    "Mögliche doppelte Seiten": "Possible duplicate pages",
+    "Keine doppelten Seiten gefunden.": "No duplicate pages found.",
+    "Ordner vorschlagen": "Suggest folder",
+    "Verträge": "Contracts",
+    "Briefe": "Letters",
+    "Ordner erstellen?": "Create folder?"
   },
   "fr": {
     "Offene PDFs: {0}. Mit ungespeicherten Änderungen: {1}. Sitzung wiederherstellen?": "PDF ouverts : {0}. Avec des modifications non enregistrées : {1}. Restaurer la session ?",
@@ -3053,7 +3059,13 @@
     "KI · Fristen": "Échéances",
     "KI · Einfache Sprache": "Langage simple",
     "KI · Frage oder Suchbegriff": "Question ou recherche",
-    "KI · Nur Text prüfen – Treffer können fehlen.": "Texte seul – résultats potentiellement incomplets."
+    "KI · Nur Text prüfen – Treffer können fehlen.": "Texte seul – résultats potentiellement incomplets.",
+    "Mögliche doppelte Seiten": "Pages potentiellement identiques",
+    "Keine doppelten Seiten gefunden.": "Aucun doublon trouvé.",
+    "Ordner vorschlagen": "Suggérer un dossier",
+    "Verträge": "Contrats",
+    "Briefe": "Lettres",
+    "Ordner erstellen?": "Créer le dossier ?"
   },
   "es-ES": {
     "Offene PDFs: {0}. Mit ungespeicherten Änderungen: {1}. Sitzung wiederherstellen?": "PDF abiertos: {0}. Con cambios sin guardar: {1}. ¿Restaurar la sesión?",
@@ -4581,7 +4593,13 @@
     "KI · Fristen": "Plazos",
     "KI · Einfache Sprache": "Lenguaje sencillo",
     "KI · Frage oder Suchbegriff": "Pregunta o búsqueda",
-    "KI · Nur Text prüfen – Treffer können fehlen.": "Solo texto – pueden faltar resultados."
+    "KI · Nur Text prüfen – Treffer können fehlen.": "Solo texto – pueden faltar resultados.",
+    "Mögliche doppelte Seiten": "Posibles páginas duplicadas",
+    "Keine doppelten Seiten gefunden.": "No se encontraron páginas duplicadas.",
+    "Ordner vorschlagen": "Sugerir carpeta",
+    "Verträge": "Contratos",
+    "Briefe": "Cartas",
+    "Ordner erstellen?": "¿Crear carpeta?"
   },
   "nl": {
     "Offene PDFs: {0}. Mit ungespeicherten Änderungen: {1}. Sitzung wiederherstellen?": "Geopende pdf’s: {0}. Met niet-opgeslagen wijzigingen: {1}. Sessie herstellen?",
@@ -6109,7 +6127,13 @@
     "KI · Fristen": "Termijnen",
     "KI · Einfache Sprache": "Eenvoudige taal",
     "KI · Frage oder Suchbegriff": "Vraag of zoekterm",
-    "KI · Nur Text prüfen – Treffer können fehlen.": "Alleen tekst – resultaten kunnen ontbreken."
+    "KI · Nur Text prüfen – Treffer können fehlen.": "Alleen tekst – resultaten kunnen ontbreken.",
+    "Mögliche doppelte Seiten": "Mogelijk dubbele pagina’s",
+    "Keine doppelten Seiten gefunden.": "Geen dubbele pagina’s gevonden.",
+    "Ordner vorschlagen": "Map voorstellen",
+    "Verträge": "Contracten",
+    "Briefe": "Brieven",
+    "Ordner erstellen?": "Map aanmaken?"
   },
   "it": {
     "Offene PDFs: {0}. Mit ungespeicherten Änderungen: {1}. Sitzung wiederherstellen?": "PDF aperti: {0}. Con modifiche non salvate: {1}. Ripristinare la sessione?",
@@ -7637,7 +7661,13 @@
     "KI · Fristen": "Scadenze",
     "KI · Einfache Sprache": "Linguaggio semplice",
     "KI · Frage oder Suchbegriff": "Domanda o ricerca",
-    "KI · Nur Text prüfen – Treffer können fehlen.": "Solo testo – risultati forse incompleti."
+    "KI · Nur Text prüfen – Treffer können fehlen.": "Solo testo – risultati forse incompleti.",
+    "Mögliche doppelte Seiten": "Possibili pagine duplicate",
+    "Keine doppelten Seiten gefunden.": "Nessuna pagina duplicata trovata.",
+    "Ordner vorschlagen": "Suggerisci cartella",
+    "Verträge": "Contratti",
+    "Briefe": "Lettere",
+    "Ordner erstellen?": "Creare la cartella?"
   },
   "pt-PT": {
     "Offene PDFs: {0}. Mit ungespeicherten Änderungen: {1}. Sitzung wiederherstellen?": "PDF abertos: {0}. Com alterações por guardar: {1}. Restaurar a sessão?",
@@ -9165,7 +9195,13 @@
     "KI · Fristen": "Prazos",
     "KI · Einfache Sprache": "Linguagem simples",
     "KI · Frage oder Suchbegriff": "Pergunta ou pesquisa",
-    "KI · Nur Text prüfen – Treffer können fehlen.": "Apenas texto – podem faltar resultados."
+    "KI · Nur Text prüfen – Treffer können fehlen.": "Apenas texto – podem faltar resultados.",
+    "Mögliche doppelte Seiten": "Possíveis páginas duplicadas",
+    "Keine doppelten Seiten gefunden.": "Não foram encontradas páginas duplicadas.",
+    "Ordner vorschlagen": "Sugerir pasta",
+    "Verträge": "Contratos",
+    "Briefe": "Cartas",
+    "Ordner erstellen?": "Criar pasta?"
   },
   "pl": {
     "Offene PDFs: {0}. Mit ungespeicherten Änderungen: {1}. Sitzung wiederherstellen?": "Otwarte pliki PDF: {0}. Z niezapisanymi zmianami: {1}. Przywrócić sesję?",
@@ -10693,7 +10729,13 @@
     "KI · Fristen": "Terminy",
     "KI · Einfache Sprache": "Prosty język",
     "KI · Frage oder Suchbegriff": "Pytanie lub fraza",
-    "KI · Nur Text prüfen – Treffer können fehlen.": "Tylko tekst – wyniki mogą być niepełne."
+    "KI · Nur Text prüfen – Treffer können fehlen.": "Tylko tekst – wyniki mogą być niepełne.",
+    "Mögliche doppelte Seiten": "Możliwe duplikaty stron",
+    "Keine doppelten Seiten gefunden.": "Nie znaleziono duplikatów stron.",
+    "Ordner vorschlagen": "Zaproponuj folder",
+    "Verträge": "Umowy",
+    "Briefe": "Listy",
+    "Ordner erstellen?": "Utworzyć folder?"
   },
   "cs": {
     "Offene PDFs: {0}. Mit ungespeicherten Änderungen: {1}. Sitzung wiederherstellen?": "Otevřené soubory PDF: {0}. S neuloženými změnami: {1}. Obnovit relaci?",
@@ -12221,7 +12263,13 @@
     "KI · Fristen": "Termíny",
     "KI · Einfache Sprache": "Jednoduchý jazyk",
     "KI · Frage oder Suchbegriff": "Otázka nebo výraz",
-    "KI · Nur Text prüfen – Treffer können fehlen.": "Pouze text – výsledky nemusí být úplné."
+    "KI · Nur Text prüfen – Treffer können fehlen.": "Pouze text – výsledky nemusí být úplné.",
+    "Mögliche doppelte Seiten": "Možné duplicity stránek",
+    "Keine doppelten Seiten gefunden.": "Žádné duplicitní stránky nebyly nalezeny.",
+    "Ordner vorschlagen": "Navrhnout složku",
+    "Verträge": "Smlouvy",
+    "Briefe": "Dopisy",
+    "Ordner erstellen?": "Vytvořit složku?"
   },
   "da": {
     "Offene PDFs: {0}. Mit ungespeicherten Änderungen: {1}. Sitzung wiederherstellen?": "Åbne PDF-filer: {0}. Med ændringer, der ikke er gemt: {1}. Gendan sessionen?",
@@ -13749,7 +13797,13 @@
     "KI · Fristen": "Frister",
     "KI · Einfache Sprache": "Enkelt sprog",
     "KI · Frage oder Suchbegriff": "Spørgsmål eller søgeord",
-    "KI · Nur Text prüfen – Treffer können fehlen.": "Kun tekst – resultater kan mangle."
+    "KI · Nur Text prüfen – Treffer können fehlen.": "Kun tekst – resultater kan mangle.",
+    "Mögliche doppelte Seiten": "Mulige dubletsider",
+    "Keine doppelten Seiten gefunden.": "Ingen dubletsider fundet.",
+    "Ordner vorschlagen": "Foreslå mappe",
+    "Verträge": "Kontrakter",
+    "Briefe": "Breve",
+    "Ordner erstellen?": "Opret mappe?"
   },
   "sv-SE": {
     "Offene PDFs: {0}. Mit ungespeicherten Änderungen: {1}. Sitzung wiederherstellen?": "Öppna PDF-filer: {0}. Med osparade ändringar: {1}. Återställ sessionen?",
@@ -15277,7 +15331,13 @@
     "KI · Fristen": "Tidsfrister",
     "KI · Einfache Sprache": "Enkelt språk",
     "KI · Frage oder Suchbegriff": "Fråga eller sökord",
-    "KI · Nur Text prüfen – Treffer können fehlen.": "Endast text – träffar kan saknas."
+    "KI · Nur Text prüfen – Treffer können fehlen.": "Endast text – träffar kan saknas.",
+    "Mögliche doppelte Seiten": "Möjliga dubblettsidor",
+    "Keine doppelten Seiten gefunden.": "Inga dubblettsidor hittades.",
+    "Ordner vorschlagen": "Föreslå mapp",
+    "Verträge": "Avtal",
+    "Briefe": "Brev",
+    "Ordner erstellen?": "Skapa mapp?"
   },
   "nb-NO": {
     "Offene PDFs: {0}. Mit ungespeicherten Änderungen: {1}. Sitzung wiederherstellen?": "Åpne PDF-filer: {0}. Med ulagrede endringer: {1}. Gjenopprette økten?",
@@ -16805,7 +16865,13 @@
     "KI · Fristen": "Frister",
     "KI · Einfache Sprache": "Enkelt språk",
     "KI · Frage oder Suchbegriff": "Spørsmål eller søkeord",
-    "KI · Nur Text prüfen – Treffer können fehlen.": "Kun tekst – treff kan mangle."
+    "KI · Nur Text prüfen – Treffer können fehlen.": "Kun tekst – treff kan mangle.",
+    "Mögliche doppelte Seiten": "Mulige duplikatsider",
+    "Keine doppelten Seiten gefunden.": "Fant ingen duplikatsider.",
+    "Ordner vorschlagen": "Foreslå mappe",
+    "Verträge": "Avtaler",
+    "Briefe": "Brev",
+    "Ordner erstellen?": "Opprette mappe?"
   },
   "fi": {
     "Offene PDFs: {0}. Mit ungespeicherten Änderungen: {1}. Sitzung wiederherstellen?": "Avoimia PDF-tiedostoja: {0}. Tallentamattomia muutoksia sisältäviä: {1}. Palautetaanko istunto?",
@@ -18333,7 +18399,13 @@
     "KI · Fristen": "Määräajat",
     "KI · Einfache Sprache": "Selkeä kieli",
     "KI · Frage oder Suchbegriff": "Kysymys tai hakusana",
-    "KI · Nur Text prüfen – Treffer können fehlen.": "Vain teksti – tuloksia voi puuttua."
+    "KI · Nur Text prüfen – Treffer können fehlen.": "Vain teksti – tuloksia voi puuttua.",
+    "Mögliche doppelte Seiten": "Mahdolliset kaksoissivut",
+    "Keine doppelten Seiten gefunden.": "Kaksoissivuja ei löytynyt.",
+    "Ordner vorschlagen": "Ehdota kansiota",
+    "Verträge": "Sopimukset",
+    "Briefe": "Kirjeet",
+    "Ordner erstellen?": "Luodaanko kansio?"
   },
   "tr": {
     "Offene PDFs: {0}. Mit ungespeicherten Änderungen: {1}. Sitzung wiederherstellen?": "Açık PDF sayısı: {0}. Kaydedilmemiş değişiklik içeren: {1}. Oturum geri yüklensin mi?",
@@ -19861,7 +19933,13 @@
     "KI · Fristen": "Son tarihler",
     "KI · Einfache Sprache": "Sade dil",
     "KI · Frage oder Suchbegriff": "Soru veya arama terimi",
-    "KI · Nur Text prüfen – Treffer können fehlen.": "Yalnızca metin – sonuçlar eksik olabilir."
+    "KI · Nur Text prüfen – Treffer können fehlen.": "Yalnızca metin – sonuçlar eksik olabilir.",
+    "Mögliche doppelte Seiten": "Olası yinelenen sayfalar",
+    "Keine doppelten Seiten gefunden.": "Yinelenen sayfa bulunamadı.",
+    "Ordner vorschlagen": "Klasör öner",
+    "Verträge": "Sözleşmeler",
+    "Briefe": "Mektuplar",
+    "Ordner erstellen?": "Klasör oluşturulsun mu?"
   },
   "uk": {
     "Offene PDFs: {0}. Mit ungespeicherten Änderungen: {1}. Sitzung wiederherstellen?": "Відкриті PDF: {0}. З незбереженими змінами: {1}. Відновити сеанс?",
@@ -21389,7 +21467,13 @@
     "KI · Fristen": "Строки",
     "KI · Einfache Sprache": "Проста мова",
     "KI · Frage oder Suchbegriff": "Запитання або пошук",
-    "KI · Nur Text prüfen – Treffer können fehlen.": "Лише текст – результати можуть бути неповними."
+    "KI · Nur Text prüfen – Treffer können fehlen.": "Лише текст – результати можуть бути неповними.",
+    "Mögliche doppelte Seiten": "Можливі дублікати сторінок",
+    "Keine doppelten Seiten gefunden.": "Дублікатів сторінок не знайдено.",
+    "Ordner vorschlagen": "Запропонувати папку",
+    "Verträge": "Договори",
+    "Briefe": "Листи",
+    "Ordner erstellen?": "Створити папку?"
   },
   "el": {
     "Offene PDFs: {0}. Mit ungespeicherten Änderungen: {1}. Sitzung wiederherstellen?": "Ανοιχτά PDF: {0}. Με μη αποθηκευμένες αλλαγές: {1}. Επαναφορά συνεδρίας;",
@@ -22917,7 +23001,13 @@
     "KI · Fristen": "Προθεσμίες",
     "KI · Einfache Sprache": "Απλή γλώσσα",
     "KI · Frage oder Suchbegriff": "Ερώτηση ή όρος αναζήτησης",
-    "KI · Nur Text prüfen – Treffer können fehlen.": "Μόνο κείμενο – ίσως λείπουν αποτελέσματα."
+    "KI · Nur Text prüfen – Treffer können fehlen.": "Μόνο κείμενο – ίσως λείπουν αποτελέσματα.",
+    "Mögliche doppelte Seiten": "Πιθανές διπλότυπες σελίδες",
+    "Keine doppelten Seiten gefunden.": "Δεν βρέθηκαν διπλότυπες σελίδες.",
+    "Ordner vorschlagen": "Πρόταση φακέλου",
+    "Verträge": "Συμβάσεις",
+    "Briefe": "Επιστολές",
+    "Ordner erstellen?": "Δημιουργία φακέλου;"
   },
   "ja": {
     "Offene PDFs: {0}. Mit ungespeicherten Änderungen: {1}. Sitzung wiederherstellen?": "開いていた PDF：{0} 件。未保存の変更がある PDF：{1} 件。セッションを復元しますか？",
@@ -24445,7 +24535,13 @@
     "KI · Fristen": "期限",
     "KI · Einfache Sprache": "やさしい言葉",
     "KI · Frage oder Suchbegriff": "質問または検索語",
-    "KI · Nur Text prüfen – Treffer können fehlen.": "テキストのみ。見落としの可能性があります。"
+    "KI · Nur Text prüfen – Treffer können fehlen.": "テキストのみ。見落としの可能性があります。",
+    "Mögliche doppelte Seiten": "重複の可能性があるページ",
+    "Keine doppelten Seiten gefunden.": "重複ページは見つかりませんでした。",
+    "Ordner vorschlagen": "フォルダーを提案",
+    "Verträge": "契約書",
+    "Briefe": "手紙",
+    "Ordner erstellen?": "フォルダーを作成しますか？"
   },
   "ko": {
     "Offene PDFs: {0}. Mit ungespeicherten Änderungen: {1}. Sitzung wiederherstellen?": "열린 PDF: {0}개. 저장하지 않은 변경 사항이 있는 PDF: {1}개. 세션을 복원할까요?",
@@ -25973,7 +26069,13 @@
     "KI · Fristen": "기한",
     "KI · Einfache Sprache": "쉬운 표현",
     "KI · Frage oder Suchbegriff": "질문 또는 검색어",
-    "KI · Nur Text prüfen – Treffer können fehlen.": "텍스트만 확인하며 누락될 수 있습니다."
+    "KI · Nur Text prüfen – Treffer können fehlen.": "텍스트만 확인하며 누락될 수 있습니다.",
+    "Mögliche doppelte Seiten": "중복 가능성이 있는 페이지",
+    "Keine doppelten Seiten gefunden.": "중복 페이지가 없습니다.",
+    "Ordner vorschlagen": "폴더 추천",
+    "Verträge": "계약서",
+    "Briefe": "편지",
+    "Ordner erstellen?": "폴더를 만들까요?"
   },
   "ar": {
     "Offene PDFs: {0}. Mit ungespeicherten Änderungen: {1}. Sitzung wiederherstellen?": "ملفات PDF المفتوحة: {0}. الملفات التي تحتوي على تغييرات غير محفوظة: {1}. هل تريد استعادة الجلسة؟",
@@ -27501,7 +27603,13 @@
     "KI · Fristen": "المهل",
     "KI · Einfache Sprache": "لغة مبسطة",
     "KI · Frage oder Suchbegriff": "سؤال أو عبارة بحث",
-    "KI · Nur Text prüfen – Treffer können fehlen.": "النص فقط، قد تفوت بعض النتائج."
+    "KI · Nur Text prüfen – Treffer können fehlen.": "النص فقط، قد تفوت بعض النتائج.",
+    "Mögliche doppelte Seiten": "صفحات قد تكون مكررة",
+    "Keine doppelten Seiten gefunden.": "لم يتم العثور على صفحات مكررة.",
+    "Ordner vorschlagen": "اقتراح مجلد",
+    "Verträge": "عقود",
+    "Briefe": "رسائل",
+    "Ordner erstellen?": "إنشاء المجلد؟"
   },
   "he": {
     "Offene PDFs: {0}. Mit ungespeicherten Änderungen: {1}. Sitzung wiederherstellen?": "קובצי PDF פתוחים: {0}. עם שינויים שלא נשמרו: {1}. לשחזר את ההפעלה?",
@@ -29029,6 +29137,12 @@
     "KI · Fristen": "מועדים",
     "KI · Einfache Sprache": "שפה פשוטה",
     "KI · Frage oder Suchbegriff": "שאלה או מונח חיפוש",
-    "KI · Nur Text prüfen – Treffer können fehlen.": "טקסט בלבד – ייתכנו תוצאות חסרות."
+    "KI · Nur Text prüfen – Treffer können fehlen.": "טקסט בלבד – ייתכנו תוצאות חסרות.",
+    "Mögliche doppelte Seiten": "עמודים כפולים אפשריים",
+    "Keine doppelten Seiten gefunden.": "לא נמצאו עמודים כפולים.",
+    "Ordner vorschlagen": "הצעת תיקייה",
+    "Verträge": "חוזים",
+    "Briefe": "מכתבים",
+    "Ordner erstellen?": "ליצור תיקייה?"
   }
 }

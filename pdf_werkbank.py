@@ -1362,6 +1362,7 @@ class Window(QMainWindow):
             ("Archiv & Zugang", [("PDF/A-Archivkopie", self.archive_copy),
                                 ("PDF/A mit Originaltext", self.archive_vector_copy),
                                 ("PDF/A oder PDF/UA prüfen", self.standard_check), ("Archiv-Check für Ordner", self.archive_check), ("Dubletten prüfen", self.duplicate_check),
+                                ("Mögliche doppelte Seiten", self.check_duplicate_pages),
                                 ("Lesereihenfolge & Bildbeschreibungen", self.accessible_copy)]),
             ("Signaturen", [("Digital signieren", self.sign_document), ("Signaturen prüfen", self.check_signatures)]),
             ("Formular", [("Feld erstellen", lambda: self.set_mode("Feld")), ("Felder vorschlagen", self.suggest_fields),
@@ -5492,6 +5493,61 @@ class Window(QMainWindow):
         finally:
             progress.close()
         return results
+
+    def check_duplicate_pages(self):
+        from filing import duplicate_pages
+        if not self.current:
+            return
+        session = self.current
+        title = self.ui("Mögliche doppelte Seiten")
+        progress = QProgressDialog(title, self.ui("Abbrechen"), 0, len(session.doc), self)
+        progress.setWindowModality(Qt.WindowModality.WindowModal)
+        progress.setMinimumDuration(350)
+        def advance(index):
+            progress.setValue(index)
+            return not progress.wasCanceled() and self.current is session
+        try:
+            pairs = duplicate_pages(session.doc, advance)
+        except Exception as exc:
+            self.error(str(exc))
+            return
+        finally:
+            progress.close()
+            progress.deleteLater()
+        if pairs is None:
+            return
+        if not pairs:
+            QMessageBox.information(self, title, self.ui("Keine doppelten Seiten gefunden."))
+            return
+        dialog = QDialog(self)
+        dialog.setWindowTitle(title)
+        layout = QVBoxLayout(dialog)
+        results = QListWidget()
+        results.setAccessibleName(title)
+        for first, second in pairs:
+            results.addItem(f"{self.ui('Seite')} {first + 1}  ↔  {self.ui('Seite')} {second + 1}")
+        results.setCurrentRow(0)
+        layout.addWidget(results)
+        row = QHBoxLayout()
+        layout.addLayout(row)
+        def update_labels(index):
+            for button, page in zip(buttons, pairs[index]):
+                button.setText(f"{self.ui('Seite')} {page + 1}")
+        buttons = [QPushButton(), QPushButton()]
+        for side, button in enumerate(buttons):
+            row.addWidget(button)
+            button.clicked.connect(lambda checked=False, i=side: dialog.done(i + 1))
+        results.currentRowChanged.connect(update_labels)
+        update_labels(0)
+        close = QPushButton(self.ui("Schließen"))
+        row.addWidget(close)
+        close.clicked.connect(dialog.reject)
+        try:
+            choice = dialog.exec()
+            if choice in (1, 2) and self.current is session:
+                self.go_page(pairs[results.currentRow()][choice - 1])
+        finally:
+            dialog.deleteLater()
 
     def duplicate_check(self, paths=None):
         if paths is None:
@@ -11208,6 +11264,29 @@ class Window(QMainWindow):
                 name.setSelection(0, len(Path(value).stem.encode("utf-16-le")) // 2)
             suggest.clicked.connect(propose)
             layout.addWidget(suggest)
+            folder_hint = QPushButton(self.ui("Ordner vorschlagen"))
+            folder_hint.setObjectName("suggestFolder")
+            folder_hint.setAutoDefault(False)
+            def propose_folder():
+                from filing import filing_folder
+                try:
+                    _, kind = document_hint(self.current.doc)
+                    target = filing_folder(kind, Path(folder.text()), folders, self.ui)
+                    if target is None:
+                        browse()
+                        return
+                    if not target.exists():
+                        if QMessageBox.question(dialog, self.ui("Ordner erstellen?"), str(target),
+                                QMessageBox.Yes | QMessageBox.No, QMessageBox.No) != QMessageBox.Yes:
+                            return
+                        target.mkdir()
+                    if not target.is_dir():
+                        raise NotADirectoryError(str(target))
+                    folder.setText(str(target))
+                except (OSError, ValueError, RuntimeError, KeyError) as exc:
+                    self.error(str(exc))
+            folder_hint.clicked.connect(propose_folder)
+            layout.addWidget(folder_hint)
         actions = QHBoxLayout()
         layout.addLayout(actions)
         accept = QPushButton(self.ui("PDF speichern"))

@@ -10,6 +10,39 @@ from pathlib import Path
 import pymupdf as pdf
 
 
+def duplicate_pages(doc, progress=lambda index: True):
+    """Compare rendered pages, keeping only fixed-size digests. Never remove pages."""
+    import hashlib
+    seen = {}
+    pairs = []
+    for index in range(len(doc)):
+        if not progress(index):
+            return None
+        page = doc[index]
+        size = page.rect
+        scale = min(1.5, 1200 / max(size.width, size.height, 1))
+        raster = page.get_pixmap(matrix=pdf.Matrix(scale, scale), alpha=False, annots=True)
+        key = (size.width, size.height, hashlib.sha256(raster.samples_mv).digest())
+        del raster
+        first = seen.setdefault(key, index)
+        if first != index:
+            pairs.append((first, index))
+    return pairs
+
+
+def filing_folder(kind, root, recent, translate):
+    groups = {"Rechnung": "Rechnungen", "Vertrag": "Verträge", "Brief": "Briefe"}
+    if kind not in groups:
+        return None
+    label = translate(groups[kind]).strip()
+    if not label or label in (".", "..") or re.search(r'[\\/:*?"<>|\x00-\x1f]', label):
+        return None
+    for folder in (root, *recent):
+        if folder.name.casefold() == label.casefold() and folder.is_dir():
+            return folder
+    return root / label
+
+
 def filename_hint(doc, received):
     lines = []
     for page in list(range(min(2, len(doc)))):
