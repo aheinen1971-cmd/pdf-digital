@@ -9243,8 +9243,8 @@ class Window(QMainWindow):
         except Exception as exc:
             self.error(exc)
 
-    def ai_text(self):
-        from local_ai import Summary, correction_changes
+    def ai_text(self, checked=False, *, initial=0):
+        from local_ai import Summary, Evidence, correction_changes
         session = self.current
         if not session:
             return
@@ -9260,12 +9260,19 @@ class Window(QMainWindow):
         mode = QComboBox()
         mode.setObjectName("offlineMode")
         mode.addItems([label(k) for k in ("Textkorrektur", "Klarer formulieren",
-                                          "Dokumentart und Dateiname", "Kurzfassung mit Seitenzahlen")])
+                                          "Dokumentart und Dateiname", "Kurzfassung mit Seitenzahlen",
+                                          "Frag dein PDF", "Intelligente Suche", "Datenschutzprüfung",
+                                          "Fristen", "Einfache Sprache")])
         controls.addWidget(mode)
         generate = QPushButton(self.ui("Vorschlag erstellen"))
         controls.addWidget(generate)
         controls.addStretch()
         layout.addLayout(controls)
+        query = QLineEdit()
+        query.setObjectName("offlineQuery")
+        query.setMaxLength(250)
+        query.setPlaceholderText(label("Frage oder Suchbegriff"))
+        layout.addWidget(query)
         columns = QHBoxLayout()
         original = QPlainTextEdit(text)
         proposed = QPlainTextEdit()
@@ -9304,8 +9311,9 @@ class Window(QMainWindow):
 
         def busy(active):
             mode.setEnabled(not active)
+            query.setEnabled(not active)
             generate.setEnabled(not active)
-            original.setReadOnly(active or mode.currentIndex() >= 2)
+            original.setReadOnly(active or 2 <= mode.currentIndex() <= 7)
 
         def clear():
             proposed.clear()
@@ -9313,21 +9321,24 @@ class Window(QMainWindow):
             changes.clear()
             changes.hide()
             status.setText(label("Offline-Analyse") + " · " + label("Bitte prüfen"))
+            if mode.currentIndex() in (4, 5, 6, 7):
+                status.setText(label("Nur Text prüfen – Treffer können fehlen."))
 
         def switch():
             nonlocal summary
             summary = None
+            query.setVisible(mode.currentIndex() in (4, 5))
             clear()
             busy(False)
             original.blockSignals(True)
-            original.setPlainText(draft if mode.currentIndex() < 2 else text)
+            original.setPlainText(draft if mode.currentIndex() in (0, 1, 8) else text)
             original.blockSignals(False)
-            if mode.currentIndex() < 2 and not model_ready(path):
+            if mode.currentIndex() in (0, 1, 8) and not model_ready(path):
                 status.setText(label("Lokales Modell fehlt"))
 
         def edited():
             nonlocal draft
-            if mode.currentIndex() >= 2:
+            if 2 <= mode.currentIndex() <= 7:
                 return
             draft = original.toPlainText()
             clear()
@@ -9351,6 +9362,9 @@ class Window(QMainWindow):
             if summary is not None and index >= 0:
                 number = changes.item(index).data(Qt.ItemDataRole.UserRole)
                 original.setPlainText(session.doc[number-1].get_text(sort=True))
+                for p, excerpt in summary.select():
+                    if p == number and original.find(excerpt.removesuffix("…")):
+                        break
 
         def scan():
             nonlocal page
@@ -9374,6 +9388,10 @@ class Window(QMainWindow):
                 if lines:
                     changes.setCurrentRow(0)
                 status.setText(label("Bitte prüfen") if lines else label("Keine eindeutige Zuordnung"))
+                if mode.currentIndex() in (6, 7):
+                    status.setText(status.text() + " · " + label("Nur Text prüfen – Treffer können fehlen."))
+                if isinstance(summary, Evidence) and len(excerpts) == 100:
+                    status.setText(status.text() + " · 100+")
                 if summary.empty:
                     status.setText(status.text() + f" · OCR: {summary.empty} / {page}")
                 busy(False)
@@ -9386,9 +9404,13 @@ class Window(QMainWindow):
             nonlocal source, summary, page
             clear()
             index = mode.currentIndex()
-            if index == 3:
+            if index in (4, 5) and not query.text().strip():
+                status.setText(label("Frage oder Suchbegriff"))
+                query.setFocus()
+                return
+            if 3 <= index <= 7:
                 busy(True)
-                summary, page = Summary(), 0
+                summary, page = (Summary() if index == 3 else Evidence(index, query.text())), 0
                 timer.start(1)
                 return
             if index == 2:
@@ -9415,10 +9437,13 @@ class Window(QMainWindow):
             task = ("Korrigiere nur Rechtschreibung, Zeichensetzung, Grammatik und eindeutige OCR-Lesefehler im Satzkontext. "
                     "Bewahre unklare Wörter unverändert." if index == 0 else
                     "Formuliere den Text klarer, ohne seine Bedeutung zu ändern.")
+            if index == 8:
+                task = ("Erkläre den Inhalt in einfacher Sprache für Erwachsene. Schreibe kurze Sätze. "
+                        "Erkläre schwierige Wörter, erhalte Verneinungen und Bedingungen. Erfinde nichts.")
             busy(True)
             engine.generate(source, task)
 
-        changes.currentRowChanged.connect(lambda row: show_page(row) if mode.currentIndex()==3 else None)
+        changes.currentRowChanged.connect(lambda row: show_page(row) if 3 <= mode.currentIndex() <= 7 else None)
         timer.timeout.connect(scan)
         engine.status.connect(lambda _: status.setText(label("Offline-Analyse") + " …"))
         engine.finished.connect(show_suggestion)
@@ -9426,7 +9451,12 @@ class Window(QMainWindow):
         mode.currentIndexChanged.connect(switch)
         original.textChanged.connect(edited)
         generate.clicked.connect(generate_text)
+        query.textChanged.connect(clear)
+        query.returnPressed.connect(generate.click)
+        mode.setCurrentIndex(initial)
         switch()
+        if initial == 6:
+            generate_text()
         try:
             dialog.exec()
         finally:
@@ -9470,6 +9500,10 @@ class Window(QMainWindow):
         options = QDialog(self)
         options.setWindowTitle(self.ui("Für den Versand fertig machen"))
         form = QFormLayout(options)
+        privacy = QPushButton("Datenschutzprüfung" if self.ui_language=="de" else self.ui("KI · Datenschutzprüfung"))
+        privacy.setAutoDefault(False)
+        privacy.clicked.connect(lambda: self.ai_text(initial=6))
+        form.addRow(privacy)
         pages = QLineEdit(f"1-{len(session.doc)}")
         pages.setToolTip(self.ui("Seiten und Reihenfolge, zum Beispiel 1, 3-5, 8"))
         form.addRow(self.ui("Seiten"), pages)

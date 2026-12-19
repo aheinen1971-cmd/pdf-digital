@@ -297,6 +297,19 @@ aus. Wähle eine Seitenzahl, um den Quelltext zu prüfen. Für reine Bildseiten
 zuerst die lokale Texterkennung ausführen. Beide Funktionen arbeiten auch
 ohne Sprachmodell.
 
+Im selben Dialog zeigt **Frag dein PDF** bis zu fünf passende Originalstellen mit
+Seitenzahlen. **Intelligente Suche** berücksichtigt auch ähnliche Schreibweisen
+und verwandte Begriffe zu Zahlung, Kündigung, Fristen und Kontaktdaten.
+**Einfache Sprache** nutzt das lokale Modell für einen vereinfachten Textentwurf.
+Prüfe Bedingungen, Verneinungen und Beträge immer am Original.
+
+**Fristen** und **Datenschutzprüfung** markieren mögliche Fundstellen im
+auswählbaren Text. Die Prüfung umfasst das geöffnete Dokument, auch wenn
+für eine Versandkopie nur einzelne Seiten ausgewählt sind. Sie entfernt nichts
+und prüft weder Bildinhalte noch versteckte Metadaten oder Anhänge. Bis zu
+100 Treffer werden angezeigt. Eine leere Ergebnisliste garantiert nicht, dass
+die Datei frei von persönlichen Daten oder Fristen ist.
+
 ## Funktionen
 
 Unter **Ansicht → Dunkelmodus** kannst du die Oberfläche auf **Dunkel**

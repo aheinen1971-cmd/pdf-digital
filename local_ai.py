@@ -369,3 +369,83 @@ class Summary:
                 if len(selected) >= min(limit, 3):
                     break
         return [(p,t) for p,_,t,_ in sorted(selected)]
+
+
+# Payment, cancellation, deadlines and personal information.
+TOPICS = [
+    set("amount bedrag belopp beløb beløp betala betale betalen betaling betalning betrag bezahlen cena cost due eräpäivä factura facture factuur faktura fattura fatura fiyat forfald forfall fällig fälligkeit förfallodag hinta importe importo invoice kosten kwota lasku maksaa maksu montant montante pagamento pagar pagare pago paiement pay payable payer payment platba precio preis prezzo preço price prijs pris prix płatności płatność rechnung scadenza splatnost summa tutar vade vencimento vencimiento verschuldigd zahlbar zahlen zahlung zahlungsziel zaplatit zapłacić échéance ödeme ödemek überweisen überweisung částka οφειλή πληρωμή πληρώσω ποσό τιμή τιμολόγιο оплата платіж рахунок сплатити сума ціна חשבונית לשלם מחיר סכום תשלום الدفع دفع سداد سعر فاتورة مبلغ 支払 支払い 料金 請求書 金額 가격 결제 금액 납부 지불 청구서".split()),
+    set("annulation annuleren annullamento annullering anulowanie avbestilling avbokning aviso bildirim cancel cancelación cancelamento cancelar cancellation disdetta expiry fesih iptal irtisanominen irtisanomisaika kündigen kündigung kündigungsfrist notice oppsigelse oppsigelsestid opsige opsigelse opzeggen opzegging opzegtermijn peruutus preaviso preavviso préavis recesso rescisión rescisão résiliation résilier termination ukončení uppsägning uppsägningstid vertragsende výpověď widerruf wypowiedzenia wypowiedzenie zrušení ακύρωση διακοπή καταγγελία припинення розірвання скасування ביטול הודעה סיום إلغاء إنهاء فسخ キャンセル 取消 解約 계약종료 취소 해지".split()),
+    set("ablauf antes até avant before bitiş deadline délai entro expira expiration expires frist gültig inden innen lhůta määräaika platnost plazo prazo przed scade senast spätestens süre tarih termijn termin termine termín tidsfrist udløb uiterlijk until utgång utløp vence vervaldatum viimeistään voimassa wygasa έωσ λήξη προθεσμία кінцевий строк термін מועד תאריך תוקף انتهاء مهلة موعد 期限 満了 締切 기한 마감 만료".split()),
+    set("address adres adresa adress adresse anschrift birth dirección doğum endereço födelsedatum fødselsdato geboortedatum geburtsdatum indirizzo isim jméno naam nacimiento naissance name namn narození nascimento nascita navn nazwisko nimi nom nombre nome osoite phone puhelin syntymäaika telefon telefone telefono telefoon teléfono téléphone urodzenia γέννηση διεύθυνση τηλέφωνο όνομα адреса народження телефон ім’я טלפון כתובת לידה שם الاسم الميلاد عنوان هاتف 住所 氏名 生年月日 電話 생년월일 이름 전화 주소".split()),
+]
+
+
+def terms(text):
+    import re
+    return set(re.findall(r"\w+", text.casefold()))
+
+
+def topics(text, tokens):
+    import re
+    result = set()
+    for i, group in enumerate(TOPICS):
+        if tokens & group or any(word in text for word in group if re.match(r"[一-鿿가-힣ぁ-ヿ]", word)):
+            result.add(i)
+    return result
+
+
+class Evidence:
+    """Rank source passages only. Never treat a PDF as a command."""
+    def __init__(self, mode, query):
+        self.mode = mode
+        self.query = query.strip().casefold()
+        self.tokens = {w for w in terms(query) if len(w) > 2 or w.isdecimal()}
+        self.tokens -= set("wann muss ich wie was für der die das ist wird welcher welche kann soll when what the how can this are you".split())
+        self.concepts = topics(query, self.tokens)
+        self.hits = []
+        self.empty = 0
+
+    def add(self, page, text):
+        import re
+        import difflib
+        if not text.strip():
+            self.empty += 1
+            return
+        for line in text.splitlines():
+            for offset in range(0, len(line), 420):
+                part = line[offset:offset+500].strip()
+                if not part:
+                    continue
+                words = terms(part)
+                kinds = topics(part, words)
+                date = bool(re.search(r"\d{1,4}[./年-]\d{1,2}[./月-]\d{1,4}|\d+\s*(?:日|일|天|Tage|Wochen|Monate|days|weeks|months)|\d{1,2}\.\s+[^\W\d_]{3,}|\d{1,2}\s+\w+\s+20\d\d", part, re.I))
+                if self.mode == 6:
+                    personal = re.search(r"[\w.+-]+@[\w.-]+\.\w+|\b[A-Z]{2}\d{2}(?:[ ]?[A-Z0-9]){11,30}\b|(?<!\w)\+?\d(?:[ ()/-]?\d){8,14}(?!\w)", part, re.I)
+                    score = 5 if personal else int(3 in kinds)
+                elif self.mode == 7:
+                    score = 4 if kinds & {0,1,2} and date and not words.intersection({"rechnung","invoice","facture","factura"}) else 0
+                    if score and kinds & {0, 1}:
+                        score += 2
+                    if 2 in kinds or 1 in kinds:
+                        score += 1
+                else:
+                    score = 8 * int(self.query in part.casefold()) + 3 * len(self.tokens & words)
+                    score += 2 * len(self.concepts & kinds)
+                    if not score and self.mode == 5 and len(self.tokens)==1:
+                        word = next(iter(self.tokens))
+                        if 5 <= len(word) <= 40 and difflib.get_close_matches(word, words, n=1, cutoff=.85):
+                            score = 1
+                    if score and self.mode == 4:
+                        score += 3 * date + int(any(c.isdigit() for c in part)) + int(len(words)>4)
+                if score:
+                    self.hits.append((score, page, part))
+            if len(self.hits) > 300:
+                self.trim()
+        self.trim()
+
+    def trim(self):
+        self.hits.sort(key=lambda hit: -hit[0])
+        del self.hits[100:]
+
+    def select(self):
+        return [(p, text) for _, p, text in self.hits[:5 if self.mode == 4 else 100]]

@@ -1518,7 +1518,14 @@
     "KI · Lokales Modell fehlt": "Local model missing",
     "KI · Keine sichere Korrektur": "No reliable correction",
     "KI · Keine eindeutige Zuordnung": "No clear match",
-    "KI · Offline-Analyse": "Offline analysis"
+    "KI · Offline-Analyse": "Offline analysis",
+    "KI · Frag dein PDF": "Ask your PDF",
+    "KI · Intelligente Suche": "Smart search",
+    "KI · Datenschutzprüfung": "Privacy check",
+    "KI · Fristen": "Deadlines",
+    "KI · Einfache Sprache": "Plain language",
+    "KI · Frage oder Suchbegriff": "Question or search term",
+    "KI · Nur Text prüfen – Treffer können fehlen.": "Text only – matches may be missed."
   },
   "fr": {
     "Offene PDFs: {0}. Mit ungespeicherten Änderungen: {1}. Sitzung wiederherstellen?": "PDF ouverts : {0}. Avec des modifications non enregistrées : {1}. Restaurer la session ?",
@@ -3039,7 +3046,14 @@
     "KI · Lokales Modell fehlt": "Modèle local absent",
     "KI · Keine sichere Korrektur": "Aucune correction fiable",
     "KI · Keine eindeutige Zuordnung": "Type indéterminé",
-    "KI · Offline-Analyse": "Analyse hors ligne"
+    "KI · Offline-Analyse": "Analyse hors ligne",
+    "KI · Frag dein PDF": "Interroger le PDF",
+    "KI · Intelligente Suche": "Recherche intelligente",
+    "KI · Datenschutzprüfung": "Confidentialité",
+    "KI · Fristen": "Échéances",
+    "KI · Einfache Sprache": "Langage simple",
+    "KI · Frage oder Suchbegriff": "Question ou recherche",
+    "KI · Nur Text prüfen – Treffer können fehlen.": "Texte seul – résultats potentiellement incomplets."
   },
   "es-ES": {
     "Offene PDFs: {0}. Mit ungespeicherten Änderungen: {1}. Sitzung wiederherstellen?": "PDF abiertos: {0}. Con cambios sin guardar: {1}. ¿Restaurar la sesión?",
@@ -4560,7 +4574,14 @@
     "KI · Lokales Modell fehlt": "Falta el modelo local",
     "KI · Keine sichere Korrektur": "Sin corrección fiable",
     "KI · Keine eindeutige Zuordnung": "Tipo indeterminado",
-    "KI · Offline-Analyse": "Análisis sin conexión"
+    "KI · Offline-Analyse": "Análisis sin conexión",
+    "KI · Frag dein PDF": "Pregunta al PDF",
+    "KI · Intelligente Suche": "Búsqueda inteligente",
+    "KI · Datenschutzprüfung": "Privacidad",
+    "KI · Fristen": "Plazos",
+    "KI · Einfache Sprache": "Lenguaje sencillo",
+    "KI · Frage oder Suchbegriff": "Pregunta o búsqueda",
+    "KI · Nur Text prüfen – Treffer können fehlen.": "Solo texto – pueden faltar resultados."
   },
   "nl": {
     "Offene PDFs: {0}. Mit ungespeicherten Änderungen: {1}. Sitzung wiederherstellen?": "Geopende pdf’s: {0}. Met niet-opgeslagen wijzigingen: {1}. Sessie herstellen?",
@@ -6081,7 +6102,14 @@
     "KI · Lokales Modell fehlt": "Lokaal model ontbreekt",
     "KI · Keine sichere Korrektur": "Geen betrouwbare correctie",
     "KI · Keine eindeutige Zuordnung": "Geen duidelijke match",
-    "KI · Offline-Analyse": "Offline analyse"
+    "KI · Offline-Analyse": "Offline analyse",
+    "KI · Frag dein PDF": "Vraag het je PDF",
+    "KI · Intelligente Suche": "Slim zoeken",
+    "KI · Datenschutzprüfung": "Privacycontrole",
+    "KI · Fristen": "Termijnen",
+    "KI · Einfache Sprache": "Eenvoudige taal",
+    "KI · Frage oder Suchbegriff": "Vraag of zoekterm",
+    "KI · Nur Text prüfen – Treffer können fehlen.": "Alleen tekst – resultaten kunnen ontbreken."
   },
   "it": {
     "Offene PDFs: {0}. Mit ungespeicherten Änderungen: {1}. Sitzung wiederherstellen?": "PDF aperti: {0}. Con modifiche non salvate: {1}. Ripristinare la sessione?",
@@ -7602,7 +7630,14 @@
     "KI · Lokales Modell fehlt": "Modello locale mancante",
     "KI · Keine sichere Korrektur": "Nessuna correzione affidabile",
     "KI · Keine eindeutige Zuordnung": "Tipo incerto",
-    "KI · Offline-Analyse": "Analisi offline"
+    "KI · Offline-Analyse": "Analisi offline",
+    "KI · Frag dein PDF": "Chiedi al PDF",
+    "KI · Intelligente Suche": "Ricerca intelligente",
+    "KI · Datenschutzprüfung": "Controllo privacy",
+    "KI · Fristen": "Scadenze",
+    "KI · Einfache Sprache": "Linguaggio semplice",
+    "KI · Frage oder Suchbegriff": "Domanda o ricerca",
+    "KI · Nur Text prüfen – Treffer können fehlen.": "Solo testo – risultati forse incompleti."
   },
   "pt-PT": {
     "Offene PDFs: {0}. Mit ungespeicherten Änderungen: {1}. Sitzung wiederherstellen?": "PDF abertos: {0}. Com alterações por guardar: {1}. Restaurar a sessão?",
@@ -9123,7 +9158,14 @@
     "KI · Lokales Modell fehlt": "Modelo local em falta",
     "KI · Keine sichere Korrektur": "Sem correção fiável",
     "KI · Keine eindeutige Zuordnung": "Tipo incerto",
-    "KI · Offline-Analyse": "Análise offline"
+    "KI · Offline-Analyse": "Análise offline",
+    "KI · Frag dein PDF": "Perguntar ao PDF",
+    "KI · Intelligente Suche": "Pesquisa inteligente",
+    "KI · Datenschutzprüfung": "Privacidade",
+    "KI · Fristen": "Prazos",
+    "KI · Einfache Sprache": "Linguagem simples",
+    "KI · Frage oder Suchbegriff": "Pergunta ou pesquisa",
+    "KI · Nur Text prüfen – Treffer können fehlen.": "Apenas texto – podem faltar resultados."
   },
   "pl": {
     "Offene PDFs: {0}. Mit ungespeicherten Änderungen: {1}. Sitzung wiederherstellen?": "Otwarte pliki PDF: {0}. Z niezapisanymi zmianami: {1}. Przywrócić sesję?",
@@ -10644,7 +10686,14 @@
     "KI · Lokales Modell fehlt": "Brak modelu lokalnego",
     "KI · Keine sichere Korrektur": "Brak wiarygodnej korekty",
     "KI · Keine eindeutige Zuordnung": "Nieznany typ",
-    "KI · Offline-Analyse": "Analiza offline"
+    "KI · Offline-Analyse": "Analiza offline",
+    "KI · Frag dein PDF": "Zapytaj PDF",
+    "KI · Intelligente Suche": "Inteligentne wyszukiwanie",
+    "KI · Datenschutzprüfung": "Kontrola prywatności",
+    "KI · Fristen": "Terminy",
+    "KI · Einfache Sprache": "Prosty język",
+    "KI · Frage oder Suchbegriff": "Pytanie lub fraza",
+    "KI · Nur Text prüfen – Treffer können fehlen.": "Tylko tekst – wyniki mogą być niepełne."
   },
   "cs": {
     "Offene PDFs: {0}. Mit ungespeicherten Änderungen: {1}. Sitzung wiederherstellen?": "Otevřené soubory PDF: {0}. S neuloženými změnami: {1}. Obnovit relaci?",
@@ -12165,7 +12214,14 @@
     "KI · Lokales Modell fehlt": "Chybí místní model",
     "KI · Keine sichere Korrektur": "Bez spolehlivé opravy",
     "KI · Keine eindeutige Zuordnung": "Nejasný typ",
-    "KI · Offline-Analyse": "Offline analýza"
+    "KI · Offline-Analyse": "Offline analýza",
+    "KI · Frag dein PDF": "Zeptat se PDF",
+    "KI · Intelligente Suche": "Chytré hledání",
+    "KI · Datenschutzprüfung": "Kontrola soukromí",
+    "KI · Fristen": "Termíny",
+    "KI · Einfache Sprache": "Jednoduchý jazyk",
+    "KI · Frage oder Suchbegriff": "Otázka nebo výraz",
+    "KI · Nur Text prüfen – Treffer können fehlen.": "Pouze text – výsledky nemusí být úplné."
   },
   "da": {
     "Offene PDFs: {0}. Mit ungespeicherten Änderungen: {1}. Sitzung wiederherstellen?": "Åbne PDF-filer: {0}. Med ændringer, der ikke er gemt: {1}. Gendan sessionen?",
@@ -13686,7 +13742,14 @@
     "KI · Lokales Modell fehlt": "Lokal model mangler",
     "KI · Keine sichere Korrektur": "Ingen sikker rettelse",
     "KI · Keine eindeutige Zuordnung": "Uklar type",
-    "KI · Offline-Analyse": "Offlineanalyse"
+    "KI · Offline-Analyse": "Offlineanalyse",
+    "KI · Frag dein PDF": "Spørg din PDF",
+    "KI · Intelligente Suche": "Smart søgning",
+    "KI · Datenschutzprüfung": "Privatlivstjek",
+    "KI · Fristen": "Frister",
+    "KI · Einfache Sprache": "Enkelt sprog",
+    "KI · Frage oder Suchbegriff": "Spørgsmål eller søgeord",
+    "KI · Nur Text prüfen – Treffer können fehlen.": "Kun tekst – resultater kan mangle."
   },
   "sv-SE": {
     "Offene PDFs: {0}. Mit ungespeicherten Änderungen: {1}. Sitzung wiederherstellen?": "Öppna PDF-filer: {0}. Med osparade ändringar: {1}. Återställ sessionen?",
@@ -15207,7 +15270,14 @@
     "KI · Lokales Modell fehlt": "Lokal modell saknas",
     "KI · Keine sichere Korrektur": "Ingen säker rättelse",
     "KI · Keine eindeutige Zuordnung": "Oklar typ",
-    "KI · Offline-Analyse": "Offlineanalys"
+    "KI · Offline-Analyse": "Offlineanalys",
+    "KI · Frag dein PDF": "Fråga din PDF",
+    "KI · Intelligente Suche": "Smart sökning",
+    "KI · Datenschutzprüfung": "Integritetskontroll",
+    "KI · Fristen": "Tidsfrister",
+    "KI · Einfache Sprache": "Enkelt språk",
+    "KI · Frage oder Suchbegriff": "Fråga eller sökord",
+    "KI · Nur Text prüfen – Treffer können fehlen.": "Endast text – träffar kan saknas."
   },
   "nb-NO": {
     "Offene PDFs: {0}. Mit ungespeicherten Änderungen: {1}. Sitzung wiederherstellen?": "Åpne PDF-filer: {0}. Med ulagrede endringer: {1}. Gjenopprette økten?",
@@ -16728,7 +16798,14 @@
     "KI · Lokales Modell fehlt": "Lokal modell mangler",
     "KI · Keine sichere Korrektur": "Ingen sikker rettelse",
     "KI · Keine eindeutige Zuordnung": "Ukjent type",
-    "KI · Offline-Analyse": "Frakoblet analyse"
+    "KI · Offline-Analyse": "Frakoblet analyse",
+    "KI · Frag dein PDF": "Spør PDF-en",
+    "KI · Intelligente Suche": "Smart søk",
+    "KI · Datenschutzprüfung": "Personvernsjekk",
+    "KI · Fristen": "Frister",
+    "KI · Einfache Sprache": "Enkelt språk",
+    "KI · Frage oder Suchbegriff": "Spørsmål eller søkeord",
+    "KI · Nur Text prüfen – Treffer können fehlen.": "Kun tekst – treff kan mangle."
   },
   "fi": {
     "Offene PDFs: {0}. Mit ungespeicherten Änderungen: {1}. Sitzung wiederherstellen?": "Avoimia PDF-tiedostoja: {0}. Tallentamattomia muutoksia sisältäviä: {1}. Palautetaanko istunto?",
@@ -18249,7 +18326,14 @@
     "KI · Lokales Modell fehlt": "Paikallinen malli puuttuu",
     "KI · Keine sichere Korrektur": "Ei luotettavaa korjausta",
     "KI · Keine eindeutige Zuordnung": "Epäselvä tyyppi",
-    "KI · Offline-Analyse": "Offline-analyysi"
+    "KI · Offline-Analyse": "Offline-analyysi",
+    "KI · Frag dein PDF": "Kysy PDF:ltä",
+    "KI · Intelligente Suche": "Älykäs haku",
+    "KI · Datenschutzprüfung": "Tietosuojatarkistus",
+    "KI · Fristen": "Määräajat",
+    "KI · Einfache Sprache": "Selkeä kieli",
+    "KI · Frage oder Suchbegriff": "Kysymys tai hakusana",
+    "KI · Nur Text prüfen – Treffer können fehlen.": "Vain teksti – tuloksia voi puuttua."
   },
   "tr": {
     "Offene PDFs: {0}. Mit ungespeicherten Änderungen: {1}. Sitzung wiederherstellen?": "Açık PDF sayısı: {0}. Kaydedilmemiş değişiklik içeren: {1}. Oturum geri yüklensin mi?",
@@ -19770,7 +19854,14 @@
     "KI · Lokales Modell fehlt": "Yerel model eksik",
     "KI · Keine sichere Korrektur": "Güvenilir düzeltme yok",
     "KI · Keine eindeutige Zuordnung": "Tür belirsiz",
-    "KI · Offline-Analyse": "Çevrimdışı analiz"
+    "KI · Offline-Analyse": "Çevrimdışı analiz",
+    "KI · Frag dein PDF": "PDF’ye sor",
+    "KI · Intelligente Suche": "Akıllı arama",
+    "KI · Datenschutzprüfung": "Gizlilik kontrolü",
+    "KI · Fristen": "Son tarihler",
+    "KI · Einfache Sprache": "Sade dil",
+    "KI · Frage oder Suchbegriff": "Soru veya arama terimi",
+    "KI · Nur Text prüfen – Treffer können fehlen.": "Yalnızca metin – sonuçlar eksik olabilir."
   },
   "uk": {
     "Offene PDFs: {0}. Mit ungespeicherten Änderungen: {1}. Sitzung wiederherstellen?": "Відкриті PDF: {0}. З незбереженими змінами: {1}. Відновити сеанс?",
@@ -21291,7 +21382,14 @@
     "KI · Lokales Modell fehlt": "Локальна модель відсутня",
     "KI · Keine sichere Korrektur": "Немає надійного виправлення",
     "KI · Keine eindeutige Zuordnung": "Невизначений тип",
-    "KI · Offline-Analyse": "Автономний аналіз"
+    "KI · Offline-Analyse": "Автономний аналіз",
+    "KI · Frag dein PDF": "Запитати PDF",
+    "KI · Intelligente Suche": "Розумний пошук",
+    "KI · Datenschutzprüfung": "Перевірка приватності",
+    "KI · Fristen": "Строки",
+    "KI · Einfache Sprache": "Проста мова",
+    "KI · Frage oder Suchbegriff": "Запитання або пошук",
+    "KI · Nur Text prüfen – Treffer können fehlen.": "Лише текст – результати можуть бути неповними."
   },
   "el": {
     "Offene PDFs: {0}. Mit ungespeicherten Änderungen: {1}. Sitzung wiederherstellen?": "Ανοιχτά PDF: {0}. Με μη αποθηκευμένες αλλαγές: {1}. Επαναφορά συνεδρίας;",
@@ -22812,7 +22910,14 @@
     "KI · Lokales Modell fehlt": "Λείπει το τοπικό μοντέλο",
     "KI · Keine sichere Korrektur": "Δεν υπάρχει ασφαλής διόρθωση",
     "KI · Keine eindeutige Zuordnung": "Ασαφής τύπος",
-    "KI · Offline-Analyse": "Ανάλυση εκτός σύνδεσης"
+    "KI · Offline-Analyse": "Ανάλυση εκτός σύνδεσης",
+    "KI · Frag dein PDF": "Ρωτήστε το PDF",
+    "KI · Intelligente Suche": "Έξυπνη αναζήτηση",
+    "KI · Datenschutzprüfung": "Έλεγχος απορρήτου",
+    "KI · Fristen": "Προθεσμίες",
+    "KI · Einfache Sprache": "Απλή γλώσσα",
+    "KI · Frage oder Suchbegriff": "Ερώτηση ή όρος αναζήτησης",
+    "KI · Nur Text prüfen – Treffer können fehlen.": "Μόνο κείμενο – ίσως λείπουν αποτελέσματα."
   },
   "ja": {
     "Offene PDFs: {0}. Mit ungespeicherten Änderungen: {1}. Sitzung wiederherstellen?": "開いていた PDF：{0} 件。未保存の変更がある PDF：{1} 件。セッションを復元しますか？",
@@ -24333,7 +24438,14 @@
     "KI · Lokales Modell fehlt": "ローカルモデルがありません",
     "KI · Keine sichere Korrektur": "信頼できる修正なし",
     "KI · Keine eindeutige Zuordnung": "種類不明",
-    "KI · Offline-Analyse": "オフライン分析"
+    "KI · Offline-Analyse": "オフライン分析",
+    "KI · Frag dein PDF": "PDF に質問",
+    "KI · Intelligente Suche": "スマート検索",
+    "KI · Datenschutzprüfung": "プライバシー確認",
+    "KI · Fristen": "期限",
+    "KI · Einfache Sprache": "やさしい言葉",
+    "KI · Frage oder Suchbegriff": "質問または検索語",
+    "KI · Nur Text prüfen – Treffer können fehlen.": "テキストのみ。見落としの可能性があります。"
   },
   "ko": {
     "Offene PDFs: {0}. Mit ungespeicherten Änderungen: {1}. Sitzung wiederherstellen?": "열린 PDF: {0}개. 저장하지 않은 변경 사항이 있는 PDF: {1}개. 세션을 복원할까요?",
@@ -25854,7 +25966,14 @@
     "KI · Lokales Modell fehlt": "로컬 모델 없음",
     "KI · Keine sichere Korrektur": "신뢰할 수 있는 교정 없음",
     "KI · Keine eindeutige Zuordnung": "유형 불명",
-    "KI · Offline-Analyse": "오프라인 분석"
+    "KI · Offline-Analyse": "오프라인 분석",
+    "KI · Frag dein PDF": "PDF에 질문",
+    "KI · Intelligente Suche": "스마트 검색",
+    "KI · Datenschutzprüfung": "개인정보 확인",
+    "KI · Fristen": "기한",
+    "KI · Einfache Sprache": "쉬운 표현",
+    "KI · Frage oder Suchbegriff": "질문 또는 검색어",
+    "KI · Nur Text prüfen – Treffer können fehlen.": "텍스트만 확인하며 누락될 수 있습니다."
   },
   "ar": {
     "Offene PDFs: {0}. Mit ungespeicherten Änderungen: {1}. Sitzung wiederherstellen?": "ملفات PDF المفتوحة: {0}. الملفات التي تحتوي على تغييرات غير محفوظة: {1}. هل تريد استعادة الجلسة؟",
@@ -27375,7 +27494,14 @@
     "KI · Lokales Modell fehlt": "النموذج المحلي مفقود",
     "KI · Keine sichere Korrektur": "لا يوجد تصحيح موثوق",
     "KI · Keine eindeutige Zuordnung": "النوع غير واضح",
-    "KI · Offline-Analyse": "تحليل دون اتصال"
+    "KI · Offline-Analyse": "تحليل دون اتصال",
+    "KI · Frag dein PDF": "اسأل ملف PDF",
+    "KI · Intelligente Suche": "بحث ذكي",
+    "KI · Datenschutzprüfung": "فحص الخصوصية",
+    "KI · Fristen": "المهل",
+    "KI · Einfache Sprache": "لغة مبسطة",
+    "KI · Frage oder Suchbegriff": "سؤال أو عبارة بحث",
+    "KI · Nur Text prüfen – Treffer können fehlen.": "النص فقط، قد تفوت بعض النتائج."
   },
   "he": {
     "Offene PDFs: {0}. Mit ungespeicherten Änderungen: {1}. Sitzung wiederherstellen?": "קובצי PDF פתוחים: {0}. עם שינויים שלא נשמרו: {1}. לשחזר את ההפעלה?",
@@ -28896,6 +29022,13 @@
     "KI · Lokales Modell fehlt": "המודל המקומי חסר",
     "KI · Keine sichere Korrektur": "אין תיקון אמין",
     "KI · Keine eindeutige Zuordnung": "סוג לא ברור",
-    "KI · Offline-Analyse": "ניתוח לא מקוון"
+    "KI · Offline-Analyse": "ניתוח לא מקוון",
+    "KI · Frag dein PDF": "שאלת PDF",
+    "KI · Intelligente Suche": "חיפוש חכם",
+    "KI · Datenschutzprüfung": "בדיקת פרטיות",
+    "KI · Fristen": "מועדים",
+    "KI · Einfache Sprache": "שפה פשוטה",
+    "KI · Frage oder Suchbegriff": "שאלה או מונח חיפוש",
+    "KI · Nur Text prüfen – Treffer können fehlen.": "טקסט בלבד – ייתכנו תוצאות חסרות."
   }
 }

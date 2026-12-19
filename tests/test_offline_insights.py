@@ -39,6 +39,7 @@ with TemporaryDirectory() as tmp:
         doc.new_page().insert_text((50,50),"Wir hat einen Termin am 12. Mai.")
         doc.new_page().insert_text((50,50),"Rechnung 2026-12-19\nDie Zahlung ist bis zum 29. Dezember faellig.")
         doc.new_page()
+        doc.new_page().insert_text((50,50),"Kontakt: test@example.org")
         doc.save(path)
     with m.pdf.open() as big:
         scan = ai.Summary()
@@ -68,7 +69,7 @@ with TemporaryDirectory() as tmp:
             button=next(b for b in d.findChildren(QPushButton) if b.text()==w.ui("Vorschlag erstellen"))
             source,result=d.findChildren(QPlainTextEdit)
             details=d.findChild(QListWidget)
-            assert mode.count()==4 and mode.itemText(0)==label("Textkorrektur")
+            assert mode.count()==9 and mode.itemText(0)==label("Textkorrektur")
             button.click()
             wait(button.isEnabled)
             assert "Wir haben" in result.toPlainText() and "12. Mai" in result.toPlainText(), (lang,result.toPlainText())
@@ -79,9 +80,24 @@ with TemporaryDirectory() as tmp:
             mode.setCurrentIndex(3)
             button.click()
             wait(button.isEnabled)
-            assert details.count()==2 and "Zahlung" in result.toPlainText(), (details.count(),result.toPlainText())
+            assert details.count()==3 and "Zahlung" in result.toPlainText(), (details.count(),result.toPlainText())
             details.setCurrentRow(1)
             assert "Zahlung" in source.toPlainText()
+            query=d.findChild(m.QLineEdit,"offlineQuery")
+            for index, phrase, needle in [(4,"Wann muss ich bezahlen?", "29. Dezember"),
+                                          (5,"überweisen", "Zahlung"),
+                                          (6,"","test@example.org"),(7,"","29. Dezember")]:
+                mode.setCurrentIndex(index)
+                if phrase:
+                    query.setText(phrase)
+                button.click()
+                wait(button.isEnabled)
+                assert needle in result.toPlainText(), (lang,index,result.toPlainText())
+                assert needle in source.toPlainText(), (lang,index,source.toPlainText())
+            mode.setCurrentIndex(8)
+            button.click()
+            wait(button.isEnabled)
+            assert "12" in result.toPlainText(), (lang,result.toPlainText())
             mode.setCurrentIndex(0)
             assert "Wir hat" in source.toPlainText()
             assert not result.toPlainText()
