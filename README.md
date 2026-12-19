@@ -1,6 +1,10 @@
-# PDF Digital 1.99.0 für Windows
+# PDF Digital 1.100.0 für Windows
 
 **Alles finden und bearbeiten**
+
+### Neu in 1.100.0
+
+PDF Digital 1.100.0 – Zwei PDFs nebeneinander lesen, bearbeitbare Namensvorschläge beim Speichern und eine sichtbare Möglichkeit, fehlgeschlagene Sitzungssicherungen zu wiederholen.
 
 ### Neu in 1.99.0 – Sicherere Wiederherstellung
 
