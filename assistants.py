@@ -167,3 +167,85 @@ def add_suggested_field(page, kind, rect):
     widget.field_border_width = 1
     widget.field_border_color = (0.2, 0.42, 0.64)
     page.add_widget(widget)
+
+
+def change_summary(changes, ui):
+    """Describe the exact text fragments; never infer amounts or legal meaning."""
+    import re
+    lines = []
+    for _, old, new in changes:
+        before, after = (" ".join(w[4] for w in words) for words in (old, new))
+        numbers = lambda text: re.findall(r"[-+−]?\d+(?:[.,:/-]\d+)*", text)
+        if numbers(before) != numbers(after):
+            lines.append(ui("Zahlen geändert"))
+        for key, text in (("Vorher", before), ("Nachher", after)):
+            lines.append(ui(key) + "  \u2068" + (text or "—") + "\u2069")
+        lines.append("")
+    return "\n".join(lines)
+
+
+def invoice_matcher(catalog):
+    import re
+    import unicodedata
+    names = {
+        "Rechnungsnummer": ["Rechnungsnr.", "Rechnung Nr.", "Invoice no.", "Invoice #"],
+        "Rechnungsdatum": ["Ausstellungsdatum", "Date of issue"],
+        "Zahlungsempfänger": ["Kontoinhaber", "Zahlbar an", "Pay to", "Beneficiary"],
+        "Gesamtbetrag": ["Endbetrag", "Zu zahlen", "Rechnungsbetrag", "Zahlbetrag",
+                        "Amount due", "Total due", "Grand total", "Balance due", "Gesamtsumme"],
+        "Fällig am": ["Zahlungsziel", "Fällig bis", "Zahlbar bis", "Fälligkeitsdatum",
+                      "Payment due", "Pay by", "Due by", "Échéance"],
+    }
+    def norm(text):
+        return " ".join(unicodedata.normalize("NFKC", text).casefold().replace("’", "'").split())
+    labels = {norm(label): key for key, extra in names.items()
+              for label in [key, *extra, *(words[key] for words in catalog.values())] if label}
+    match = re.compile("^(" + "|".join(map(re.escape, sorted(labels, key=len, reverse=True))) +
+                       r")(?:\s*[:#–-]\s*|\s+|(?=\d))(.+)$").match
+
+    def scan(text):
+        for line in text.splitlines():
+            hit = match(norm(line))
+            if not hit:
+                continue
+            key, value = labels[hit[1]], hit[2]
+            if key != "Zahlungsempfänger" and not any(ch.isdecimal() for ch in value):
+                continue
+            if key == "Zahlungsempfänger" and not any(ch.isalpha() for ch in value):
+                continue
+            yield key, line.strip()
+    return scan
+
+
+def form_guidance(page, dates, postal):
+    """Use field metadata and nearby labels, never existing field values."""
+    def instruction(kind, label):
+        if kind == pdf.PDF_WIDGET_TYPE_CHECKBOX:
+            return "Nur ankreuzen, wenn die Aussage zutrifft."
+        if kind in (pdf.PDF_WIDGET_TYPE_COMBOBOX, pdf.PDF_WIDGET_TYPE_LISTBOX, pdf.PDF_WIDGET_TYPE_RADIOBUTTON):
+            return "Wähle die passende Option aus."
+        if kind == pdf.PDF_WIDGET_TYPE_SIGNATURE:
+            return "Hier ist eine Unterschrift vorgesehen."
+        import re
+        name = label.casefold().replace("_", " ")
+        if any(word in name for word in ("email", "e-mail", "e mail", "courriel", "correo electrónico", "メール", "이메일", "البريد الإلكتروني", "דוא״ל", "e-posta", "ηλεκτρονικ", "електронна пошта")):
+            return "Gib eine vollständige E-Mail-Adresse ein."
+        if any(word in name for word in postal):
+            return "Gib die Postleitzahl der Anschrift ein."
+        if any(word in name for word in dates if len(word) > 1 and word != "date") or re.search(r"(?<![a-z])date|birthdate|duedate", name):
+            return "Gib das Datum im angegebenen Format ein."
+        return "Trage die angefragte Angabe ein."
+
+    for widget in page.widgets():
+        if widget.field_type == pdf.PDF_WIDGET_TYPE_BUTTON or widget.field_flags & 1:
+            continue
+        label = widget.field_label or widget.field_name or "—"
+        options = widget.choice_values if widget.field_type in (pdf.PDF_WIDGET_TYPE_LISTBOX, pdf.PDF_WIDGET_TYPE_COMBOBOX) else ()
+        yield label, instruction(widget.field_type, label), bool(widget.field_flags & 2), widget.rect, options or ()
+    for kind, rect in form_candidates(page):
+        # Exclude interactive field contents when looking for a printed label.
+        left = pdf.Rect(max(0, rect.x0 - 190), max(0, rect.y0 - 4), rect.x0, rect.y1 + 4)
+        label = page.get_textbox(left).strip().splitlines() if not left.is_empty and not any(left.intersects(w.rect) for w in page.widgets()) else []
+        title = label[-1] if label else "—"
+        field_type = pdf.PDF_WIDGET_TYPE_CHECKBOX if kind == "Kontrollkästchen" else pdf.PDF_WIDGET_TYPE_TEXT
+        yield title, instruction(field_type, title), False, rect, ()

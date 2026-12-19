@@ -456,6 +456,7 @@ class CompareDialog(QDialog):
     def __init__(self, parent, left, right, names, pairs, save_review=False):
         super().__init__(parent)
         self.save_review = save_review
+        self.language = getattr(parent, "ui_language", "de")
         if parent is not None:
             self.setLayoutDirection(parent.layoutDirection())
         self.ui = parent.ui if parent is not None else lambda text: text
@@ -466,12 +467,12 @@ class CompareDialog(QDialog):
         self.docs = (left, right)
         self.pairs = pairs
         layout = QVBoxLayout(self)
-        legend = QLabel(self.ui("Farbige Flächen zeigen Unterschiede.") if save_review else "Links: bisherige Fassung   ·   Rechts: neue Fassung   ·   Farbige Flächen: sichtbare Unterschiede")
+        legend = QLabel(self.ui("Farbige Flächen zeigen Unterschiede.") if save_review else "   ·   ".join((self.ui("Vorher"), self.ui("Nachher"), self.ui("Farbige Flächen zeigen Unterschiede."))))
         legend.setWordWrap(True)
         layout.addWidget(legend)
         self.pages = QComboBox()
         for a, b, tag in pairs:
-            state = "Hinzugefügt" if a is None else "Entfernt" if b is None else "Abgeglichen" if tag == "equal" else "Prüfen"
+            state = "+" if a is None else "−" if b is None else "=" if tag == "equal" else "≠"
             self.pages.addItem(f"{a + 1 if a is not None else '–'}  /  {b + 1 if b is not None else '–'}" + ("" if save_review else f"  ·  {state}"))
         layout.addWidget(self.pages)
         self.result = QLabel()
@@ -494,7 +495,18 @@ class CompareDialog(QDialog):
             self.areas.append(area)
             panels.addWidget(panel)
         layout.addWidget(panels, 1)
+        self.diff_text = QPlainTextEdit()
+        self.diff_text.setReadOnly(True)
+        self.diff_text.setAccessibleName(self.ui("Textänderungen"))
+        self.diff_text.setMaximumHeight(145)
+        self.diff_text.hide()
+        layout.addWidget(self.diff_text)
         controls = QHBoxLayout()
+        if not save_review:
+            toggle = QCheckBox(self.ui("Textänderungen"))
+            toggle.setObjectName("showTextChanges")
+            toggle.toggled.connect(self.diff_text.setVisible)
+            controls.addWidget(toggle)
         self.sync_scroll = QCheckBox(self.ui("Gemeinsam scrollen"))
         self.sync_scroll.setChecked(True)
         controls.addWidget(self.sync_scroll)
@@ -513,12 +525,12 @@ class CompareDialog(QDialog):
                 bar.valueChanged.connect(lambda value, side=side, horizontal=horizontal: self.sync_position(side, horizontal))
         self.sync_scroll.toggled.connect(lambda enabled: (self.sync_position(0, False), self.sync_position(0, True)) if enabled else None)
         buttons = QDialogButtonBox(QDialogButtonBox.StandardButton.Close)
+        buttons.button(QDialogButtonBox.StandardButton.Close).setText(self.ui("Schließen"))
         if save_review:
-            buttons.button(QDialogButtonBox.StandardButton.Close).setText(parent.ui("Schließen"))
             save_button = buttons.addButton(parent.ui("Kopie speichern"), QDialogButtonBox.ButtonRole.AcceptRole)
             save_button.clicked.connect(self.accept)
-        next_change = buttons.addButton(self.ui("Weiter") if save_review else "Nächste Änderung", QDialogButtonBox.ButtonRole.ActionRole)
-        report = buttons.addButton("Änderungsbericht speichern", QDialogButtonBox.ButtonRole.ActionRole)
+        next_change = buttons.addButton(self.ui("Weiter") if save_review else self.ui("Nächste Änderung"), QDialogButtonBox.ButtonRole.ActionRole)
+        report = buttons.addButton(self.ui("Änderungsbericht speichern"), QDialogButtonBox.ButtonRole.ActionRole)
         report.setVisible(not save_review)
         next_change.clicked.connect(self.next_change)
         report.clicked.connect(self.save_report)
@@ -567,11 +579,11 @@ class CompareDialog(QDialog):
                 return
 
     def save_report(self):
-        target, _ = QFileDialog.getSaveFileName(self, "Änderungsbericht speichern", "Änderungsbericht.txt",
-                                                "Textdateien (*.txt)")
+        target, _ = QFileDialog.getSaveFileName(self, self.ui("Änderungsbericht speichern"), self.ui("Textänderungen") + ".txt",
+                                                "TXT (*.txt)")
         if not target:
             return
-        lines = ["PDF-Vergleich", "Links: bisherige Fassung. Rechts: neue Fassung.", ""]
+        lines = [self.ui("PDF-Versionen vergleichen"), "− " + self.ui("Vorher") + "   + " + self.ui("Nachher"), ""]
         for index, (a, b, tag) in enumerate(self.pairs):
             if tag == "equal":
                 continue
@@ -579,7 +591,7 @@ class CompareDialog(QDialog):
             changes = list(text_changes(self.docs[0][a] if a is not None else None,
                                         self.docs[1][b] if b is not None else None))
             if not changes:
-                lines.append("  Seitenbild, Format oder Position prüfen.")
+                lines.append(self.ui("Bitte mit dem Original abgleichen."))
             for _, old, new in changes:
                 for prefix, words in (("−", old), ("+", new)):
                     if words:
@@ -598,6 +610,10 @@ class CompareDialog(QDialog):
         right = self.docs[1][b] if b is not None else None
         images, changed = compare_images(left, right, self.compare_zoom)
         changes = list(text_changes(left, right))
+        if not self.save_review:
+            from assistants import change_summary
+            self.diff_text.setPlainText(change_summary(changes, self.ui) or
+                self.ui("Keine passenden Angaben gefunden. Bei Scans kann OCR helfen."))
         scale = 660 * self.compare_zoom / max(max(page.rect.width, page.rect.height) for page in (left, right) if page is not None)
         for side, (page, image) in enumerate(zip((left, right), images)):
             if page is None or not changes:
@@ -620,11 +636,17 @@ class CompareDialog(QDialog):
             status = "Unterschied in der Textebene"
         else:
             status = "Keine sichtbaren Unterschiede in der Vorschau"
-        self.result.setText(self.ui("Unterschiede gefunden" if changed or changes or left is None or right is None else "Keine sichtbaren Unterschiede")
-                           if self.save_review else f"{status} · {len(changes)} geänderte Textstellen")
+        different = changed or changes or left is None or right is None or left.rect != right.rect
+        summary = self.ui("Unterschiede gefunden" if different else "Keine sichtbaren Unterschiede")
+        if not self.save_review:
+            if self.language == "de":
+                summary = f"{status} · {len(changes)} geänderte Textstellen"
+            else:
+                summary = f"{self.ui('Textänderungen')} · {len(changes)} · {summary}"
+        self.result.setText(summary)
         for label, area, image in zip(self.images, self.areas, images):
             if image is None:
-                label.setText("—" if self.save_review else "Keine entsprechende Seite")
+                label.setText("—")
                 label.adjustSize()
             else:
                 label.setPixmap(image)
@@ -1345,7 +1367,8 @@ class Window(QMainWindow):
                         ("Messoptionen", self.measurement_options), ("Pläne überlagern", self.plan_overlay),
                         ("Aufmaß", self.takeoff_tools), ("Messpunkt verschieben", lambda: self.start_measure("Messpunkt verschieben")),
                         ("Messpunkt zurücksetzen", self.undo_measure_point)]),
-            ("Verbessern", [("Scan lesbarer machen", self.scan_cleanup), ("KI-Textvorschläge", self.ai_text)]),
+            ("Verbessern", [("Scan lesbarer machen", self.scan_cleanup), ("KI-Textvorschläge", self.ai_text),
+                              ("Rechnungsassistent", self.invoice_assistant), ("Formularhilfe", self.form_help)]),
             ("Bilder & Scan", [("Vom Scanner einlesen", self.scan_from_device), ("Mehrseitig scannen", self.scan_stack),
                               ("Samsung → Posteingang", self.quick_samsung_scan),
                               ("Scan-Posteingang", self.scan_inbox), ("Rechnungseingang", self.invoice_review), ("Rechnungsordner", self.invoice_folder), ("Seite zuschneiden", lambda: self.set_mode("Zuschneiden")),
@@ -6404,6 +6427,77 @@ class Window(QMainWindow):
             if selected_path is not None:
                 focus_invoice(selected_path)
 
+
+    def invoice_assistant(self):
+        self.document_help(False)
+
+    def form_help(self):
+        self.document_help(True)
+
+    def document_help(self, forms):
+        from assistants import form_guidance, invoice_matcher
+        session = self.current
+        if not session:
+            return
+        title = self.ui("Formularhilfe" if forms else "Rechnungsassistent")
+        progress = QProgressDialog(title, self.ui("Abbrechen"), 0, len(session.doc), self)
+        progress.setWindowModality(Qt.WindowModality.WindowModal)
+        progress.setMinimumDuration(350)
+        hits = []
+        try:
+            catalog = json.loads(Path(__file__).with_name("ui_languages.json").read_bytes())
+            scan = invoice_matcher(catalog)
+            dates = {"datum", "date", *(words["Datum"].casefold() for words in catalog.values())}
+            postal = {"postleitzahl", "plz", "zip code", "zipcode", *(words["Postleitzahl"].casefold() for words in catalog.values())}
+            for index in range(len(session.doc)):
+                progress.setValue(index)
+                if progress.wasCanceled() or self.current is not session:
+                    return
+                page = session.doc[index]
+                if forms:
+                    for label, hint, required, box, options in form_guidance(page, dates, postal):
+                        heading = label + (" · " + self.ui("Pflichtfeld") if required else "")
+                        detail = self.ui(hint)
+                        if options:
+                            detail += "\n" + " · ".join(map(str, options))
+                        hits.append((index, heading, detail, box))
+                else:
+                    for key, line in scan(page.get_text(sort=True)):
+                        hits.append((index, self.ui(key), line, None))
+        except Exception as exc:
+            self.error(exc)
+            return
+        finally:
+            progress.close()
+            progress.deleteLater()
+        if not hits:
+            QMessageBox.information(self, title, self.ui("Keine passenden Angaben gefunden. Bei Scans kann OCR helfen."))
+            return
+        dialog = QDialog(self)
+        dialog.setWindowTitle(title)
+        dialog.resize(720, 480)
+        layout = QVBoxLayout(dialog)
+        layout.addWidget(QLabel(self.ui("Bitte mit dem Original abgleichen.")))
+        rows = QListWidget()
+        rows.setAccessibleName(title)
+        rows.setWordWrap(True)
+        for index, heading, detail, _ in hits:
+            rows.addItem(f"{self.ui('Seite')} {index + 1} · {heading}\n{detail}")
+        rows.setCurrentRow(0)
+        rows.itemDoubleClicked.connect(dialog.accept)
+        layout.addWidget(rows)
+        buttons = QDialogButtonBox(QDialogButtonBox.StandardButton.Close)
+        buttons.button(QDialogButtonBox.StandardButton.Close).setText(self.ui("Schließen"))
+        buttons.addButton(self.ui("Zur Seite"), QDialogButtonBox.ButtonRole.AcceptRole)
+        buttons.accepted.connect(dialog.accept)
+        buttons.rejected.connect(dialog.reject)
+        layout.addWidget(buttons)
+        if dialog.exec() == QDialog.DialogCode.Accepted and rows.currentRow() >= 0 and self.current is session:
+            index, _, _, box = hits[rows.currentRow()]
+            self.go_page(index)
+            if box is not None:
+                area = box * session.doc[index].rotation_matrix
+                self.scroll.ensureVisible(round(area.x0 * self.scale), round(area.y0 * self.scale), 40, 60)
 
     def invoice_review(self, names=None):
         if names is None:
