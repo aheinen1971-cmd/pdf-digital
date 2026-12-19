@@ -1,6 +1,10 @@
-# PDF Digital 1.101.0 für Windows
+# PDF Digital 1.101.1 für Windows
 
 **Alles finden und bearbeiten**
+
+### Neu in 1.101.1 – Versionsprüfung
+
+Starter und Programm zeigen dieselbe Version. Der Updateweg verhindert einen erneuten Aufruf des eigenen Starters. Paketbau und Signierung prüfen die Versionsangaben automatisch.
 
 ### Neu in 1.101.0 – Offline-Dokumentanalyse
 

@@ -89,7 +89,7 @@ from plan_measure import (EPSILON, MAX_VERTICES, MEASURE_MODES, METRES_PER_POINT
                           alignment, decode_project, encode_project, measurement_group_totals, measurement_rows, snap_point, vector_geometry,
                           CountedSymbol, add_cutout, move_vertex, numbered_symbols, polygon_perimeter)
 
-VERSION = (1, 99, 0)
+VERSION = (1, 101, 1)
 APP_TITLE = "PDF Digital"
 APP_SLOGAN = "Alles finden und bearbeiten"
 UI_LANGUAGES = {
@@ -12489,7 +12489,17 @@ def signal_startup_ready():
         Path(marker).write_text("bereit", encoding="utf-8")
 
 
+def newer_launcher(update, launcher):
+    if not update or not launcher:
+        return False
+    target = version_tuple(update.stem.removeprefix("PDF-Werkbank-"))
+    return bool(target and target > VERSION and update.resolve() != Path(launcher).resolve())
+
+
 def main():
+    expected = os.environ.pop("PDF_WERKBANK_EXPECTED_VERSION", None)
+    if expected is not None and expected != ".".join(map(str, VERSION)):
+        return 24
     app = QApplication(sys.argv)
     app.setApplicationName("PDF Werkbank")
     app.setApplicationDisplayName(APP_TITLE)
@@ -12525,7 +12535,7 @@ def main():
     launcher = os.environ.get("PDF_WERKBANK_LAUNCHER")
     if launcher and not forwarded:
         update = prepared_update(VERSION)
-        if update and secure_switch(update.stem.removeprefix("PDF-Werkbank-")):
+        if newer_launcher(update, launcher) and secure_switch(update.stem.removeprefix("PDF-Werkbank-")):
             try:
                 child = subprocess.Popen([str(update), *sys.argv[1:]])
                 try:

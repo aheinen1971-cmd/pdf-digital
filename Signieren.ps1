@@ -9,6 +9,29 @@ $ErrorActionPreference = 'Stop'
 if ($Version -notmatch '^(0|[1-9][0-9]{0,5})\.(0|[1-9][0-9]{0,5})\.(0|[1-9][0-9]{0,5})$') {
     throw 'Ungültige Versionsnummer.'
 }
+$checked = & (Join-Path $PSScriptRoot 'Pruefe-Version.ps1')
+if ($checked -cne $Version -or [Diagnostics.FileVersionInfo]::GetVersionInfo((Resolve-Path -LiteralPath $Executable).Path).ProductVersion -cne $Version) {
+    throw 'Signatur abgebrochen: Versionskonflikt.'
+}
+Add-Type -AssemblyName System.IO.Compression.FileSystem
+$archive = [IO.Compression.ZipFile]::OpenRead((Resolve-Path -LiteralPath $WindowsZip).Path)
+try {
+    foreach ($file in @("PDF-Werkbank-$Version.exe", 'pdf_werkbank.py', 'Launcher.cs')) {
+        $items = @($archive.Entries | Where-Object { $_.FullName -ceq $file })
+        if ($items.Count -ne 1) { throw "Fehlender oder mehrfacher Eintrag: $file" }
+        $stream = $items[0].Open()
+        try {
+            if ($file.EndsWith('.exe')) {
+                if ((Get-FileHash -InputStream $stream).Hash -ne (Get-FileHash -LiteralPath $Executable).Hash) { throw 'EXE im Paket weicht ab.' }
+            } else {
+                $reader = [IO.StreamReader]::new($stream)
+                try { $source = $reader.ReadToEnd() } finally { $reader.Dispose() }
+                $local = Get-Content -LiteralPath (Join-Path $PSScriptRoot $file) -Raw -Encoding utf8
+                if ($source.Replace("`r","") -cne $local.Replace("`r","")) { throw "Abweichender Quellstand: $file" }
+            }
+        } finally { $stream.Dispose() }
+    }
+} finally { $archive.Dispose() }
 Add-Type -AssemblyName System.Security
 $modulus = [regex]::Match((Get-Content (Join-Path $PSScriptRoot 'update_worker.py') -Raw),
     'PUBLIC_MODULUS = \(\s*"([^"]+)"').Groups[1].Value

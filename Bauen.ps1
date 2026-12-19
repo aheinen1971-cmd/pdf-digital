@@ -3,7 +3,11 @@ $ErrorActionPreference = "Stop"
 $root = $PSScriptRoot
 $csc = Join-Path $env:WINDIR "Microsoft.NET/Framework64/v4.0.30319/csc.exe"
 if (-not (Test-Path -LiteralPath $csc)) { throw "Der Windows-.NET-Framework-Compiler wurde nicht gefunden." }
-if (-not $Output) { $Output = Join-Path $root "dist/PDF-Werkbank-1.101.0.exe" }
+$version = & (Join-Path $root 'Pruefe-Version.ps1')
+if (-not $Output) { $Output = Join-Path $root "dist/PDF-Werkbank-$version.exe" }
+if ([IO.Path]::GetFileName($Output) -match '^PDF-Werkbank-[0-9]' -and [IO.Path]::GetFileName($Output) -ne "PDF-Werkbank-$version.exe") {
+    throw 'Falsche Versionsnummer im Ausgabedateinamen.'
+}
 $Output = [IO.Path]::GetFullPath($Output)
 New-Item -ItemType Directory -Force (Split-Path -Parent $Output) | Out-Null
 $speechHost = Join-Path (Split-Path -Parent $Output) 'read_aloud.exe'
@@ -21,4 +25,7 @@ $arguments += "/resource:${speechHost},read_aloud.exe"
 $arguments += (Join-Path $root "Launcher.cs")
 & $csc @arguments
 if ($LASTEXITCODE) { exit $LASTEXITCODE }
+if ([Diagnostics.FileVersionInfo]::GetVersionInfo($Output).ProductVersion -cne $version) {
+    throw 'Versionsnummer der erzeugten EXE stimmt nicht.'
+}
 Get-Item -LiteralPath $Output
