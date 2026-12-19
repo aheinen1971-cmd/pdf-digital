@@ -1,6 +1,21 @@
-# PDF Digital 1.100.0 für Windows
+# PDF Digital 1.101.0 für Windows
 
 **Alles finden und bearbeiten**
+
+### Neu in 1.101.0 – Offline-Dokumentanalyse
+
+Unter **Verbessern → KI-Textvorschläge** findest du acht Neuerungen.
+
+1. Textkorrektur mit sichtbaren Änderungen
+2. Dokumentart und bearbeitbarer Dateinamenvorschlag
+3. Kurzfassung mit Seitenzahlen
+4. Fragen zum PDF mit passenden Originalstellen
+5. Suche nach verwandten Begriffen und ähnlichen Schreibweisen
+6. Datenschutzprüfung, auch über „Versandkopie“
+7. Hinweise auf mögliche Fristen
+8. Vorschläge in einfacher Sprache
+
+Die Analyse läuft offline. Textkorrektur und einfache Sprache benötigen das lokale Sprachmodell. Die übrigen Funktionen suchen und gewichten vorhandenen Text. Prüfe Vorschläge und Fristen am Original. Die Datenschutzprüfung kann Angaben übersehen und entfernt keine Daten.
 
 ### Neu in 1.100.0
 
