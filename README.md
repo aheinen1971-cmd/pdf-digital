@@ -1,6 +1,12 @@
-# PDF Digital 1.101.1 für Windows
+# PDF Digital 1.102.0 für Windows
 
 **Alles finden und bearbeiten**
+
+### Neu in 1.102.0 – Dokumenthilfe
+
+Unter „PDF-Versionen vergleichen“ zeigt „Textänderungen“ die alte und neue Fassung je Seite und weist auf geänderte Zahlen hin. Unter „Verbessern“ stehen der Rechnungsassistent und die Formularhilfe. Der Assistent zeigt beschriftete Fundstellen zu Nummer, Datum, Zahlungsempfänger, Betrag und Fälligkeit. Die Formularhilfe erläutert Felder, Pflichtangaben und Auswahlmöglichkeiten. Bitte alle Vorschläge mit der Vorlage abgleichen. Diese drei Hilfen arbeiten lokal ohne Modell-Download. Für Bildscans kann vorher eine Texterkennung nötig sein.
+
+Ebenfalls enthalten sind der Vergleich auf mögliche doppelte Seiten, Ordnerempfehlungen beim Speichern und die Wiederherstellung der Textauswahl nach dem Vorlesen.
 
 ### Neu in 1.101.1 – Versionsprüfung
 
