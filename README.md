@@ -283,10 +283,19 @@ und eine Internetverbindung bei der ersten Einrichtung. Die Dateien liegen
 standardmäßig unter `%LOCALAPPDATA%\PDF Werkbank\GitHub\1.87.0`.
 Eine eigene Python- oder Qt-Installation ist nicht nötig.
 
-Für **Verbessern → KI-Textvorschläge** lädt die App nach eigener Bestätigung
-ein Modell von rund 1,1 GB. Danach laufen die Textvorschläge lokal.
-Das Modell liegt unter `%LOCALAPPDATA%\PDF Werkbank\KI`. Eine bereits
-vorhandene passende Modelldatei wird verwendet.
+Unter **Verbessern → KI-Textvorschläge** arbeitet die Analyse offline.
+Die Textkorrektur verwendet das vorhandene Modell (ca. 1,1 GB) aus
+`%LOCALAPPDATA%\PDF Werkbank\KI`. Es kann auch mit dem bestehenden
+USB-Zusatzpaket übertragen werden. Der Dialog lädt kein Modell herunter.
+Die Änderungen stehen zur Prüfung neben dem Original. Prüfe insbesondere
+Eigennamen und Beträge. Die Vorschläge werden nicht automatisch übernommen.
+
+Die Dokumentart wird anhand der ersten zwei Seiten und typischer Überschriften
+erkannt. Der bearbeitbare Dateiname kann das erste erkannte Datum enthalten.
+Die Kurzfassung wählt Originalstellen statistisch aus dem Text aller Seiten
+aus. Wähle eine Seitenzahl, um den Quelltext zu prüfen. Für reine Bildseiten
+zuerst die lokale Texterkennung ausführen. Beide Funktionen arbeiten auch
+ohne Sprachmodell.
 
 ## Funktionen
 

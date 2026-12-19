@@ -257,3 +257,115 @@ class LocalTextEngine(QObject):
 
 
 
+
+# Offline checks shared by the review dialog and its regression tests.
+def correction_changes(source, suggestion):
+    """Reject altered numeric data, web addresses, and large rewrites."""
+    import difflib
+    import re
+    protected = r"https?://\S+|[\w.+-]+@[\w.-]+|[-+−]?\d+(?:[.,:/-]\d+)*(?:[%€$£])?"
+    if (not suggestion.strip() or re.findall(protected, source) != re.findall(protected, suggestion)
+            or len(suggestion) > 2 * len(source) + 32):
+        return None
+    def tokens(text):
+        return re.findall(r"[\u3040-\u9fff]|[^\W\u3040-\u9fff]+|[^\w\s]", text)
+    before, after = tokens(source), tokens(suggestion)
+    match = difflib.SequenceMatcher(None, before, after, autojunk=False)
+    if len(before) > 6 and match.ratio() < .55:
+        return None
+    return [(" ".join(before[i:j]) or "∅", " ".join(after[k:l]) or "∅")
+            for op, i, j, k, l in match.get_opcodes() if op != "equal"]
+
+
+def document_type(sample, catalog):
+    """Match multilingual headings independently of the interface locale."""
+    import re
+    import unicodedata
+    keys = ("Rechnung", "Vertrag", "Brief")
+    headings = {key: {key.casefold()} for key in keys}
+    for words in catalog.values():
+        for key in keys:
+            headings[key].add(words["KI · " + key].casefold())
+    headings["Rechnung"].update(("stromrechnung", "rechnung nr", "tax invoice", "invoice no"))
+    headings["Vertrag"].update(("mietvertrag", "kaufvertrag", "arbeitsvertrag", "agreement", "contract"))
+    headings["Brief"].update(("sehr geehrte", "sehr geehrter", "dear", "madame", "monsieur", "estimado", "gentile"))
+    lines = [unicodedata.normalize("NFKC", x).strip().casefold() for x in sample.splitlines() if x.strip()][:24]
+    found = set()
+    for line in lines:
+        for key, names in headings.items():
+            if any(line.startswith(name) and (len(line) == len(name) or not line[len(name)].isalpha())
+                   for name in names):
+                found.add(key)
+    if len(found) > 1:
+        found.discard("Brief")
+    return next(iter(found)) if len(found) == 1 else None
+
+
+def dated_name(sample, label):
+    import datetime
+    import re
+    for match in re.finditer(r"(?<!\d)(?:(20\d\d)-(\d\d)-(\d\d)|(\d{1,2})\.(\d{1,2})\.(20\d\d))(?!\d)", sample[:3000]):
+        fields = match.groups()
+        try:
+            day = datetime.date(*map(int, fields[:3] if fields[0] else fields[3:][::-1]))
+        except ValueError:
+            continue
+        return f"{day.isoformat()} – {label}.pdf"
+    return label + ".pdf"
+
+
+class Summary:
+    """Rank original sentences by document term frequency and novelty."""
+    def __init__(self):
+        from collections import Counter
+        self.counts = Counter()
+        self.pages = []
+        self.empty = 0
+
+    def add(self, page, text):
+        import re
+        if not text.strip():
+            self.empty += 1
+            return
+        candidates = []
+        for line in re.split(r"(?<=[.!?])\s+|(?<=[。！？])|\n+", text):
+            line = line.strip()
+            if len(line) < 8:
+                continue
+            excerpt = line[:350] + ("…" if len(line) > 350 else "")
+            words = set(re.findall(r"[\u3040-\u9fff]|[^\W\d_]{3,}", excerpt.casefold()))
+            if not words:
+                continue
+            self.counts.update(words)
+            candidates.append((excerpt, words))
+            if len(candidates) >= 30:
+                break
+        if candidates:
+            self.pages.append((page, candidates))
+
+    def select(self, limit=6):
+        import math
+        pool = []
+        for page, candidates in self.pages:
+            for index, (text, words) in enumerate(candidates):
+                weight = sum(math.log1p(self.counts[w]) for w in words) / len(words)**.65
+                pool.append((weight, page, index, text, words))
+        selected, covered, additional = [], set(), []
+        for _, page, index, text, words in sorted(pool, reverse=True, key=lambda x:x[0]):
+            if page in covered:
+                additional.append((page, index, text, words))
+                continue
+            if any(len(words & old) >= .8*len(words | old) for _,_,_,old in selected):
+                continue
+            selected.append((page, index, text, words))
+            covered.add(page)
+            if len(selected) == limit:
+                break
+        if len(selected) < limit and len(self.pages) < 3:
+            for candidate in additional:
+                words = candidate[-1]
+                if not any(len(words & old) >= .8*len(words | old) for _,_,_,old in selected):
+                    selected.append(candidate)
+                if len(selected) >= min(limit, 3):
+                    break
+        return [(p,t) for p,_,t,_ in sorted(selected)]

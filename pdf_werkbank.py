@@ -41,7 +41,7 @@ from PySide6.QtWidgets import (
     QVBoxLayout, QWidget,
 )
 
-from local_ai import LocalTextEngine, ModelDownload, model_path, model_ready
+from local_ai import LocalTextEngine, model_path, model_ready
 from offline_tools import (PACKAGE_NAME, TOOLS, export_tools, install_tools, package_size, read_selection,
                            tool_status)
 from offline_readiness import PROBES, USB, check_invoice, check_ocr, check_pdfa, run_probe
@@ -369,6 +369,13 @@ def compare_images(left, right, zoom=1.0):
             painter.fillRect(rect, color)
         painter.end()
     return [QPixmap.fromImage(image) for image in previews], bool(changes)
+
+
+def document_hint(doc):
+    from local_ai import document_type
+    sample = "\n".join(doc[i].get_text(sort=True)[:6000] for i in range(min(2, len(doc))))
+    catalog = json.loads(Path(__file__).with_name("ui_languages.json").read_bytes())
+    return sample, document_type(sample, catalog)
 
 
 def suggested_pdf_name(doc, fallback):
@@ -9237,24 +9244,23 @@ class Window(QMainWindow):
             self.error(exc)
 
     def ai_text(self):
+        from local_ai import Summary, correction_changes
         session = self.current
         if not session:
             return
         text = session.doc[session.page].get_text(sort=True).strip()
-        if not text:
-            self.error(self.ui("Auf dieser Seite gibt es noch keinen auswählbaren Text. Erkenne einen Scan zuerst mit OCR."))
-            return
         dialog = QDialog(self)
         dialog.setWindowTitle(self.ui("Textvorschläge mit lokaler KI"))
-        dialog.resize(950, 570)
+        dialog.resize(950, 620)
         layout = QVBoxLayout(dialog)
-        notice = QLabel(self.ui("Links kannst du den Textausschnitt kürzen. Vorschläge entstehen auf deinem PC. "
-                        "Die PDF wird dabei nicht verändert. Prüfe insbesondere Namen, Zahlen und Fachbegriffe."))
-        notice.setWordWrap(True)
-        layout.addWidget(notice)
+        def label(key):
+            return key if self.ui_language == "de" else self.ui("KI · " + key)
+
         controls = QHBoxLayout()
         mode = QComboBox()
-        mode.addItems(["Rechtschreibung und Grammatik", "Klarer formulieren"])
+        mode.setObjectName("offlineMode")
+        mode.addItems([label(k) for k in ("Textkorrektur", "Klarer formulieren",
+                                          "Dokumentart und Dateiname", "Kurzfassung mit Seitenzahlen")])
         controls.addWidget(mode)
         generate = QPushButton(self.ui("Vorschlag erstellen"))
         controls.addWidget(generate)
@@ -9263,83 +9269,170 @@ class Window(QMainWindow):
         columns = QHBoxLayout()
         original = QPlainTextEdit(text)
         proposed = QPlainTextEdit()
-        for label, editor in (("Textausschnitt für die KI", original), ("Vorschlag zum Prüfen und Kopieren", proposed)):
+        proposed.setReadOnly(True)
+        for key, editor in (("Original", original), ("Vorschlag", proposed)):
             column = QVBoxLayout()
-            column.addWidget(QLabel(label))
+            column.addWidget(QLabel(label(key)))
             column.addWidget(editor)
             columns.addLayout(column, 1)
         layout.addLayout(columns, 1)
-        path = model_path()
-        status = QLabel("Lokales Modell bereit." if model_ready(path)
-                        else "Beim ersten Vorschlag lädt PDF Werkbank einmalig das Sprachmodell herunter (ca. 1,1 GB).")
+        changes = QListWidget()
+        changes.setObjectName("suggestionDetails")
+        changes.setMaximumHeight(135)
+        changes.setAccessibleName(label("Änderungen"))
+        changes.hide()
+        layout.addWidget(changes)
+        status = QLabel()
+        status.setTextFormat(Qt.TextFormat.PlainText)
         status.setWordWrap(True)
         layout.addWidget(status)
         buttons = QDialogButtonBox(QDialogButtonBox.StandardButton.Close)
         buttons.button(QDialogButtonBox.StandardButton.Close).setText(self.ui("Schließen"))
         copy = buttons.addButton(self.ui("Vorschlag kopieren"), QDialogButtonBox.ButtonRole.ActionRole)
         copy.clicked.connect(lambda: QApplication.clipboard().setText(proposed.toPlainText()))
-        copy.setEnabled(False)
         proposed.textChanged.connect(lambda: copy.setEnabled(bool(proposed.toPlainText().strip())))
         buttons.rejected.connect(dialog.reject)
         layout.addWidget(buttons)
+        path = model_path()
         root = Path(getattr(sys, "_MEIPASS", Path(__file__).parent))
         engine = LocalTextEngine(root / "ki" / "runtime" / "llama-server.exe", path, dialog)
-        download = None
+        timer = QTimer(dialog)
+        summary = None
+        page = 0
+        source = ""
+        draft = text
 
-        def failed(message):
-            status.setText(message)
-            generate.setEnabled(True)
+        def busy(active):
+            mode.setEnabled(not active)
+            generate.setEnabled(not active)
+            original.setReadOnly(active or mode.currentIndex() >= 2)
 
-        def show_suggestion(text, truncated):
-            proposed.setPlainText(text)
-            status.setText("Die Antwort wurde gekürzt. Bitte einen kürzeren Ausschnitt wählen."
-                           if truncated else "Vorschlag bereit.")
-            generate.setEnabled(True)
+        def clear():
+            proposed.clear()
+            copy.setEnabled(False)
+            changes.clear()
+            changes.hide()
+            status.setText(label("Offline-Analyse") + " · " + label("Bitte prüfen"))
 
-        engine.status.connect(status.setText)
-        engine.finished.connect(show_suggestion)
-        engine.failed.connect(failed)
+        def switch():
+            nonlocal summary
+            summary = None
+            clear()
+            busy(False)
+            original.blockSignals(True)
+            original.setPlainText(draft if mode.currentIndex() < 2 else text)
+            original.blockSignals(False)
+            if mode.currentIndex() < 2 and not model_ready(path):
+                status.setText(label("Lokales Modell fehlt"))
+
+        def edited():
+            nonlocal draft
+            if mode.currentIndex() >= 2:
+                return
+            draft = original.toPlainText()
+            clear()
+
+        def failed(*args):
+            busy(False)
+            status.setText(label("Keine sichere Korrektur"))
+
+        def show_suggestion(result, truncated):
+            busy(False)
+            diff = correction_changes(source, result)
+            if truncated or diff is None:
+                failed()
+                return
+            proposed.setPlainText(result)
+            changes.addItems([a + " → " + b for a,b in diff])
+            changes.setVisible(bool(diff))
+            status.setText(f"{label('Änderungen')}: {len(diff)} · " + label("Bitte prüfen"))
+
+        def show_page(index):
+            if summary is not None and index >= 0:
+                number = changes.item(index).data(Qt.ItemDataRole.UserRole)
+                original.setPlainText(session.doc[number-1].get_text(sort=True))
+
+        def scan():
+            nonlocal page
+            try:
+                summary.add(page+1, session.doc[page].get_text(sort=True))
+                page += 1
+                status.setText(f"{label('Offline-Analyse')} · {page}/{len(session.doc)}")
+                if page < len(session.doc):
+                    return
+                timer.stop()
+                excerpts = summary.select()
+                lines = []
+                for number, sentence in excerpts:
+                    ref = f"{self.ui('PDF-Seite')} {number}"
+                    lines.append(ref + " · " + sentence)
+                    if changes.count() == 0 or changes.item(changes.count()-1).data(Qt.ItemDataRole.UserRole) != number:
+                        changes.addItem(ref)
+                        changes.item(changes.count()-1).setData(Qt.ItemDataRole.UserRole, number)
+                proposed.setPlainText("\n\n".join(lines))
+                changes.setVisible(bool(lines))
+                if lines:
+                    changes.setCurrentRow(0)
+                status.setText(label("Bitte prüfen") if lines else label("Keine eindeutige Zuordnung"))
+                if summary.empty:
+                    status.setText(status.text() + f" · OCR: {summary.empty} / {page}")
+                busy(False)
+            except Exception as exc:
+                timer.stop()
+                busy(False)
+                self.error(exc)
 
         def generate_text():
-            nonlocal download
+            nonlocal source, summary, page
+            clear()
+            index = mode.currentIndex()
+            if index == 3:
+                busy(True)
+                summary, page = Summary(), 0
+                timer.start(1)
+                return
+            if index == 2:
+                try:
+                    sample, kind = document_hint(session.doc)
+                except Exception as exc:
+                    self.error(exc)
+                    return
+                original.setPlainText(sample)
+                if kind:
+                    from local_ai import dated_name
+                    proposed.setPlainText(dated_name(sample, label(kind)))
+                    status.setText(label(kind) + " · " + label("Bitte prüfen"))
+                else:
+                    status.setText(label("Keine eindeutige Zuordnung"))
+                return
             source = original.toPlainText().strip()
             if not source or len(source) > 3800:
                 status.setText(self.ui("Bitte einen Textausschnitt zwischen 1 und 3.800 Zeichen wählen."))
                 return
-            task = ("Korrigiere nur Rechtschreibung, Zeichensetzung und Grammatik."
-                    if mode.currentIndex() == 0 else "Formuliere den Text klarer, ohne seine Bedeutung zu ändern.")
-            if model_ready(path):
-                generate.setEnabled(False)
-                proposed.clear()
-                engine.generate(source, task)
+            if not model_ready(path):
+                status.setText(label("Lokales Modell fehlt"))
                 return
-            answer = QMessageBox.question(dialog, self.ui("Sprachmodell herunterladen"),
-                                          self.ui("PDF Werkbank lädt einmalig ca. 1,1 GB von Hugging Face herunter. "
-                                          "Dein PDF-Text bleibt auf diesem PC. Jetzt herunterladen?"),
-                                          QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No,
-                                          QMessageBox.StandardButton.No)
-            if answer != QMessageBox.StandardButton.Yes:
-                return
-            generate.setEnabled(False)
-            proposed.clear()
-            status.setText(self.ui("Sprachmodell wird heruntergeladen …"))
-            if download:
-                download.deleteLater()
-            download = ModelDownload(path, dialog)
-            download.progress.connect(lambda percent: status.setText(self.ui_format('Sprachmodell wird heruntergeladen · {0} %', percent)))
-            download.failed.connect(failed)
-            download.finished.connect(lambda: engine.generate(source, task))
-            download.start()
+            task = ("Korrigiere nur Rechtschreibung, Zeichensetzung, Grammatik und eindeutige OCR-Lesefehler im Satzkontext. "
+                    "Bewahre unklare Wörter unverändert." if index == 0 else
+                    "Formuliere den Text klarer, ohne seine Bedeutung zu ändern.")
+            busy(True)
+            engine.generate(source, task)
 
+        changes.currentRowChanged.connect(lambda row: show_page(row) if mode.currentIndex()==3 else None)
+        timer.timeout.connect(scan)
+        engine.status.connect(lambda _: status.setText(label("Offline-Analyse") + " …"))
+        engine.finished.connect(show_suggestion)
+        engine.failed.connect(failed)
+        mode.currentIndexChanged.connect(switch)
+        original.textChanged.connect(edited)
         generate.clicked.connect(generate_text)
+        switch()
         try:
             dialog.exec()
         finally:
-            if download:
-                download.stop()
+            timer.stop()
             engine.stop()
             dialog.deleteLater()
-
 
     def email_current_pdf(self):
         session = self.current
@@ -11066,6 +11159,14 @@ class Window(QMainWindow):
             suggest.setAutoDefault(False)
             def propose():
                 value = suggested_pdf_name(self.current.doc, suggested.name)
+                from local_ai import dated_name
+                try:
+                    sample, kind = document_hint(self.current.doc)
+                    if kind and not (self.current.doc.metadata or {}).get("title", "").strip():
+                        label = kind if self.ui_language == "de" else self.ui("KI · " + kind)
+                        value = dated_name(sample, label)
+                except (OSError, ValueError, RuntimeError, KeyError):
+                    pass
                 if value.casefold() == self.current.path.name.casefold():
                     value = suggested.name
                 name.setText(value)
