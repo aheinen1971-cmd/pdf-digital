@@ -1,6 +1,6 @@
-# PDF Digital 1.106.0 für Windows
+# PDF Digital 1.107.0 für Windows
 
-## KI-Assistent im Entwicklungsstand
+## Neu in 1.107.0 – Sieben Funktionen im KI-Assistenten
 
 Unter **Verbessern → KI-Assistent** öffnet **PDF-Brief** im Antwortentwurf ein Formular mit Absender, Empfänger, Datum, Betreff und bearbeitbarem Text. Prüfe die Vorschau und wähle einen neuen Dateinamen. Es wird nichts verschickt.
 
