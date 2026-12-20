@@ -1576,6 +1576,8 @@ class Window(QMainWindow):
         self.invoice_badge.clicked.connect(lambda: self.invoice_folder())
         self.statusBar().addPermanentWidget(self.invoice_badge)
         self.invoice_badge.hide()
+        from assistant_actions import install_badge
+        install_badge(self)
         work_badge = QPushButton(self.ui("Offene Arbeiten"))
         work_badge.clicked.connect(lambda: self.show_open_work())
         self.statusBar().addPermanentWidget(work_badge)
@@ -5423,7 +5425,7 @@ class Window(QMainWindow):
         split.setStretchFactor(1, 2)
         layout.addWidget(split, 1)
         for index, rect, label in candidates:
-            item = QListWidgetItem(f"Seite {index + 1} · {label}")
+            item = QListWidgetItem(f"{self.ui('Seite')} {index + 1} · {label}")
             item.setCheckState(Qt.CheckState.Unchecked)
             rows.addItem(item)
         checkboxes = []
@@ -5433,6 +5435,7 @@ class Window(QMainWindow):
             checkboxes.append(checkbox)
         buttons = QDialogButtonBox(QDialogButtonBox.StandardButton.Ok | QDialogButtonBox.StandardButton.Cancel)
         buttons.button(QDialogButtonBox.StandardButton.Ok).setText(self.ui("Auswahl übernehmen"))
+        buttons.button(QDialogButtonBox.StandardButton.Cancel).setText(self.ui("Abbrechen"))
         select_all = buttons.addButton(self.ui("Alle markieren"), QDialogButtonBox.ButtonRole.ActionRole)
         def mark_all():
             for row in range(rows.count()):
@@ -9496,7 +9499,8 @@ class Window(QMainWindow):
 
     def document_assistant(self, checked=False):
         from document_assistant import Assistant, explanation_ok
-        from PySide6.QtWidgets import QTabWidget
+        from PySide6.QtWidgets import QTabWidget, QMenu
+        import assistant_actions as actions
         session = self.current
         if not session:
             return
@@ -9584,6 +9588,7 @@ class Window(QMainWindow):
         reply_state.setWordWrap(True)
         for control in (intent, tone, create, reply_state, draft, notice, copy_reply):
             form.addWidget(control)
+        actions.button(form, ui("PDF-Brief"), lambda: actions.letter(self,dialog,draft))
         tabs.addTab(reply_tab, ui("Antwortentwurf"))
         tabs.setUsesScrollButtons(True)
         tabs.setElideMode(Qt.TextElideMode.ElideNone)
@@ -9638,6 +9643,32 @@ class Window(QMainWindow):
 
         review_start.clicked.connect(start_review)
         review_timer.timeout.connect(review_next)
+        choices = []
+        reminder = actions.button(todo_layout, ui("Wiedervorlage"),
+                                  lambda: actions.reminder_dialog(self,dialog,choices))
+        extra = QPushButton(ui("Weitere Möglichkeiten"))
+        extra.setObjectName("assistantActions")
+        menu = QMenu(extra)
+        extra.setMenu(menu)
+        def launch(fn):
+            if self.current is not session:
+                return
+            try:
+                if fn is actions.translate:
+                    engine.stop()
+                fn(self,dialog)
+            except InterruptedError:
+                return
+            except Exception as exc:
+                self.error(str(exc))
+        for key,fn in (("Dokument übersetzen",actions.translate),
+                       ("Schwärzen",actions.redact),("Scan automatisch verbessern",actions.scan_document),
+                       ("Rechnungsübersicht",actions.invoices)):
+            menu.addAction(ui(key)).triggered.connect(lambda checked=False,f=fn:launch(f))
+        menu.addAction(ui("Frage sprechen")).triggered.connect(lambda:dialog.done(5))
+        menu.addAction(ui("Wiedervorlage")).triggered.connect(reminder.click)
+        extra.setEnabled(False)
+        layout.addWidget(extra)
         buttons = QDialogButtonBox(QDialogButtonBox.StandardButton.Close)
         buttons.button(QDialogButtonBox.StandardButton.Close).setText(ui("Schließen"))
         buttons.rejected.connect(dialog.reject)
@@ -9682,7 +9713,13 @@ class Window(QMainWindow):
                 dialog.reject()
                 return
             try:
-                scan.add(cursor+1, session.doc[cursor].get_text(sort=True))
+                page_text = session.doc[cursor].get_text(sort=True)
+                scan.add(cursor+1, page_text)
+                if len(choices)<250:
+                    for line in page_text[:60000].splitlines():
+                        for day in actions.dates(line):
+                            if len(choices)<250:
+                                choices.append((cursor+1,day,line.strip()))
                 cursor += 1
                 status.setText(f"{label('Offline-Analyse')} · {cursor}/{len(session.doc)}")
                 if cursor < len(session.doc):
@@ -9717,6 +9754,7 @@ class Window(QMainWindow):
                     filing.setText(ui("Unterordner") + " · " + " / ".join(parts))
                     filing.show()
                 review_start.setEnabled(True)
+                extra.setEnabled(True)
             except Exception as exc:
                 timer.stop()
                 status.setText(label("Keine sichere Korrektur"))
@@ -9727,6 +9765,7 @@ class Window(QMainWindow):
         def busy(active):
             explain.setEnabled(not active)
             create.setEnabled(not active)
+            extra.setEnabled(not active)
             intent.setEnabled(not active)
             tone.setEnabled(not active)
             draft.setReadOnly(active)
@@ -9794,7 +9833,9 @@ class Window(QMainWindow):
             dialog.deleteLater()
         if self.current is not session:
             return
-        if choice == 2:
+        if choice == 5:
+            self.ai_text(initial=4)
+        elif choice == 2:
             self.ai_text()
         elif choice == 3 and target_page is not None:
             self.go_page(target_page)
@@ -9858,7 +9899,11 @@ class Window(QMainWindow):
         query.setObjectName("offlineQuery")
         query.setMaxLength(250)
         query.setPlaceholderText(label("Frage oder Suchbegriff"))
-        layout.addWidget(query)
+        query_row = QHBoxLayout()
+        query_row.addWidget(query)
+        from assistant_actions import button, dictate
+        mic = button(query_row,self.ui("Frage sprechen"),lambda:dictate(self,dialog,query))
+        layout.addLayout(query_row)
         columns = QHBoxLayout()
         original = QPlainTextEdit(text)
         proposed = QPlainTextEdit()
@@ -9936,6 +9981,7 @@ class Window(QMainWindow):
             fetch.setEnabled(not active)
             mode.setEnabled(not active)
             query.setEnabled(not active)
+            mic.setEnabled(not active)
             generate.setEnabled(not active)
             original.setReadOnly(active or 2 <= mode.currentIndex() <= 7)
 
@@ -9953,6 +9999,7 @@ class Window(QMainWindow):
             summary = None
             model_controls()
             query.setVisible(mode.currentIndex() in (4, 5))
+            mic.setVisible(mode.currentIndex()==4)
             clear()
             busy(False)
             original.blockSignals(True)

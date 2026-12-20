@@ -1,5 +1,19 @@
 # PDF Digital 1.106.0 für Windows
 
+## KI-Assistent im Entwicklungsstand
+
+Unter **Verbessern → KI-Assistent** öffnet **PDF-Brief** im Antwortentwurf ein Formular mit Absender, Empfänger, Datum, Betreff und bearbeitbarem Text. Prüfe die Vorschau und wähle einen neuen Dateinamen. Es wird nichts verschickt.
+
+**Aufgaben und Fristen → Wiedervorlage** schlägt numerische Datumsangaben vor. Kontrolliere die Schreibweise (Tag vor Monat oder ISO), wähle das Datum und die Vorlaufzeit und ergänze bei Bedarf eine kurze Notiz. Die Einträge bleiben lokal in den Programmeinstellungen, bis du sie entfernst. Die Statusleiste zeigt fällige Erinnerungen beim nächsten Start und während der Nutzung an. Bei geschlossenem Programm gibt es keine Benachrichtigung.
+
+Unter **Weitere Möglichkeiten** findest du außerdem folgende Aktionen.
+
+- **Schwärzen** sucht in der Textebene nach E-Mail-Adressen, Telefonnummern und IBAN-Mustern. Wähle die Fundstellen selbst und kontrolliere das Ergebnis. Nur die ausgewählten Flächen werden geschwärzt. Die neue Bild-PDF enthält keine durchsuchbare Textebene, Formulare, Signaturen oder Anlagen. Prüfe auch Scans, Zeilenumbrüche und andere sichtbare Daten.
+- **Dokument übersetzen** benötigt das lokale Modell. Die Textkopie behält Textpositionen bei, soweit der Platz ausreicht. Sonst wird die Seite neu umbrochen. Grafiken auf Textseiten entfallen. Seiten ohne Text bleiben unverändert. Gegebenenfalls zuerst OCR verwenden. Bei sehr langen Blöcken oder veränderten Zahlen kann die Übersetzung abbrechen. Prüfe die Bedeutung am Original.
+- **Frage sprechen** öffnet die Dokumentensuche. Wähle dort die lokale Windows-Spracherkennung und starte das Mikrofon bewusst. Kontrolliere die erkannte Frage vor der Übernahme. Verfügbare Sprachen hängen von Windows ab. Die Suche zeigt Textstellen im Dokument.
+- **Scan automatisch verbessern** gleicht Schatten aus und korrigiert leichte Schräglagen. Bearbeitete Scan-Seiten werden zu Graustufenbildern ohne OCR-Ebene. Prüfe vor dem Speichern die Vorschau.
+- **Rechnungsübersicht** liest ausdrücklich ausgewählte PDFs. Prüfe die Vorschläge und ergänze fehlende Beträge mit Währung, z. B. 125,30 EUR. Nur markierte Zeilen zählen. Währungen bleiben getrennt. Identische Dateien werden einmal berücksichtigt.
+
 ## Neu in 1.106.0 – Erweiterungen des KI-Assistenten
 
 Öffne eine PDF und wähle **Verbessern → KI-Assistent**.

@@ -18,6 +18,57 @@ internal static class SpeechHost
         Console.SetOut(new StreamWriter(Console.OpenStandardOutput(), new UTF8Encoding(false)) { AutoFlush = true });
         try
         {
+            if (args.Length == 1 && args[0] == "--recognizers")
+            {
+                Reply(System.Speech.Recognition.SpeechRecognitionEngine.InstalledRecognizers()
+                    .Select(v => v.Culture.Name).Distinct().ToArray());
+                return 0;
+            }
+            if (args.Length == 2 && (args[0] == "--dictate" || args[0] == "--dictate-test"))
+            {
+                var culture = System.Globalization.CultureInfo.GetCultureInfo(args[1]);
+                using (var engine = new System.Speech.Recognition.SpeechRecognitionEngine(culture))
+                using (var audio = new MemoryStream())
+                {
+                    string language = culture.TwoLetterISOLanguageName;
+                    if (language == "de" || language == "en")
+                    {
+                        string[] phrases = language == "de"
+                            ? new [] { "Wann ist die Rechnung fällig", "Wann muss ich bezahlen", "Wie hoch ist der Gesamtbetrag",
+                                       "Welche Fristen gibt es", "Wie lautet die Rechnungsnummer", "Wer ist der Absender",
+                                       "Was muss ich tun", "Wann endet der Vertrag", "Wo muss ich unterschreiben" }
+                            : new [] { "When is the invoice due", "When do I have to pay", "What is the total amount",
+                                       "What are the deadlines", "What is the invoice number", "Who is the sender",
+                                       "What do I need to do", "When does the contract end", "Where do I sign" };
+                        var builder = new System.Speech.Recognition.GrammarBuilder();
+                        builder.Culture = culture;
+                        builder.Append(new System.Speech.Recognition.Choices(phrases));
+                        engine.LoadGrammar(new System.Speech.Recognition.Grammar(builder));
+                    }
+                    engine.LoadGrammar(new System.Speech.Recognition.DictationGrammar());
+                    if (args[0] == "--dictate-test")
+                    {
+                        using (var voice = new SpeechSynthesizer())
+                        {
+                            voice.SelectVoice(voice.GetInstalledVoices(culture).Last().VoiceInfo.Name);
+                            voice.Rate = 0;
+                            voice.SetOutputToWaveStream(audio);
+                            var sentence = new PromptBuilder(culture);
+                            sentence.AppendBreak(TimeSpan.FromMilliseconds(400));
+                            sentence.AppendText(culture.Name.StartsWith("de") ? "Wann ist die Rechnung fällig?" : "When is the invoice due?");
+                            sentence.AppendBreak(TimeSpan.FromMilliseconds(800));
+                            voice.Speak(sentence);
+                            voice.SetOutputToNull();
+                        }
+                        audio.Position = 0;
+                        engine.SetInputToWaveStream(audio);
+                    }
+                    else engine.SetInputToDefaultAudioDevice();
+                    var result = engine.Recognize(TimeSpan.FromSeconds(6));
+                    Reply(result == null ? "" : result.Text);
+                    return 0;
+                }
+            }
             using (var synth = new SpeechSynthesizer())
             using (var audio = new MemoryStream())
             {

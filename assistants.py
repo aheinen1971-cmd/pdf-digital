@@ -18,9 +18,10 @@ def scan_quality(page):
                         for left, right in zip(range(0, width, 12), range(12, width + 12, 12))
                         if bottom <= height and right <= width)
     margin = max(3, min(width, height) // 25)
-    points = [(x, y) for y in range(margin, height - margin, 2)
+    # Sampling every other row artificially doubles the score for zero tilt.
+    points = [(x, y) for y in range(margin, height - margin)
               for x in range(margin, width - margin, 2) if pixels[y * width + x] < threshold]
-    if len(points) < max(10, width * height // 1800):
+    if len(points) < max(20, width * height // 900):
         return True, 0, fingerprint
 
     def score(angle):
