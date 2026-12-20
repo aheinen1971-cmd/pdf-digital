@@ -1,6 +1,6 @@
-# PDF Digital 1.107.0 für Windows
+# PDF Digital 1.108.0 für Windows
 
-## In Entwicklung – drei lokale Werkzeuge im KI-Assistenten
+## Neu in 1.108.0 – drei lokale Werkzeuge im KI-Assistenten
 
 - **Mehrere PDFs durchsuchen** durchsucht auswählbaren Text der gewählten Dateien. Bei Bildscans zuerst die Texterkennung ausführen. Die Liste enthält bis zu drei Fundstellen pro Datei. Die lokale KI erhält die ersten zehn Ausschnitte mit je maximal 480 Zeichen. Quellenverweise beziehen sich auf die Zeilennummern. Zum Prüfen eine Zeile doppelt anklicken. Die Antwort kann Fehler enthalten. Nur selbst markierte Beträge werden je Währung summiert, höchstens einer pro Datei. Rechnungen belegen keine Zahlung.
 - **PDFs sortieren** schlägt anhand der ersten zwei Seiten Kategorien und gegebenenfalls das Jahr vor. Nur gewählte Dateien aus der obersten Ordnerebene werden nach Bestätigung kopiert. Vorhandene Zieldateien bleiben erhalten.
