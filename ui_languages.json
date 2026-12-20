@@ -1553,7 +1553,18 @@
     "Gib die Postleitzahl der Anschrift ein.": "Enter the postal code for the address.",
     "Gib eine vollständige E-Mail-Adresse ein.": "Enter a complete email address.",
     "Änderungsbericht speichern": "Save change report",
-    "Nächste Änderung": "Next change"
+    "Nächste Änderung": "Next change",
+    "PDF auf Wunschgröße": "PDF to target size",
+    "Maximale Größe (MB)": "Maximum size (MB)",
+    "Ziel nicht erreicht. Kleinste Kopie: {0} KB. Nichts gespeichert.": "Target not reached. Smallest copy: {0} KB. Nothing saved.",
+    "Sichtbare Bilder exportieren": "Export visible images",
+    "Dokument bereinigen": "Clean up document",
+    "Keine Vorschläge.": "No suggestions.",
+    "Keine Bilder gefunden.": "No images found.",
+    "Alle auswählen": "Select all",
+    "Leere Seite entfernen": "Remove blank page",
+    "Weiße Ränder kürzen": "Trim white margins",
+    "Mindestens eine Seite behalten.": "Keep at least one page."
   },
   "fr": {
     "Offene PDFs: {0}. Mit ungespeicherten Änderungen: {1}. Sitzung wiederherstellen?": "PDF ouverts : {0}. Avec des modifications non enregistrées : {1}. Restaurer la session ?",
@@ -3109,7 +3120,18 @@
     "Gib die Postleitzahl der Anschrift ein.": "Saisissez le code postal de l’adresse.",
     "Gib eine vollständige E-Mail-Adresse ein.": "Saisissez une adresse e-mail complète.",
     "Änderungsbericht speichern": "Enregistrer le rapport des modifications",
-    "Nächste Änderung": "Modification suivante"
+    "Nächste Änderung": "Modification suivante",
+    "PDF auf Wunschgröße": "Réduire le PDF à la taille souhaitée",
+    "Maximale Größe (MB)": "Taille maximale (Mo)",
+    "Ziel nicht erreicht. Kleinste Kopie: {0} KB. Nichts gespeichert.": "Objectif non atteint. Plus petite copie : {0} Ko. Aucun enregistrement.",
+    "Sichtbare Bilder exportieren": "Exporter les images visibles",
+    "Dokument bereinigen": "Nettoyer le document",
+    "Keine Vorschläge.": "Aucune suggestion.",
+    "Keine Bilder gefunden.": "Aucune image trouvée.",
+    "Alle auswählen": "Tout sélectionner",
+    "Leere Seite entfernen": "Supprimer la page vierge",
+    "Weiße Ränder kürzen": "Réduire les marges blanches",
+    "Mindestens eine Seite behalten.": "Conservez au moins une page."
   },
   "es-ES": {
     "Offene PDFs: {0}. Mit ungespeicherten Änderungen: {1}. Sitzung wiederherstellen?": "PDF abiertos: {0}. Con cambios sin guardar: {1}. ¿Restaurar la sesión?",
@@ -4665,7 +4687,18 @@
     "Gib die Postleitzahl der Anschrift ein.": "Introduce el código postal de la dirección.",
     "Gib eine vollständige E-Mail-Adresse ein.": "Introduce una dirección de correo electrónico completa.",
     "Änderungsbericht speichern": "Guardar informe de cambios",
-    "Nächste Änderung": "Siguiente cambio"
+    "Nächste Änderung": "Siguiente cambio",
+    "PDF auf Wunschgröße": "PDF al tamaño deseado",
+    "Maximale Größe (MB)": "Tamaño máximo (MB)",
+    "Ziel nicht erreicht. Kleinste Kopie: {0} KB. Nichts gespeichert.": "No se alcanzó el objetivo. Copia más pequeña: {0} KB. No se guardó nada.",
+    "Sichtbare Bilder exportieren": "Exportar imágenes visibles",
+    "Dokument bereinigen": "Limpiar documento",
+    "Keine Vorschläge.": "Sin sugerencias.",
+    "Keine Bilder gefunden.": "No se encontraron imágenes.",
+    "Alle auswählen": "Seleccionar todo",
+    "Leere Seite entfernen": "Eliminar página en blanco",
+    "Weiße Ränder kürzen": "Recortar márgenes blancos",
+    "Mindestens eine Seite behalten.": "Conserva al menos una página."
   },
   "nl": {
     "Offene PDFs: {0}. Mit ungespeicherten Änderungen: {1}. Sitzung wiederherstellen?": "Geopende pdf’s: {0}. Met niet-opgeslagen wijzigingen: {1}. Sessie herstellen?",
@@ -6221,7 +6254,18 @@
     "Gib die Postleitzahl der Anschrift ein.": "Vul de postcode van het adres in.",
     "Gib eine vollständige E-Mail-Adresse ein.": "Vul een volledig e-mailadres in.",
     "Änderungsbericht speichern": "Wijzigingsverslag opslaan",
-    "Nächste Änderung": "Volgende wijziging"
+    "Nächste Änderung": "Volgende wijziging",
+    "PDF auf Wunschgröße": "PDF op gewenste grootte",
+    "Maximale Größe (MB)": "Maximale grootte (MB)",
+    "Ziel nicht erreicht. Kleinste Kopie: {0} KB. Nichts gespeichert.": "Doel niet bereikt. Kleinste kopie: {0} KB. Niets opgeslagen.",
+    "Sichtbare Bilder exportieren": "Zichtbare afbeeldingen exporteren",
+    "Dokument bereinigen": "Document opschonen",
+    "Keine Vorschläge.": "Geen suggesties.",
+    "Keine Bilder gefunden.": "Geen afbeeldingen gevonden.",
+    "Alle auswählen": "Alles selecteren",
+    "Leere Seite entfernen": "Lege pagina verwijderen",
+    "Weiße Ränder kürzen": "Witte marges bijsnijden",
+    "Mindestens eine Seite behalten.": "Behoud ten minste één pagina."
   },
   "it": {
     "Offene PDFs: {0}. Mit ungespeicherten Änderungen: {1}. Sitzung wiederherstellen?": "PDF aperti: {0}. Con modifiche non salvate: {1}. Ripristinare la sessione?",
@@ -7777,7 +7821,18 @@
     "Gib die Postleitzahl der Anschrift ein.": "Inserisci il codice postale dell’indirizzo.",
     "Gib eine vollständige E-Mail-Adresse ein.": "Inserisci un indirizzo e-mail completo.",
     "Änderungsbericht speichern": "Salva rapporto modifiche",
-    "Nächste Änderung": "Modifica successiva"
+    "Nächste Änderung": "Modifica successiva",
+    "PDF auf Wunschgröße": "PDF della dimensione desiderata",
+    "Maximale Größe (MB)": "Dimensione massima (MB)",
+    "Ziel nicht erreicht. Kleinste Kopie: {0} KB. Nichts gespeichert.": "Obiettivo non raggiunto. Copia più piccola: {0} KB. Nessun salvataggio.",
+    "Sichtbare Bilder exportieren": "Esporta immagini visibili",
+    "Dokument bereinigen": "Pulisci documento",
+    "Keine Vorschläge.": "Nessun suggerimento.",
+    "Keine Bilder gefunden.": "Nessuna immagine trovata.",
+    "Alle auswählen": "Seleziona tutto",
+    "Leere Seite entfernen": "Elimina pagina vuota",
+    "Weiße Ränder kürzen": "Ritaglia margini bianchi",
+    "Mindestens eine Seite behalten.": "Mantieni almeno una pagina."
   },
   "pt-PT": {
     "Offene PDFs: {0}. Mit ungespeicherten Änderungen: {1}. Sitzung wiederherstellen?": "PDF abertos: {0}. Com alterações por guardar: {1}. Restaurar a sessão?",
@@ -9333,7 +9388,18 @@
     "Gib die Postleitzahl der Anschrift ein.": "Introduza o código postal da morada.",
     "Gib eine vollständige E-Mail-Adresse ein.": "Introduza um endereço de e-mail completo.",
     "Änderungsbericht speichern": "Guardar relatório de alterações",
-    "Nächste Änderung": "Alteração seguinte"
+    "Nächste Änderung": "Alteração seguinte",
+    "PDF auf Wunschgröße": "PDF com o tamanho pretendido",
+    "Maximale Größe (MB)": "Tamanho máximo (MB)",
+    "Ziel nicht erreicht. Kleinste Kopie: {0} KB. Nichts gespeichert.": "Objetivo não atingido. Cópia mais pequena: {0} KB. Nada foi guardado.",
+    "Sichtbare Bilder exportieren": "Exportar imagens visíveis",
+    "Dokument bereinigen": "Limpar documento",
+    "Keine Vorschläge.": "Sem sugestões.",
+    "Keine Bilder gefunden.": "Nenhuma imagem encontrada.",
+    "Alle auswählen": "Selecionar tudo",
+    "Leere Seite entfernen": "Remover página em branco",
+    "Weiße Ränder kürzen": "Recortar margens brancas",
+    "Mindestens eine Seite behalten.": "Mantenha pelo menos uma página."
   },
   "pl": {
     "Offene PDFs: {0}. Mit ungespeicherten Änderungen: {1}. Sitzung wiederherstellen?": "Otwarte pliki PDF: {0}. Z niezapisanymi zmianami: {1}. Przywrócić sesję?",
@@ -10889,7 +10955,18 @@
     "Gib die Postleitzahl der Anschrift ein.": "Wpisz kod pocztowy adresu.",
     "Gib eine vollständige E-Mail-Adresse ein.": "Wpisz pełny adres e-mail.",
     "Änderungsbericht speichern": "Zapisz raport zmian",
-    "Nächste Änderung": "Następna zmiana"
+    "Nächste Änderung": "Następna zmiana",
+    "PDF auf Wunschgröße": "PDF o wybranym rozmiarze",
+    "Maximale Größe (MB)": "Maksymalny rozmiar (MB)",
+    "Ziel nicht erreicht. Kleinste Kopie: {0} KB. Nichts gespeichert.": "Nie osiągnięto celu. Najmniejsza kopia: {0} KB. Nic nie zapisano.",
+    "Sichtbare Bilder exportieren": "Eksportuj widoczne obrazy",
+    "Dokument bereinigen": "Oczyść dokument",
+    "Keine Vorschläge.": "Brak sugestii.",
+    "Keine Bilder gefunden.": "Nie znaleziono obrazów.",
+    "Alle auswählen": "Zaznacz wszystko",
+    "Leere Seite entfernen": "Usuń pustą stronę",
+    "Weiße Ränder kürzen": "Przytnij białe marginesy",
+    "Mindestens eine Seite behalten.": "Zachowaj co najmniej jedną stronę."
   },
   "cs": {
     "Offene PDFs: {0}. Mit ungespeicherten Änderungen: {1}. Sitzung wiederherstellen?": "Otevřené soubory PDF: {0}. S neuloženými změnami: {1}. Obnovit relaci?",
@@ -12445,7 +12522,18 @@
     "Gib die Postleitzahl der Anschrift ein.": "Zadejte poštovní směrovací číslo adresy.",
     "Gib eine vollständige E-Mail-Adresse ein.": "Zadejte úplnou e-mailovou adresu.",
     "Änderungsbericht speichern": "Uložit přehled změn",
-    "Nächste Änderung": "Další změna"
+    "Nächste Änderung": "Další změna",
+    "PDF auf Wunschgröße": "PDF na požadovanou velikost",
+    "Maximale Größe (MB)": "Maximální velikost (MB)",
+    "Ziel nicht erreicht. Kleinste Kopie: {0} KB. Nichts gespeichert.": "Cíl nesplněn. Nejmenší kopie: {0} KB. Nic nebylo uloženo.",
+    "Sichtbare Bilder exportieren": "Exportovat viditelné obrázky",
+    "Dokument bereinigen": "Vyčistit dokument",
+    "Keine Vorschläge.": "Žádné návrhy.",
+    "Keine Bilder gefunden.": "Žádné obrázky nenalezeny.",
+    "Alle auswählen": "Vybrat vše",
+    "Leere Seite entfernen": "Odstranit prázdnou stránku",
+    "Weiße Ränder kürzen": "Oříznout bílé okraje",
+    "Mindestens eine Seite behalten.": "Ponechte alespoň jednu stránku."
   },
   "da": {
     "Offene PDFs: {0}. Mit ungespeicherten Änderungen: {1}. Sitzung wiederherstellen?": "Åbne PDF-filer: {0}. Med ændringer, der ikke er gemt: {1}. Gendan sessionen?",
@@ -14001,7 +14089,18 @@
     "Gib die Postleitzahl der Anschrift ein.": "Indtast adressens postnummer.",
     "Gib eine vollständige E-Mail-Adresse ein.": "Indtast en fuld e-mailadresse.",
     "Änderungsbericht speichern": "Gem ændringsrapport",
-    "Nächste Änderung": "Næste ændring"
+    "Nächste Änderung": "Næste ændring",
+    "PDF auf Wunschgröße": "PDF i ønsket størrelse",
+    "Maximale Größe (MB)": "Maksimal størrelse (MB)",
+    "Ziel nicht erreicht. Kleinste Kopie: {0} KB. Nichts gespeichert.": "Målet blev ikke nået. Mindste kopi: {0} KB. Intet gemt.",
+    "Sichtbare Bilder exportieren": "Eksportér synlige billeder",
+    "Dokument bereinigen": "Ryd op i dokumentet",
+    "Keine Vorschläge.": "Ingen forslag.",
+    "Keine Bilder gefunden.": "Ingen billeder fundet.",
+    "Alle auswählen": "Vælg alle",
+    "Leere Seite entfernen": "Fjern tom side",
+    "Weiße Ränder kürzen": "Beskær hvide margener",
+    "Mindestens eine Seite behalten.": "Behold mindst én side."
   },
   "sv-SE": {
     "Offene PDFs: {0}. Mit ungespeicherten Änderungen: {1}. Sitzung wiederherstellen?": "Öppna PDF-filer: {0}. Med osparade ändringar: {1}. Återställ sessionen?",
@@ -15557,7 +15656,18 @@
     "Gib die Postleitzahl der Anschrift ein.": "Ange adressens postnummer.",
     "Gib eine vollständige E-Mail-Adresse ein.": "Ange en fullständig e-postadress.",
     "Änderungsbericht speichern": "Spara ändringsrapport",
-    "Nächste Änderung": "Nästa ändring"
+    "Nächste Änderung": "Nästa ändring",
+    "PDF auf Wunschgröße": "PDF i önskad storlek",
+    "Maximale Größe (MB)": "Maximal storlek (MB)",
+    "Ziel nicht erreicht. Kleinste Kopie: {0} KB. Nichts gespeichert.": "Målet nåddes inte. Minsta kopia: {0} KB. Inget sparades.",
+    "Sichtbare Bilder exportieren": "Exportera synliga bilder",
+    "Dokument bereinigen": "Rensa dokument",
+    "Keine Vorschläge.": "Inga förslag.",
+    "Keine Bilder gefunden.": "Inga bilder hittades.",
+    "Alle auswählen": "Markera alla",
+    "Leere Seite entfernen": "Ta bort tom sida",
+    "Weiße Ränder kürzen": "Beskär vita marginaler",
+    "Mindestens eine Seite behalten.": "Behåll minst en sida."
   },
   "nb-NO": {
     "Offene PDFs: {0}. Mit ungespeicherten Änderungen: {1}. Sitzung wiederherstellen?": "Åpne PDF-filer: {0}. Med ulagrede endringer: {1}. Gjenopprette økten?",
@@ -17113,7 +17223,18 @@
     "Gib die Postleitzahl der Anschrift ein.": "Oppgi postnummeret til adressen.",
     "Gib eine vollständige E-Mail-Adresse ein.": "Oppgi en fullstendig e-postadresse.",
     "Änderungsbericht speichern": "Lagre endringsrapport",
-    "Nächste Änderung": "Neste endring"
+    "Nächste Änderung": "Neste endring",
+    "PDF auf Wunschgröße": "PDF i ønsket størrelse",
+    "Maximale Größe (MB)": "Maksimal størrelse (MB)",
+    "Ziel nicht erreicht. Kleinste Kopie: {0} KB. Nichts gespeichert.": "Målet ble ikke nådd. Minste kopi: {0} KB. Ingenting lagret.",
+    "Sichtbare Bilder exportieren": "Eksporter synlige bilder",
+    "Dokument bereinigen": "Rydd opp i dokumentet",
+    "Keine Vorschläge.": "Ingen forslag.",
+    "Keine Bilder gefunden.": "Ingen bilder funnet.",
+    "Alle auswählen": "Velg alle",
+    "Leere Seite entfernen": "Fjern tom side",
+    "Weiße Ränder kürzen": "Beskjær hvite marger",
+    "Mindestens eine Seite behalten.": "Behold minst én side."
   },
   "fi": {
     "Offene PDFs: {0}. Mit ungespeicherten Änderungen: {1}. Sitzung wiederherstellen?": "Avoimia PDF-tiedostoja: {0}. Tallentamattomia muutoksia sisältäviä: {1}. Palautetaanko istunto?",
@@ -18669,7 +18790,18 @@
     "Gib die Postleitzahl der Anschrift ein.": "Anna osoitteen postinumero.",
     "Gib eine vollständige E-Mail-Adresse ein.": "Anna täydellinen sähköpostiosoite.",
     "Änderungsbericht speichern": "Tallenna muutosraportti",
-    "Nächste Änderung": "Seuraava muutos"
+    "Nächste Änderung": "Seuraava muutos",
+    "PDF auf Wunschgröße": "PDF haluttuun kokoon",
+    "Maximale Größe (MB)": "Enimmäiskoko (Mt)",
+    "Ziel nicht erreicht. Kleinste Kopie: {0} KB. Nichts gespeichert.": "Tavoitetta ei saavutettu. Pienin kopio: {0} kt. Mitään ei tallennettu.",
+    "Sichtbare Bilder exportieren": "Vie näkyvät kuvat",
+    "Dokument bereinigen": "Siisti asiakirja",
+    "Keine Vorschläge.": "Ei ehdotuksia.",
+    "Keine Bilder gefunden.": "Kuvia ei löytynyt.",
+    "Alle auswählen": "Valitse kaikki",
+    "Leere Seite entfernen": "Poista tyhjä sivu",
+    "Weiße Ränder kürzen": "Rajaa valkoisia reunuksia",
+    "Mindestens eine Seite behalten.": "Säilytä vähintään yksi sivu."
   },
   "tr": {
     "Offene PDFs: {0}. Mit ungespeicherten Änderungen: {1}. Sitzung wiederherstellen?": "Açık PDF sayısı: {0}. Kaydedilmemiş değişiklik içeren: {1}. Oturum geri yüklensin mi?",
@@ -20225,7 +20357,18 @@
     "Gib die Postleitzahl der Anschrift ein.": "Adresin posta kodunu girin.",
     "Gib eine vollständige E-Mail-Adresse ein.": "Tam bir e-posta adresi girin.",
     "Änderungsbericht speichern": "Değişiklik raporunu kaydet",
-    "Nächste Änderung": "Sonraki değişiklik"
+    "Nächste Änderung": "Sonraki değişiklik",
+    "PDF auf Wunschgröße": "PDF’yi hedef boyuta küçült",
+    "Maximale Größe (MB)": "En büyük boyut (MB)",
+    "Ziel nicht erreicht. Kleinste Kopie: {0} KB. Nichts gespeichert.": "Hedefe ulaşılamadı. En küçük kopya: {0} KB. Hiçbir şey kaydedilmedi.",
+    "Sichtbare Bilder exportieren": "Görünen resimleri dışa aktar",
+    "Dokument bereinigen": "Belgeyi temizle",
+    "Keine Vorschläge.": "Öneri yok.",
+    "Keine Bilder gefunden.": "Resim bulunamadı.",
+    "Alle auswählen": "Tümünü seç",
+    "Leere Seite entfernen": "Boş sayfayı kaldır",
+    "Weiße Ränder kürzen": "Beyaz kenarları kırp",
+    "Mindestens eine Seite behalten.": "En az bir sayfa bırakın."
   },
   "uk": {
     "Offene PDFs: {0}. Mit ungespeicherten Änderungen: {1}. Sitzung wiederherstellen?": "Відкриті PDF: {0}. З незбереженими змінами: {1}. Відновити сеанс?",
@@ -21781,7 +21924,18 @@
     "Gib die Postleitzahl der Anschrift ein.": "Введіть поштовий індекс адреси.",
     "Gib eine vollständige E-Mail-Adresse ein.": "Введіть повну адресу електронної пошти.",
     "Änderungsbericht speichern": "Зберегти звіт про зміни",
-    "Nächste Änderung": "Наступна зміна"
+    "Nächste Änderung": "Наступна зміна",
+    "PDF auf Wunschgröße": "PDF потрібного розміру",
+    "Maximale Größe (MB)": "Максимальний розмір (МБ)",
+    "Ziel nicht erreicht. Kleinste Kopie: {0} KB. Nichts gespeichert.": "Цілі не досягнуто. Найменша копія: {0} КБ. Нічого не збережено.",
+    "Sichtbare Bilder exportieren": "Експортувати видимі зображення",
+    "Dokument bereinigen": "Очистити документ",
+    "Keine Vorschläge.": "Немає пропозицій.",
+    "Keine Bilder gefunden.": "Зображень не знайдено.",
+    "Alle auswählen": "Вибрати все",
+    "Leere Seite entfernen": "Видалити порожню сторінку",
+    "Weiße Ränder kürzen": "Обрізати білі поля",
+    "Mindestens eine Seite behalten.": "Залиште принаймні одну сторінку."
   },
   "el": {
     "Offene PDFs: {0}. Mit ungespeicherten Änderungen: {1}. Sitzung wiederherstellen?": "Ανοιχτά PDF: {0}. Με μη αποθηκευμένες αλλαγές: {1}. Επαναφορά συνεδρίας;",
@@ -23337,7 +23491,18 @@
     "Gib die Postleitzahl der Anschrift ein.": "Εισαγάγετε τον ταχυδρομικό κώδικα της διεύθυνσης.",
     "Gib eine vollständige E-Mail-Adresse ein.": "Εισαγάγετε μια πλήρη διεύθυνση email.",
     "Änderungsbericht speichern": "Αποθήκευση αναφοράς αλλαγών",
-    "Nächste Änderung": "Επόμενη αλλαγή"
+    "Nächste Änderung": "Επόμενη αλλαγή",
+    "PDF auf Wunschgröße": "PDF στο επιθυμητό μέγεθος",
+    "Maximale Größe (MB)": "Μέγιστο μέγεθος (MB)",
+    "Ziel nicht erreicht. Kleinste Kopie: {0} KB. Nichts gespeichert.": "Ο στόχος δεν επιτεύχθηκε. Μικρότερο αντίγραφο: {0} KB. Δεν αποθηκεύτηκε τίποτα.",
+    "Sichtbare Bilder exportieren": "Εξαγωγή ορατών εικόνων",
+    "Dokument bereinigen": "Καθαρισμός εγγράφου",
+    "Keine Vorschläge.": "Καμία πρόταση.",
+    "Keine Bilder gefunden.": "Δεν βρέθηκαν εικόνες.",
+    "Alle auswählen": "Επιλογή όλων",
+    "Leere Seite entfernen": "Αφαίρεση κενής σελίδας",
+    "Weiße Ränder kürzen": "Περικοπή λευκών περιθωρίων",
+    "Mindestens eine Seite behalten.": "Διατηρήστε τουλάχιστον μία σελίδα."
   },
   "ja": {
     "Offene PDFs: {0}. Mit ungespeicherten Änderungen: {1}. Sitzung wiederherstellen?": "開いていた PDF：{0} 件。未保存の変更がある PDF：{1} 件。セッションを復元しますか？",
@@ -24893,7 +25058,18 @@
     "Gib die Postleitzahl der Anschrift ein.": "住所の郵便番号を入力してください。",
     "Gib eine vollständige E-Mail-Adresse ein.": "メールアドレスを完全に入力してください。",
     "Änderungsbericht speichern": "変更レポートを保存",
-    "Nächste Änderung": "次の変更"
+    "Nächste Änderung": "次の変更",
+    "PDF auf Wunschgröße": "PDFを指定サイズに圧縮",
+    "Maximale Größe (MB)": "最大サイズ (MB)",
+    "Ziel nicht erreicht. Kleinste Kopie: {0} KB. Nichts gespeichert.": "目標に届きませんでした。最小のコピーは {0} KB です。保存していません。",
+    "Sichtbare Bilder exportieren": "表示中の画像を書き出す",
+    "Dokument bereinigen": "文書を整理",
+    "Keine Vorschläge.": "提案はありません。",
+    "Keine Bilder gefunden.": "画像が見つかりません。",
+    "Alle auswählen": "すべて選択",
+    "Leere Seite entfernen": "空白ページを削除",
+    "Weiße Ränder kürzen": "白い余白を切り取る",
+    "Mindestens eine Seite behalten.": "少なくとも1ページは残してください。"
   },
   "ko": {
     "Offene PDFs: {0}. Mit ungespeicherten Änderungen: {1}. Sitzung wiederherstellen?": "열린 PDF: {0}개. 저장하지 않은 변경 사항이 있는 PDF: {1}개. 세션을 복원할까요?",
@@ -26449,7 +26625,18 @@
     "Gib die Postleitzahl der Anschrift ein.": "주소의 우편번호를 입력하세요.",
     "Gib eine vollständige E-Mail-Adresse ein.": "전체 이메일 주소를 입력하세요.",
     "Änderungsbericht speichern": "변경 보고서 저장",
-    "Nächste Änderung": "다음 변경"
+    "Nächste Änderung": "다음 변경",
+    "PDF auf Wunschgröße": "PDF를 원하는 크기로 압축",
+    "Maximale Größe (MB)": "최대 크기(MB)",
+    "Ziel nicht erreicht. Kleinste Kopie: {0} KB. Nichts gespeichert.": "목표에 도달하지 못했습니다. 가장 작은 사본은 {0}KB입니다. 저장하지 않았습니다.",
+    "Sichtbare Bilder exportieren": "보이는 이미지 내보내기",
+    "Dokument bereinigen": "문서 정리",
+    "Keine Vorschläge.": "제안이 없습니다.",
+    "Keine Bilder gefunden.": "이미지가 없습니다.",
+    "Alle auswählen": "모두 선택",
+    "Leere Seite entfernen": "빈 페이지 삭제",
+    "Weiße Ränder kürzen": "흰 여백 자르기",
+    "Mindestens eine Seite behalten.": "한 페이지 이상 남겨 주세요."
   },
   "ar": {
     "Offene PDFs: {0}. Mit ungespeicherten Änderungen: {1}. Sitzung wiederherstellen?": "ملفات PDF المفتوحة: {0}. الملفات التي تحتوي على تغييرات غير محفوظة: {1}. هل تريد استعادة الجلسة؟",
@@ -28005,7 +28192,18 @@
     "Gib die Postleitzahl der Anschrift ein.": "أدخل الرمز البريدي للعنوان.",
     "Gib eine vollständige E-Mail-Adresse ein.": "أدخل عنوان بريد إلكتروني كاملًا.",
     "Änderungsbericht speichern": "حفظ تقرير التغييرات",
-    "Nächste Änderung": "التغيير التالي"
+    "Nächste Änderung": "التغيير التالي",
+    "PDF auf Wunschgröße": "ضغط PDF إلى الحجم المطلوب",
+    "Maximale Größe (MB)": "الحجم الأقصى (ميغابايت)",
+    "Ziel nicht erreicht. Kleinste Kopie: {0} KB. Nichts gespeichert.": "تعذر بلوغ الهدف. أصغر نسخة: {0} كيلوبايت. لم يتم الحفظ.",
+    "Sichtbare Bilder exportieren": "تصدير الصور المرئية",
+    "Dokument bereinigen": "تنظيف المستند",
+    "Keine Vorschläge.": "لا توجد اقتراحات.",
+    "Keine Bilder gefunden.": "لم يتم العثور على صور.",
+    "Alle auswählen": "تحديد الكل",
+    "Leere Seite entfernen": "إزالة الصفحة الفارغة",
+    "Weiße Ränder kürzen": "قص الهوامش البيضاء",
+    "Mindestens eine Seite behalten.": "احتفظ بصفحة واحدة على الأقل."
   },
   "he": {
     "Offene PDFs: {0}. Mit ungespeicherten Änderungen: {1}. Sitzung wiederherstellen?": "קובצי PDF פתוחים: {0}. עם שינויים שלא נשמרו: {1}. לשחזר את ההפעלה?",
@@ -29561,6 +29759,17 @@
     "Gib die Postleitzahl der Anschrift ein.": "יש להזין את המיקוד של הכתובת.",
     "Gib eine vollständige E-Mail-Adresse ein.": "יש להזין כתובת דוא״ל מלאה.",
     "Änderungsbericht speichern": "שמירת דוח השינויים",
-    "Nächste Änderung": "השינוי הבא"
+    "Nächste Änderung": "השינוי הבא",
+    "PDF auf Wunschgröße": "דחיסת PDF לגודל הרצוי",
+    "Maximale Größe (MB)": "גודל מרבי (MB)",
+    "Ziel nicht erreicht. Kleinste Kopie: {0} KB. Nichts gespeichert.": "היעד לא הושג. העותק הקטן ביותר: {0} KB. לא נשמר דבר.",
+    "Sichtbare Bilder exportieren": "ייצוא תמונות גלויות",
+    "Dokument bereinigen": "ניקוי מסמך",
+    "Keine Vorschläge.": "אין הצעות.",
+    "Keine Bilder gefunden.": "לא נמצאו תמונות.",
+    "Alle auswählen": "בחירת הכול",
+    "Leere Seite entfernen": "הסרת עמוד ריק",
+    "Weiße Ränder kürzen": "חיתוך שוליים לבנים",
+    "Mindestens eine Seite behalten.": "יש להשאיר לפחות עמוד אחד."
   }
 }

@@ -279,6 +279,103 @@ def compressed_copy(doc, target, profile):
         return baseline.stat().st_size, Path(target).stat().st_size
 
 
+def sized_copy(doc, target, limit):
+    """Try independent encodings, starting with the lossless copy. Never publish a miss."""
+    if limit <= 0 or doc.needs_pass:
+        raise ValueError("Invalid size or protected document")
+    with tempfile.TemporaryDirectory() as folder:
+        base = Path(folder) / "base.pdf"
+        save_copy(doc, base)
+        best = base.stat().st_size
+        for profile in (None, *COMPRESSION.values(), (76, 43)):
+            candidate = base
+            if profile:
+                dpi, quality = profile
+                candidate = Path(folder) / f"{dpi}.pdf"
+                with pdf.open(base) as copy:
+                    copy.rewrite_images(dpi_threshold=dpi + 1, dpi_target=dpi,
+                                        quality=quality, bitonal=False)
+                    save_copy(copy, candidate)
+            size = candidate.stat().st_size
+            best = min(best, size)
+            if size <= limit:
+                fd, temp = tempfile.mkstemp(dir=Path(target).parent, suffix=".pdf")
+                try:
+                    with os.fdopen(fd, "wb") as dst, candidate.open("rb") as src:
+                        shutil.copyfileobj(src, dst)
+                    os.replace(temp, target)
+                finally:
+                    Path(temp).unlink(missing_ok=True)
+                return True, size
+        return False, best
+
+
+def image_regions(page):
+    # Export visible regions only. Extracting raw streams could reveal cropped content.
+    seen = set()
+    for info in page.get_image_info():
+        rect = (pdf.Rect(info["bbox"]) * page.rotation_matrix) & page.rect
+        if rect.is_empty or tuple(rect) in seen:
+            continue
+        seen.add(tuple(rect))
+        scale = min(4, max(info["width"]/rect.width, info["height"]/rect.height),
+                    6000/max(rect.width, rect.height))
+        yield page.number, rect, scale
+
+
+def export_regions(doc, regions, folder):
+    # A new directory protects existing files, including those from previous exports.
+    out = Path(tempfile.mkdtemp(prefix="PDF-PNG-", dir=folder))
+    try:
+        for i, (number, rect, scale) in enumerate(regions, 1):
+            page = doc[number]
+            check_pending_redactions(page)
+            image = page.get_pixmap(matrix=pdf.Matrix(scale, scale), clip=rect, alpha=False)
+            image.save(str(out / f"{number+1:04d}-{i:04d}.png"))
+        return out
+    except Exception:
+        shutil.rmtree(out, ignore_errors=True)
+        raise
+
+
+def cleanup_hint(page):
+    # Skip interactive content. Only suggest deletion for entirely white, text-free pages.
+    if page.first_widget or page.first_annot or page.first_link:
+        return None
+    scale = min(1.5, 1200/max(page.rect.width, page.rect.height))
+    img = page.get_pixmap(matrix=pdf.Matrix(scale, scale), colorspace=pdf.csGRAY)
+    bits = img.samples
+    if not bits.strip(b"\xff"):
+        if not page.get_text("words") and not page.get_drawings():
+            return page.number, None
+        return None
+    rows = (bits[i:i+img.width] for i in range(0, len(bits), img.width))
+    used = [(y, len(row)-len(row.lstrip(b"\xff")), len(row.rstrip(b"\xff")))
+            for y, row in enumerate(rows) if row.strip(b"\xff")]
+    visible = pdf.Rect(min(r[1] for r in used), used[0][0],
+                       max(r[2] for r in used), used[-1][0]+1) * (1/scale)
+    visible = (visible + (-12, -12, 12, 12)) & page.rect
+    if min(visible.width, visible.height) < 48 or visible.get_area() > .94*page.rect.get_area():
+        return None
+    return page.number, visible
+
+
+def cleaned_copy(doc, hints, target):
+    remove = [number for number, rect in hints if rect is None]
+    if len(remove) >= len(doc):
+        raise ValueError("Mindestens eine Seite behalten.")
+    with pdf.open(stream=doc.tobytes(), filetype="pdf") as copy:
+        for number, rect in hints:
+            if rect is not None:
+                page = copy[number]
+                box = rect * page.derotation_matrix
+                origin = page.cropbox.tl
+                page.set_cropbox((box + (origin.x, origin.y, origin.x, origin.y)) & page.cropbox)
+        if remove:
+            copy.delete_pages(remove)
+        save_copy(copy, target)
+
+
 def align_pages(left, right):
     def describe(doc):
         fingerprints, texts = [], []
@@ -1355,7 +1452,10 @@ class Window(QMainWindow):
                         ("Löschen", lambda: self.edit_page("delete")), ("PDF anhängen", self.append),
                         ("Seiten zwischen PDFs", self.page_transfer_dialog)]),
             ("Bearbeiten", [("Text korrigieren", lambda: self.set_mode("Text")), ("Text einfügen", lambda: self.set_mode("Text einfügen")), ("Text formatieren", lambda: self.set_mode("Textformat")), ("Absatz bearbeiten", lambda: self.set_mode("Absatz")), ("Schwärzen", lambda: self.set_mode("Schwärzen")), ("OCR für diese Seite", self.ocr), ("OCR für das Dokument", lambda: self.ocr(True)), ("OCR-Korrektur", self.correct_ocr), ("OCR-Sprache", self.choose_ocr_language)]),
-            ("Werkzeuge", [("Seiten extrahieren", self.extract), ("Scan-PDF verkleinern", self.compress), ("Scanqualität prüfen", self.review_scan_quality),
+            ("Werkzeuge", [("Seiten extrahieren", self.extract), ("Scan-PDF verkleinern", self.compress),
+                           ("PDF auf Wunschgröße", self.compress_to_size),
+                           ("Sichtbare Bilder exportieren", self.export_visible_images),
+                           ("Dokument bereinigen", self.clean_document), ("Scanqualität prüfen", self.review_scan_quality),
                            ("PDF-Versionen vergleichen", self.compare), ("Nebeneinander lesen", self.read_together), ("Versandkopie", self.prepare_send), ("PDF per E-Mail", self.email_current_pdf),
                            ("Versandcheck", self.dispatch_check), ("Schwärzung prüfen", self.verify_redaction)]),
             ("Messen", [("Maßstab eingeben", self.set_plan_scale),
@@ -9890,6 +9990,176 @@ class Window(QMainWindow):
                 self.offer_saved_result(target, self.ui_format("Seiten entnommen: {0}", len(indices)))
         except Exception as exc:
             self.error(exc)
+
+    def export_visible_images(self):
+        self.review_regions(False)
+
+    def clean_document(self):
+        self.review_regions(True)
+
+    def review_regions(self, cleaning):
+        if not self.current:
+            return
+        doc = self.current.doc
+        title = self.ui("Dokument bereinigen" if cleaning else "Sichtbare Bilder exportieren")
+        if doc.needs_pass or doc.is_encrypted or (cleaning and doc.get_sigflags() > 0):
+            self.error(self.ui("Passwortgeschützte oder digital signierte PDF."))
+            return
+        if not doc.permissions & (pdf.PDF_PERM_MODIFY if cleaning else pdf.PDF_PERM_COPY):
+            self.error(self.ui("Diese PDF beschränkt das Bearbeiten. Bitte das Eigentümerpasswort verwenden."))
+            return
+        items = []
+        progress = QProgressDialog(title, self.ui("Abbrechen"), 0, len(doc), self)
+        progress.setWindowModality(Qt.WindowModality.WindowModal)
+        progress.setMinimumDuration(350)
+        try:
+            for page in doc:
+                progress.setValue(page.number)
+                if progress.wasCanceled() or not self.current or self.current.doc is not doc:
+                    return
+                check_pending_redactions(page)
+                if cleaning:
+                    hint = cleanup_hint(page)
+                    if hint:
+                        items.append(hint)
+                else:
+                    items.extend(image_regions(page))
+        except Exception as exc:
+            self.error(self.ui(str(exc)))
+            return
+        finally:
+            progress.close()
+            progress.deleteLater()
+        if not items:
+            QMessageBox.information(self, title, self.ui("Keine Vorschläge." if cleaning else "Keine Bilder gefunden."))
+            return
+        dialog = QDialog(self)
+        dialog.setWindowTitle(title)
+        layout = QVBoxLayout(dialog)
+        all_items = QCheckBox(self.ui("Alle auswählen"))
+        layout.addWidget(all_items)
+        choices = QListWidget()
+        layout.addWidget(choices)
+        row = QHBoxLayout()
+        layout.addLayout(row)
+        previews = []
+        for caption in (("Vorher", "Nachher") if cleaning else ("Vorschau",)):
+            panel = QVBoxLayout()
+            panel.addWidget(QLabel(self.ui(caption)))
+            label = QLabel()
+            label.setAlignment(Qt.AlignmentFlag.AlignCenter)
+            panel.addWidget(label)
+            row.addLayout(panel)
+            previews.append(label)
+        for i, entry in enumerate(items, 1):
+            desc = (self.ui("Leere Seite entfernen" if entry[1] is None else "Weiße Ränder kürzen")
+                    if cleaning else f"{self.ui('Bild')} {i} · PNG")
+            item = QListWidgetItem(f"{self.ui('Seite')} {entry[0]+1} · {desc}", choices)
+            item.setCheckState(Qt.CheckState.Unchecked)
+        buttons = QDialogButtonBox()
+        save = buttons.addButton(self.ui("Kopie speichern" if cleaning else "Speichern"),
+                                 QDialogButtonBox.ButtonRole.AcceptRole)
+        buttons.addButton(self.ui("Abbrechen"), QDialogButtonBox.ButtonRole.RejectRole)
+        buttons.accepted.connect(dialog.accept)
+        buttons.rejected.connect(dialog.reject)
+        layout.addWidget(buttons)
+        selected = set()
+
+        def changed(item):
+            i = choices.row(item)
+            if item.checkState() == Qt.CheckState.Checked:
+                selected.add(i)
+            else:
+                selected.discard(i)
+            all_items.blockSignals(True)
+            all_items.setChecked(len(selected) == len(items))
+            all_items.blockSignals(False)
+            save.setEnabled(bool(selected))
+
+        def select_all(value):
+            for i in range(len(items)):
+                choices.item(i).setCheckState(Qt.CheckState.Checked if value else Qt.CheckState.Unchecked)
+
+        def render_region(index):
+            if index < 0:
+                return
+            number, clip = items[index][:2]
+            page = doc[number]
+            for label, rect in zip(previews, [page.rect, clip] if cleaning else [clip]):
+                if rect is None:
+                    label.setText(self.ui("Leere Seite entfernen"))
+                    continue
+                zoom = min(255/rect.width, 240/rect.height)
+                pix = page.get_pixmap(matrix=pdf.Matrix(zoom, zoom), clip=rect)
+                label.setPixmap(QPixmap.fromImage(QImage(pix.samples, pix.width, pix.height,
+                                                         pix.stride, QImage.Format.Format_RGB888)))
+
+        def preview(index):
+            try:
+                render_region(index)
+            except Exception as exc:
+                for label in previews:
+                    label.clear()
+                self.error(exc)
+
+        choices.currentRowChanged.connect(preview)
+        choices.itemChanged.connect(changed)
+        all_items.toggled.connect(select_all)
+        save.setEnabled(False)
+        all_items.setChecked(not cleaning)
+        choices.setCurrentRow(0)
+        if not dialog.exec():
+            return
+        chosen = [items[i] for i in sorted(selected)]
+        try:
+            if cleaning:
+                if sum(rect is None for _, rect in chosen) >= len(doc):
+                    self.error(self.ui("Mindestens eine Seite behalten."))
+                    return
+                target = self.output_path(" - clean", self.ui("Kopie speichern"))
+                if not target:
+                    return
+                cleaned_copy(doc, chosen, target)
+            else:
+                folder = QFileDialog.getExistingDirectory(self, title, str(self.current.path.parent))
+                if not folder:
+                    return
+                target = export_regions(doc, chosen, folder)
+            QMessageBox.information(self, title, str(target))
+        except Exception as exc:
+            self.error(exc)
+
+    def compress_to_size(self):
+        if not self.current:
+            return
+        doc = self.current.doc
+        if doc.needs_pass or doc.is_encrypted or doc.get_sigflags() > 0:
+            self.error(self.ui("Passwortgeschützte oder digital signierte PDF."))
+            return
+        if not doc.permissions & pdf.PDF_PERM_MODIFY:
+            self.error(self.ui("Diese PDF beschränkt das Bearbeiten. Bitte das Eigentümerpasswort verwenden."))
+            return
+        mb, ok = QInputDialog.getDouble(self, self.ui("PDF auf Wunschgröße"),
+                                        self.ui("Maximale Größe (MB)"), 5, 0.01, 10000, 2)
+        if not ok:
+            return
+        target = self.output_path(" - kompakt", self.ui("Komprimierte Kopie speichern"))
+        if not target:
+            return
+        try:
+            QApplication.setOverrideCursor(Qt.CursorShape.WaitCursor)
+            try:
+                fits, size = sized_copy(doc, target, round(mb * 1_000_000))
+            finally:
+                QApplication.restoreOverrideCursor()
+        except Exception as exc:
+            self.error(exc)
+            return
+        if not fits:
+            self.error(self.ui_format("Ziel nicht erreicht. Kleinste Kopie: {0} KB. Nichts gespeichert.", (size+999)//1000))
+            return
+        QMessageBox.information(self, self.ui("Komprimierung abgeschlossen"),
+                                f"{target.name}\n{(size+999)//1000} KB")
 
     def compress(self):
         session = self.current
