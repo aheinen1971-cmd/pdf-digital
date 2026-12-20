@@ -1,6 +1,6 @@
-# PDF Digital 1.104.0 für Windows
+# PDF Digital 1.105.0 für Windows
 
-## KI-Assistent (Entwicklungsstand)
+## Neu in 1.105.0 – KI-Assistent
 
 Unter **Verbessern → KI-Assistent** findest du drei Hilfen für geöffnete PDFs.
 
