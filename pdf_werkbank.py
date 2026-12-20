@@ -9501,9 +9501,10 @@ class Window(QMainWindow):
         from document_assistant import Assistant, explanation_ok
         from PySide6.QtWidgets import QTabWidget, QMenu
         import assistant_actions as actions
+        import assistant_collection as collection
         session = self.current
         if not session:
-            return
+            return collection.start(self)
         ui = self.ui
         def label(key):
             return key if self.ui_language == "de" else ui("KI · " + key)
@@ -9654,14 +9655,17 @@ class Window(QMainWindow):
             if self.current is not session:
                 return
             try:
-                if fn is actions.translate:
+                if fn in (actions.translate,collection.ask):
                     engine.stop()
                 fn(self,dialog)
             except InterruptedError:
                 return
             except Exception as exc:
                 self.error(str(exc))
-        for key,fn in (("Dokument übersetzen",actions.translate),
+        for key,fn in (("Mehrere PDFs durchsuchen",collection.ask),
+                       ("PDFs sortieren",collection.organize),
+                       ("Persönliche Formularvorlage",collection.forms),
+                       ("Dokument übersetzen",actions.translate),
                        ("Schwärzen",actions.redact),("Scan automatisch verbessern",actions.scan_document),
                        ("Rechnungsübersicht",actions.invoices)):
             menu.addAction(ui(key)).triggered.connect(lambda checked=False,f=fn:launch(f))

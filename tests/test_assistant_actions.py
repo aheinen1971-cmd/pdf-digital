@@ -121,7 +121,7 @@ with TemporaryDirectory() as tmp:
                 while not menu.isEnabled():
                     app.processEvents()
                     assert time.monotonic()<limit
-                assert len(menu.menu().actions())==6
+                assert len(menu.menu().actions())==9
                 assert any(b.text()==ui("PDF-Brief") for b in d.findChildren(QPushButton))
                 return 0
             with patch.object(QDialog,"exec",main):w.document_assistant()

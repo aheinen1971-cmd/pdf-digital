@@ -1,5 +1,11 @@
 # PDF Digital 1.107.0 für Windows
 
+## In Entwicklung – drei lokale Werkzeuge im KI-Assistenten
+
+- **Mehrere PDFs durchsuchen** durchsucht auswählbaren Text der gewählten Dateien. Bei Bildscans zuerst die Texterkennung ausführen. Die Liste enthält bis zu drei Fundstellen pro Datei. Die lokale KI erhält die ersten zehn Ausschnitte mit je maximal 480 Zeichen. Quellenverweise beziehen sich auf die Zeilennummern. Zum Prüfen eine Zeile doppelt anklicken. Die Antwort kann Fehler enthalten. Nur selbst markierte Beträge werden je Währung summiert, höchstens einer pro Datei. Rechnungen belegen keine Zahlung.
+- **PDFs sortieren** schlägt anhand der ersten zwei Seiten Kategorien und gegebenenfalls das Jahr vor. Nur gewählte Dateien aus der obersten Ordnerebene werden nach Bestätigung kopiert. Vorhandene Zieldateien bleiben erhalten.
+- **Persönliche Formularvorlage** ordnet Angaben leeren PDF-Textfeldern zu. Die Felder einzeln auswählen und die Vorschau prüfen. Das Ergebnis wird als neue Datei gespeichert. Die Vorlage lässt sich freiwillig per Windows-Datenschutzfunktion (DPAPI) für das aktuelle Konto speichern und wieder löschen. Die Angaben gehen nicht an das Sprachmodell.
+
 ## Neu in 1.107.0 – Sieben Funktionen im KI-Assistenten
 
 Unter **Verbessern → KI-Assistent** öffnet **PDF-Brief** im Antwortentwurf ein Formular mit Absender, Empfänger, Datum, Betreff und bearbeitbarem Text. Prüfe die Vorschau und wähle einen neuen Dateinamen. Es wird nichts verschickt.
