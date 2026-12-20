@@ -45,4 +45,12 @@ assert correction_changes("Bitte lesen Sie den Text..", "Bitte lesen Sie den Tex
 assert correction_changes("Bi tte prüfen Sie die Rechnung.", "Bitten Sie um die Rechnung zu prüfen.") is None
 assert correction_changes("Ko ntroller fakturaen.", "Kontrollieren fakturaen.") is None
 assert correction_changes("確認してください。。\n金額は10円です。", "確認してください。\n金額は10円です。")
+for language, original in [
+    ("Czech", "Zaslání dokumentů poštou zajišťuje škola."),
+    ("Finnish", "Asiakirjojen lähettämisestä postitse vastaa koulu."),
+]:
+    assert document_language(original) == language
+    assert correction_changes(original, "Die Schule schickt die Dokumente per Post.", proofreading=False) is None
+assert correction_changes("Anna bekommt 40 EUR. Ben bekommt 90 EUR.",
+                          "Ben bekommt 40 EUR. Anna bekommt 90 EUR.") is None
 print("PASS 20 languages")

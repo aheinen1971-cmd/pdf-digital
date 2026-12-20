@@ -6,7 +6,7 @@
 
 Die lokale Textkorrektur erkennt die Dokumentsprache besser und prüft Änderungen an Beträgen, Verneinungen und Bedingungen strenger. Bitte Vorschläge weiterhin mit dem Original vergleichen.
 
-Im Fenster „Textvorschläge mit lokaler KI“ kannst du zwischen Qwen2.5-1.5B und Qwen3.5-4B wählen. Das größere Modell wird erst nach Bestätigung von Hugging Face geladen (2,74 GB). Die Textverarbeitung bleibt lokal. Das bisherige Modell bleibt erhalten. Der USB-Transfer für KI unterstützt weiterhin nur Qwen2.5.
+Entwicklungsstand für die lokale Prüfung. Als einziges Modell für Textvorschläge dient Qwen3.8-27B (16,56 GB). Der Download von Hugging Face erfordert eine Bestätigung. Modell und Texte bleiben auf dem Gerät. Die Laufzeit unterstützt Vulkan. Auf PCs mit wenig Speicher kann die Ausführung langsam sein oder scheitern. Die früheren Modelldateien bleiben erhalten.
 
 Außerdem kannst du PDF-Kopien auf eine Wunschgröße verkleinern, sichtbare Bilder exportieren und Dokumente gezielt bereinigen.
 

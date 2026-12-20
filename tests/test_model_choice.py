@@ -1,74 +1,62 @@
-import hashlib,os,sys,time,shutil,json
 from pathlib import Path
 from unittest.mock import patch
 from tempfile import TemporaryDirectory
+import hashlib, os, time
+from PySide6.QtWidgets import QDialog,QComboBox,QLabel,QPushButton,QPlainTextEdit,QMessageBox
+from PySide6.QtCore import QSettings
 import local_ai as ai
 import pdf_werkbank as m
-from PySide6.QtWidgets import QDialog,QComboBox,QPlainTextEdit,QPushButton,QMessageBox
-from PySide6.QtCore import QSettings
 app=m.QApplication.instance() or m.QApplication([])
+model=Path(os.environ["PDF_AI_TEST_MODEL"])
+assert model.name==ai.MODEL_NAME and ai.model_ready(model)
+with model.open("rb") as f:
+    assert hashlib.file_digest(f,"sha256").hexdigest()==ai.MODEL_SHA256
 with TemporaryDirectory() as tmp:
-    folder=Path(tmp)
-    small=folder/ai.MODEL_NAME
-    large=folder/ai.LARGE_NAME
-    for target,key in [(small,'PDF_AI_TEST_MODEL'),(large,'PDF_AI_LARGE_TEST_MODEL')]:
-        shutil.copyfile(os.environ[key],target)
-        with target.open('rb') as f:assert hashlib.file_digest(f,'sha256').hexdigest()==ai.model_spec(target)[1]
-    pdf=folder/'test.pdf'
+    path=Path(tmp)/"Test.pdf"
     with m.pdf.open() as doc:
-        doc.new_page().insert_text((50,50),'Bitte prüfen Sie die Rechnung..')
-        doc.save(pdf)
-    original=pdf.read_bytes()
+        doc.new_page().insert_text((50,50),"Bitte prüfen Sie die Rechnung..")
+        doc.save(path)
+    original=path.read_bytes()
     for lang in m.UI_LANGUAGES:
-        q=QSettings(str(folder/(lang+'.ini')),QSettings.IniFormat)
-        q.setValue('view/language',lang)
-        with patch.object(m,'QSettings',return_value=q):
+        q=QSettings(str(Path(tmp)/(lang+".ini")),QSettings.IniFormat)
+        q.setValue("view/language",lang)
+        q.setValue("ai/model","old.gguf")
+        with patch.object(m,"QSettings",return_value=q):
             w=m.Window()
-        w.open_path(str(pdf))
-        def drive(d):
-            box=d.findChild(QComboBox,'textModel')
-            fetch=d.findChild(QPushButton,'getTextModel')
-            assert box.currentIndex()==0 and fetch.isHidden()
-            assert fetch.text() and (lang=='de' or fetch.text()!='Modell herunterladen')
-            box.setCurrentIndex(1)
-            assert q.value('ai/model')==ai.LARGE_NAME and fetch.isHidden()
-            if lang=='de':
-                go=next(b for b in d.findChildren(QPushButton) if b.text()==w.ui('Vorschlag erstellen'))
-                for i in [1,0]:
-                    box.setCurrentIndex(i)
+            w.open_path(str(path))
+            def check(d):
+                assert d.findChild(QComboBox,"textModel") is None
+                assert "Qwen3.8-27B" in d.findChild(QLabel,"textModel").text()
+                button=d.findChild(QPushButton,"getTextModel")
+                assert button.isHidden()
+                assert d.findChild(ai.LocalTextEngine).model==model
+                if lang in ("de","he"):
+                    go=next(b for b in d.findChildren(QPushButton) if b.text()==w.ui("Vorschlag erstellen"))
                     go.click()
-                    limit=time.monotonic()+120
+                    limit=time.monotonic()+180
                     while not go.isEnabled():
                         app.processEvents()
                         assert time.monotonic()<limit
-                        time.sleep(.01)
+                        time.sleep(.02)
                     result=d.findChildren(QPlainTextEdit)[1].toPlainText()
-                    assert result=='Bitte prüfen Sie die Rechnung.',repr(result)
-                    print('real local model passed',i,flush=True)
-                box.setCurrentIndex(1)
-            return 0
-        def reopen(d):
-            box=d.findChild(QComboBox,'textModel')
-            assert box.currentIndex()==1
-            box.setCurrentIndex(0)
-            assert q.value('ai/model')==small.name
-            return 0
-        def missing(d):
-            box=d.findChild(QComboBox,'textModel')
-            box.setCurrentIndex(1)
-            button=d.findChild(QPushButton,'getTextModel')
-            assert not button.isHidden()
-            with patch.object(QMessageBox,'question',return_value=QMessageBox.StandardButton.No):
-                button.click()
-            assert q.value('ai/model')==small.name
-            return 0
-        with patch.object(ai.ModelDownload,'start',side_effect=AssertionError),patch.object(m,'model_path',return_value=small):
-            for fn in [drive,reopen]:
-                with patch.object(QDialog,'exec',fn): w.ai_text()
-            with patch.object(m,'model_path',return_value=folder/'missing'/small.name),patch.object(QDialog,'exec',missing):w.ai_text()
-        assert pdf.read_bytes()==original and not w.current.changed
-        w.close_tab(0)
-        w.close()
-        w.deleteLater()
-        app.processEvents()
-        print('PASS',lang,flush=True)
+                    assert result=="Bitte prüfen Sie die Rechnung.",repr(result)
+                    print("offline correction",lang,result,flush=True)
+                return 0
+            def missing(d):
+                button=d.findChild(QPushButton,"getTextModel")
+                assert not button.isHidden() and button.text()
+                assert lang=="de" or button.text()!="Modell herunterladen"
+                with patch.object(QMessageBox,"question",return_value=QMessageBox.StandardButton.No):
+                    button.click()
+                return 0
+            with patch.object(ai.ModelDownload,"start",side_effect=AssertionError):
+                for candidate,callback in [(model,check),(Path(tmp)/model.name,missing)]:
+                    with patch.object(m,"model_path",return_value=candidate),patch.object(QDialog,"exec",callback):
+                        w.ai_text()
+            assert q.value("ai/model")=="old.gguf"
+            assert path.read_bytes()==original and not w.current.changed
+            w.close_tab(0)
+            w.close()
+            w.deleteLater()
+            app.processEvents()
+            print("PASS",lang,flush=True)

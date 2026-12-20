@@ -28,7 +28,7 @@ class Host(BaseHTTPRequestHandler):
 with ThreadingHTTPServer(("127.0.0.1",0),Host) as server, TemporaryDirectory() as tmp:
     Thread(target=server.serve_forever,daemon=True).start()
     url=f"http://127.0.0.1:{server.server_port}/?download=true"
-    for name in (ai.LARGE_NAME,ai.MODEL_NAME):
+    for name in (ai.MODEL_NAME,):
         target=Path(tmp)/name
         for mode in ("invalid","cancel","valid"):
             target.write_bytes(b"previous")
