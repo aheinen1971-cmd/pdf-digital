@@ -501,6 +501,7 @@ internal static class Launcher
                     CopyResource("ocr_glyphless.b64", Path.Combine(app, "ocr_glyphless.b64"));
                     CopyResource("ui_languages.json", Path.Combine(app, "ui_languages.json"));
                     CopyResource("local_ai.py", Path.Combine(app, "local_ai.py"));
+                    CopyResource("document_assistant.py", Path.Combine(app, "document_assistant.py"));
                     CopyResource("online_updates.py", Path.Combine(app, "online_updates.py"));
                     CopyResource("update_worker.py", Path.Combine(app, "update_worker.py"));
                     CopyResource("pdf-werkbank.ico", Path.Combine(app, "pdf-werkbank.ico"));

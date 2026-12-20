@@ -1467,7 +1467,7 @@ class Window(QMainWindow):
                         ("Messoptionen", self.measurement_options), ("Pläne überlagern", self.plan_overlay),
                         ("Aufmaß", self.takeoff_tools), ("Messpunkt verschieben", lambda: self.start_measure("Messpunkt verschieben")),
                         ("Messpunkt zurücksetzen", self.undo_measure_point)]),
-            ("Verbessern", [("Scan lesbarer machen", self.scan_cleanup), ("KI-Textvorschläge", self.ai_text),
+            ("Verbessern", [("Scan lesbarer machen", self.scan_cleanup), ("KI-Assistent", self.document_assistant),
                               ("Rechnungsassistent", self.invoice_assistant), ("Formularhilfe", self.form_help)]),
             ("Bilder & Scan", [("Vom Scanner einlesen", self.scan_from_device), ("Mehrseitig scannen", self.scan_stack),
                               ("Samsung → Posteingang", self.quick_samsung_scan),
@@ -1765,7 +1765,8 @@ class Window(QMainWindow):
         for _, commands in self.groups:
             for label, callback in commands:
                 if not any(callback == run for _, run in self.favorite_commands.values()):
-                    self.favorite_commands.setdefault("tool:" + label, (label, callback))
+                    key = "KI-Textvorschläge" if label == "KI-Assistent" else label
+                    self.favorite_commands.setdefault("tool:" + key, (label, callback))
         saved = self.favorite_settings.value("toolbar/favorites", DEFAULT_FAVORITES)
         if not isinstance(saved, list): saved = DEFAULT_FAVORITES
         self.favorite_keys = list(dict.fromkeys(key for key in saved if isinstance(key, str) and key in self.favorite_commands))[:100]
@@ -9493,6 +9494,188 @@ class Window(QMainWindow):
         except Exception as exc:
             self.error(exc)
 
+    def document_assistant(self, checked=False):
+        from document_assistant import Assistant, explanation_ok
+        from PySide6.QtWidgets import QTabWidget
+        session = self.current
+        if not session:
+            return
+        ui = self.ui
+        def label(key):
+            return key if self.ui_language == "de" else ui("KI · " + key)
+
+        dialog = QDialog(self)
+        dialog.setObjectName("documentAssistant")
+        dialog.setWindowTitle(ui("KI-Assistent"))
+        dialog.resize(780, 530)
+        layout = QVBoxLayout(dialog)
+        status = QLabel(label("Offline-Analyse"))
+        status.setObjectName("assistantStatus")
+        status.setWordWrap(True)
+        status.setTextFormat(Qt.TextFormat.PlainText)
+        layout.addWidget(status)
+        tabs = QTabWidget()
+        tabs.setObjectName("assistantTabs")
+        layout.addWidget(tabs)
+        overview = QWidget()
+        column = QVBoxLayout(overview)
+        explain = QPushButton(ui("Dokument erklären"))
+        explain.setObjectName("assistantExplain")
+        explain.setEnabled(False)
+        column.addWidget(explain)
+        result = QPlainTextEdit()
+        result.setReadOnly(True)
+        result.setObjectName("assistantResult")
+        result.setAccessibleName(ui("Dokument erklären"))
+        result.setMaximumHeight(120)
+        column.addWidget(result)
+        column.addWidget(QLabel(label("Original") + " · " + ui("Zur Seite springen")))
+        sources = QListWidget()
+        sources.setObjectName("assistantSources")
+        column.addWidget(sources)
+        tabs.addTab(overview, ui("Was bedeutet das?"))
+        todo = QWidget()
+        todo_layout = QVBoxLayout(todo)
+        hint = QLabel(ui("Mögliche Aufgaben im Originalwortlaut. Bitte Fristen und Bedingungen prüfen."))
+        hint.setWordWrap(True)
+        todo_layout.addWidget(hint)
+        tasks = QListWidget()
+        tasks.setObjectName("assistantTasks")
+        todo_layout.addWidget(tasks)
+        tabs.addTab(todo, ui("Aufgaben und Fristen"))
+        naming = QWidget()
+        naming_layout = QVBoxLayout(naming)
+        naming_layout.addWidget(QLabel(ui("Dateiname")))
+        name = QLineEdit()
+        name.setAccessibleName(ui("Dateiname"))
+        name.setObjectName("assistantName")
+        name.setReadOnly(True)
+        naming_layout.addWidget(name)
+        save = QPushButton(ui("Kopie speichern"))
+        save.setEnabled(False)
+        save.setObjectName("assistantSave")
+        naming_layout.addWidget(save)
+        naming_layout.addStretch()
+        tabs.addTab(naming, ui("Dateiname"))
+        buttons = QDialogButtonBox(QDialogButtonBox.StandardButton.Close)
+        buttons.button(QDialogButtonBox.StandardButton.Close).setText(ui("Schließen"))
+        buttons.rejected.connect(dialog.reject)
+        tools = buttons.addButton(ui("KI-Textvorschläge"), QDialogButtonBox.ButtonRole.ActionRole)
+        tools.clicked.connect(lambda: dialog.done(2))
+        layout.addWidget(buttons)
+        for button in dialog.findChildren(QPushButton):
+            button.setAutoDefault(False)
+        scan = Assistant()
+        cursor = 0
+        target_page = None
+        timer = QTimer(dialog)
+        model = model_path()
+        root = Path(getattr(sys, "_MEIPASS", Path(__file__).parent))
+        engine = LocalTextEngine(root / "ki/runtime/llama-server.exe", model, dialog)
+        context = ""
+
+        def jump(item):
+            nonlocal target_page
+            target_page = item.data(Qt.ItemDataRole.UserRole)
+            if target_page is not None:
+                dialog.done(3)
+
+        for widget in (sources, tasks):
+            widget.setWordWrap(True)
+            widget.setTextElideMode(Qt.TextElideMode.ElideNone)
+            widget.setSpacing(5)
+            widget.itemActivated.connect(jump)
+            widget.itemClicked.connect(jump)
+            widget.setAccessibleName(ui("Zur Seite springen"))
+
+        def fill(widget, entries):
+            for number, passage in entries:
+                item = QListWidgetItem(f"{ui('PDF-Seite')} {number}  ·  {passage}")
+                item.setData(Qt.ItemDataRole.UserRole, number-1)
+                item.setToolTip(ui("Zur Seite springen"))
+                widget.addItem(item)
+
+        def advance():
+            nonlocal cursor, context
+            if self.current is not session:
+                dialog.reject()
+                return
+            try:
+                scan.add(cursor+1, session.doc[cursor].get_text(sort=True))
+                cursor += 1
+                status.setText(f"{label('Offline-Analyse')} · {cursor}/{len(session.doc)}")
+                if cursor < len(session.doc):
+                    return
+                timer.stop()
+                excerpts = scan.excerpts()
+                fill(sources, excerpts)
+                fill(tasks, scan.tasks)
+                if not scan.tasks:
+                    tasks.addItem(ui("Keine eindeutigen Aufgaben erkannt. Bitte Original prüfen."))
+                context = "\n".join(passage for _, passage in excerpts)
+                status.setText(label("Offline-Analyse") + " · " + label("Nur Text prüfen – Treffer können fehlen.")
+                               + (f" · OCR: {scan.empty}/{cursor}" if scan.empty else "")
+                               + (" · " + ui("Auswahl") if scan.partial else ""))
+                if not context:
+                    result.setPlainText(ui("OCR für das Dokument") if scan.empty == cursor else
+                                        label("Keine sichere Korrektur"))
+                elif not model_ready(model):
+                    result.setPlainText(label("Lokales Modell fehlt") + " · " + ui("KI-Textvorschläge"))
+                else:
+                    explain.setEnabled(True)
+                    result.setPlaceholderText(ui("Erklärung aus den angezeigten Textstellen. Bitte am Original prüfen."))
+                fallback = suggested_pdf_name(session.doc, session.path.name)
+                name.setText(scan.filename(label, fallback))
+                name.setReadOnly(False)
+            except Exception as exc:
+                timer.stop()
+                status.setText(label("Keine sichere Korrektur"))
+                self.error(exc)
+
+        def run():
+            if not context or engine.active:
+                return
+            explain.setEnabled(False)
+            result.setPlainText(label("Offline-Analyse") + " …")
+            engine.generate(context, "", max_tokens=180, assistant_language=self.ui_language)
+
+        def finished(text, truncated):
+            explain.setEnabled(True)
+            if truncated or not explanation_ok(text, self.ui_language):
+                result.setPlainText(ui("Keine verlässliche Erklärung. Bitte Original prüfen."))
+            else:
+                result.setPlainText(text + "\n\n" + ui("Erklärung aus den angezeigten Textstellen. Bitte am Original prüfen."))
+
+        def valid_name(value):
+            from document_assistant import safe_name
+            return bool(value and safe_name(value) and safe_name(value) ==
+                        (value if value.endswith(".pdf") else value + ".pdf"))
+
+        name.textChanged.connect(lambda value: save.setEnabled(valid_name(value)))
+        save.clicked.connect(lambda: dialog.done(4))
+        explain.clicked.connect(run)
+        engine.finished.connect(finished)
+        engine.failed.connect(lambda _: finished("", True))
+        timer.timeout.connect(advance)
+        timer.start(1)
+        try:
+            choice = dialog.exec()
+            proposed = name.text()
+        finally:
+            timer.stop()
+            engine.stop()
+            dialog.deleteLater()
+        if self.current is not session:
+            return
+        if choice == 2:
+            self.ai_text()
+        elif choice == 3 and target_page is not None:
+            self.go_page(target_page)
+        elif choice == 4 and valid_name(proposed):
+            from document_assistant import safe_name
+            self.save(suggested_name=safe_name(proposed))
+
+
     def ai_text(self, checked=False, *, initial=0):
         from local_ai import Summary, Evidence, correction_changes, ModelDownload
         session = self.current
@@ -11730,7 +11913,7 @@ class Window(QMainWindow):
         finally:
             dialog.deleteLater()
 
-    def save(self):
+    def save(self, *, suggested_name=None):
         session = self.current
         if not session:
             return False
@@ -11742,7 +11925,8 @@ class Window(QMainWindow):
             self.error(self.ui('Prüfstand konnte nicht gelesen oder gespeichert werden.'))
             return False
         suggested = session.path.absolute().with_suffix(".pdf")
-        suggested = suggested.with_stem(suggested.stem + " - " + self.ui("bearbeitet"))
+        suggested = (suggested.with_name(suggested_name) if suggested_name else
+                     suggested.with_stem(suggested.stem + " - " + self.ui("bearbeitet")))
         previous = next((p for p in self.recent_pdf_folders() if p.is_dir()), None)
         if previous:
             suggested = previous / suggested.name

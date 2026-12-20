@@ -236,7 +236,7 @@ class LocalTextEngine(QObject):
         self.ready = False
         self.payload = None
 
-    def generate(self, source, task, max_tokens=2300):
+    def generate(self, source, task, max_tokens=2300, *, assistant_language=None):
         if self.active:
             return
         if not self.runtime.is_file():
@@ -245,8 +245,13 @@ class LocalTextEngine(QObject):
         if not model_ready(self.model):
             self.failed.emit("Das lokale Sprachmodell fehlt.")
             return
+        if assistant_language is not None:
+            from document_assistant import instruction
+            prompt = instruction(assistant_language)
+        else:
+            prompt = system_instruction(source, task)
         self.payload = {"messages": [
-            {"role": "system", "content": system_instruction(source, task)},
+            {"role": "system", "content": prompt},
             {"role": "user", "content": source}],
             "stream": False, "temperature": 0.2, "max_tokens": max_tokens}
         self.active = True

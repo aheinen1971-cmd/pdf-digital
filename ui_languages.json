@@ -1565,7 +1565,16 @@
     "Leere Seite entfernen": "Remove blank page",
     "Weiße Ränder kürzen": "Trim white margins",
     "Mindestens eine Seite behalten.": "Keep at least one page.",
-    "KI · Modell herunterladen": "Download model"
+    "KI · Modell herunterladen": "Download model",
+    "KI-Assistent": "AI assistant",
+    "Was bedeutet das?": "What does this mean?",
+    "Dokument erklären": "Explain document",
+    "Aufgaben und Fristen": "Tasks and deadlines",
+    "Zur Seite springen": "Go to page",
+    "Mögliche Aufgaben im Originalwortlaut. Bitte Fristen und Bedingungen prüfen.": "Possible tasks in the original wording. Check deadlines and conditions.",
+    "Keine eindeutigen Aufgaben erkannt. Bitte Original prüfen.": "No clear tasks detected. Check the original.",
+    "Erklärung aus den angezeigten Textstellen. Bitte am Original prüfen.": "Based on the passages shown. Check against the original.",
+    "Keine verlässliche Erklärung. Bitte Original prüfen.": "No reliable explanation. Check the original."
   },
   "fr": {
     "Offene PDFs: {0}. Mit ungespeicherten Änderungen: {1}. Sitzung wiederherstellen?": "PDF ouverts : {0}. Avec des modifications non enregistrées : {1}. Restaurer la session ?",
@@ -3133,7 +3142,16 @@
     "Leere Seite entfernen": "Supprimer la page vierge",
     "Weiße Ränder kürzen": "Réduire les marges blanches",
     "Mindestens eine Seite behalten.": "Conservez au moins une page.",
-    "KI · Modell herunterladen": "Télécharger le modèle"
+    "KI · Modell herunterladen": "Télécharger le modèle",
+    "KI-Assistent": "Assistant IA",
+    "Was bedeutet das?": "Que signifie ce texte ?",
+    "Dokument erklären": "Expliquer le document",
+    "Aufgaben und Fristen": "Tâches et échéances",
+    "Zur Seite springen": "Aller à la page",
+    "Mögliche Aufgaben im Originalwortlaut. Bitte Fristen und Bedingungen prüfen.": "Tâches possibles citées mot pour mot. Vérifiez les délais et conditions.",
+    "Keine eindeutigen Aufgaben erkannt. Bitte Original prüfen.": "Aucune tâche claire détectée. Vérifiez l’original.",
+    "Erklärung aus den angezeigten Textstellen. Bitte am Original prüfen.": "Explication des extraits affichés. Vérifiez avec l’original.",
+    "Keine verlässliche Erklärung. Bitte Original prüfen.": "Explication incertaine. Vérifiez l’original."
   },
   "es-ES": {
     "Offene PDFs: {0}. Mit ungespeicherten Änderungen: {1}. Sitzung wiederherstellen?": "PDF abiertos: {0}. Con cambios sin guardar: {1}. ¿Restaurar la sesión?",
@@ -4701,7 +4719,16 @@
     "Leere Seite entfernen": "Eliminar página en blanco",
     "Weiße Ränder kürzen": "Recortar márgenes blancos",
     "Mindestens eine Seite behalten.": "Conserva al menos una página.",
-    "KI · Modell herunterladen": "Descargar modelo"
+    "KI · Modell herunterladen": "Descargar modelo",
+    "KI-Assistent": "Asistente de IA",
+    "Was bedeutet das?": "¿Qué significa esto?",
+    "Dokument erklären": "Explicar documento",
+    "Aufgaben und Fristen": "Tareas y plazos",
+    "Zur Seite springen": "Ir a la página",
+    "Mögliche Aufgaben im Originalwortlaut. Bitte Fristen und Bedingungen prüfen.": "Posibles tareas en palabras del original. Revise plazos y condiciones.",
+    "Keine eindeutigen Aufgaben erkannt. Bitte Original prüfen.": "No se detectaron tareas claras. Revise el original.",
+    "Erklärung aus den angezeigten Textstellen. Bitte am Original prüfen.": "Explicación basada en los fragmentos mostrados. Compare con el original.",
+    "Keine verlässliche Erklärung. Bitte Original prüfen.": "No hay una explicación fiable. Revise el original."
   },
   "nl": {
     "Offene PDFs: {0}. Mit ungespeicherten Änderungen: {1}. Sitzung wiederherstellen?": "Geopende pdf’s: {0}. Met niet-opgeslagen wijzigingen: {1}. Sessie herstellen?",
@@ -6269,7 +6296,16 @@
     "Leere Seite entfernen": "Lege pagina verwijderen",
     "Weiße Ränder kürzen": "Witte marges bijsnijden",
     "Mindestens eine Seite behalten.": "Behoud ten minste één pagina.",
-    "KI · Modell herunterladen": "Model downloaden"
+    "KI · Modell herunterladen": "Model downloaden",
+    "KI-Assistent": "AI-assistent",
+    "Was bedeutet das?": "Wat betekent dit?",
+    "Dokument erklären": "Document uitleggen",
+    "Aufgaben und Fristen": "Taken en termijnen",
+    "Zur Seite springen": "Naar pagina",
+    "Mögliche Aufgaben im Originalwortlaut. Bitte Fristen und Bedingungen prüfen.": "Mogelijke taken in de oorspronkelijke tekst. Controleer termijnen en voorwaarden.",
+    "Keine eindeutigen Aufgaben erkannt. Bitte Original prüfen.": "Geen duidelijke taken gevonden. Controleer het origineel.",
+    "Erklärung aus den angezeigten Textstellen. Bitte am Original prüfen.": "Uitleg bij de getoonde passages. Vergelijk met het origineel.",
+    "Keine verlässliche Erklärung. Bitte Original prüfen.": "Geen betrouwbare uitleg. Controleer het origineel."
   },
   "it": {
     "Offene PDFs: {0}. Mit ungespeicherten Änderungen: {1}. Sitzung wiederherstellen?": "PDF aperti: {0}. Con modifiche non salvate: {1}. Ripristinare la sessione?",
@@ -7837,7 +7873,16 @@
     "Leere Seite entfernen": "Elimina pagina vuota",
     "Weiße Ränder kürzen": "Ritaglia margini bianchi",
     "Mindestens eine Seite behalten.": "Mantieni almeno una pagina.",
-    "KI · Modell herunterladen": "Scarica modello"
+    "KI · Modell herunterladen": "Scarica modello",
+    "KI-Assistent": "Assistente IA",
+    "Was bedeutet das?": "Cosa significa?",
+    "Dokument erklären": "Spiega documento",
+    "Aufgaben und Fristen": "Attività e scadenze",
+    "Zur Seite springen": "Vai alla pagina",
+    "Mögliche Aufgaben im Originalwortlaut. Bitte Fristen und Bedingungen prüfen.": "Possibili attività nel testo originale. Verifica scadenze e condizioni.",
+    "Keine eindeutigen Aufgaben erkannt. Bitte Original prüfen.": "Nessuna attività chiara rilevata. Verifica l’originale.",
+    "Erklärung aus den angezeigten Textstellen. Bitte am Original prüfen.": "Spiegazione dei brani mostrati. Confronta con l’originale.",
+    "Keine verlässliche Erklärung. Bitte Original prüfen.": "Nessuna spiegazione affidabile. Verifica l’originale."
   },
   "pt-PT": {
     "Offene PDFs: {0}. Mit ungespeicherten Änderungen: {1}. Sitzung wiederherstellen?": "PDF abertos: {0}. Com alterações por guardar: {1}. Restaurar a sessão?",
@@ -9405,7 +9450,16 @@
     "Leere Seite entfernen": "Remover página em branco",
     "Weiße Ränder kürzen": "Recortar margens brancas",
     "Mindestens eine Seite behalten.": "Mantenha pelo menos uma página.",
-    "KI · Modell herunterladen": "Transferir modelo"
+    "KI · Modell herunterladen": "Transferir modelo",
+    "KI-Assistent": "Assistente de IA",
+    "Was bedeutet das?": "O que significa isto?",
+    "Dokument erklären": "Explicar documento",
+    "Aufgaben und Fristen": "Tarefas e prazos",
+    "Zur Seite springen": "Ir para a página",
+    "Mögliche Aufgaben im Originalwortlaut. Bitte Fristen und Bedingungen prüfen.": "Possíveis tarefas no texto original. Verifique os prazos e as condições.",
+    "Keine eindeutigen Aufgaben erkannt. Bitte Original prüfen.": "Não foram detetadas tarefas claras. Verifique o original.",
+    "Erklärung aus den angezeigten Textstellen. Bitte am Original prüfen.": "Explicação dos excertos apresentados. Compare com o original.",
+    "Keine verlässliche Erklärung. Bitte Original prüfen.": "Sem explicação fiável. Verifique o original."
   },
   "pl": {
     "Offene PDFs: {0}. Mit ungespeicherten Änderungen: {1}. Sitzung wiederherstellen?": "Otwarte pliki PDF: {0}. Z niezapisanymi zmianami: {1}. Przywrócić sesję?",
@@ -10973,7 +11027,16 @@
     "Leere Seite entfernen": "Usuń pustą stronę",
     "Weiße Ränder kürzen": "Przytnij białe marginesy",
     "Mindestens eine Seite behalten.": "Zachowaj co najmniej jedną stronę.",
-    "KI · Modell herunterladen": "Pobierz model"
+    "KI · Modell herunterladen": "Pobierz model",
+    "KI-Assistent": "Asystent AI",
+    "Was bedeutet das?": "Co to znaczy?",
+    "Dokument erklären": "Wyjaśnij dokument",
+    "Aufgaben und Fristen": "Zadania i terminy",
+    "Zur Seite springen": "Przejdź do strony",
+    "Mögliche Aufgaben im Originalwortlaut. Bitte Fristen und Bedingungen prüfen.": "Możliwe zadania w oryginalnym brzmieniu. Sprawdź terminy i warunki.",
+    "Keine eindeutigen Aufgaben erkannt. Bitte Original prüfen.": "Nie wykryto wyraźnych zadań. Sprawdź oryginał.",
+    "Erklärung aus den angezeigten Textstellen. Bitte am Original prüfen.": "Wyjaśnienie na podstawie widocznych fragmentów. Porównaj z oryginałem.",
+    "Keine verlässliche Erklärung. Bitte Original prüfen.": "Brak wiarygodnego wyjaśnienia. Sprawdź oryginał."
   },
   "cs": {
     "Offene PDFs: {0}. Mit ungespeicherten Änderungen: {1}. Sitzung wiederherstellen?": "Otevřené soubory PDF: {0}. S neuloženými změnami: {1}. Obnovit relaci?",
@@ -12541,7 +12604,16 @@
     "Leere Seite entfernen": "Odstranit prázdnou stránku",
     "Weiße Ränder kürzen": "Oříznout bílé okraje",
     "Mindestens eine Seite behalten.": "Ponechte alespoň jednu stránku.",
-    "KI · Modell herunterladen": "Stáhnout model"
+    "KI · Modell herunterladen": "Stáhnout model",
+    "KI-Assistent": "Asistent AI",
+    "Was bedeutet das?": "Co to znamená?",
+    "Dokument erklären": "Vysvětlit dokument",
+    "Aufgaben und Fristen": "Úkoly a termíny",
+    "Zur Seite springen": "Přejít na stránku",
+    "Mögliche Aufgaben im Originalwortlaut. Bitte Fristen und Bedingungen prüfen.": "Možné úkoly v původním znění. Ověřte termíny a podmínky.",
+    "Keine eindeutigen Aufgaben erkannt. Bitte Original prüfen.": "Nenalezeny žádné jasné úkoly. Zkontrolujte originál.",
+    "Erklärung aus den angezeigten Textstellen. Bitte am Original prüfen.": "Vysvětlení zobrazených úryvků. Porovnejte s originálem.",
+    "Keine verlässliche Erklärung. Bitte Original prüfen.": "Bez spolehlivého vysvětlení. Zkontrolujte originál."
   },
   "da": {
     "Offene PDFs: {0}. Mit ungespeicherten Änderungen: {1}. Sitzung wiederherstellen?": "Åbne PDF-filer: {0}. Med ændringer, der ikke er gemt: {1}. Gendan sessionen?",
@@ -14109,7 +14181,16 @@
     "Leere Seite entfernen": "Fjern tom side",
     "Weiße Ränder kürzen": "Beskær hvide margener",
     "Mindestens eine Seite behalten.": "Behold mindst én side.",
-    "KI · Modell herunterladen": "Hent model"
+    "KI · Modell herunterladen": "Hent model",
+    "KI-Assistent": "AI-assistent",
+    "Was bedeutet das?": "Hvad betyder det?",
+    "Dokument erklären": "Forklar dokumentet",
+    "Aufgaben und Fristen": "Opgaver og frister",
+    "Zur Seite springen": "Gå til siden",
+    "Mögliche Aufgaben im Originalwortlaut. Bitte Fristen und Bedingungen prüfen.": "Mulige opgaver med original ordlyd. Tjek frister og betingelser.",
+    "Keine eindeutigen Aufgaben erkannt. Bitte Original prüfen.": "Ingen klare opgaver fundet. Tjek originalen.",
+    "Erklärung aus den angezeigten Textstellen. Bitte am Original prüfen.": "Forklaring af de viste uddrag. Sammenlign med originalen.",
+    "Keine verlässliche Erklärung. Bitte Original prüfen.": "Ingen pålidelig forklaring. Tjek originalen."
   },
   "sv-SE": {
     "Offene PDFs: {0}. Mit ungespeicherten Änderungen: {1}. Sitzung wiederherstellen?": "Öppna PDF-filer: {0}. Med osparade ändringar: {1}. Återställ sessionen?",
@@ -15677,7 +15758,16 @@
     "Leere Seite entfernen": "Ta bort tom sida",
     "Weiße Ränder kürzen": "Beskär vita marginaler",
     "Mindestens eine Seite behalten.": "Behåll minst en sida.",
-    "KI · Modell herunterladen": "Hämta modell"
+    "KI · Modell herunterladen": "Hämta modell",
+    "KI-Assistent": "AI-assistent",
+    "Was bedeutet das?": "Vad betyder det här?",
+    "Dokument erklären": "Förklara dokumentet",
+    "Aufgaben und Fristen": "Uppgifter och tidsfrister",
+    "Zur Seite springen": "Gå till sidan",
+    "Mögliche Aufgaben im Originalwortlaut. Bitte Fristen und Bedingungen prüfen.": "Möjliga uppgifter med ursprunglig ordalydelse. Kontrollera tidsfrister och villkor.",
+    "Keine eindeutigen Aufgaben erkannt. Bitte Original prüfen.": "Inga tydliga uppgifter hittades. Kontrollera originalet.",
+    "Erklärung aus den angezeigten Textstellen. Bitte am Original prüfen.": "Förklaring av de visade utdragen. Jämför med originalet.",
+    "Keine verlässliche Erklärung. Bitte Original prüfen.": "Ingen tillförlitlig förklaring. Kontrollera originalet."
   },
   "nb-NO": {
     "Offene PDFs: {0}. Mit ungespeicherten Änderungen: {1}. Sitzung wiederherstellen?": "Åpne PDF-filer: {0}. Med ulagrede endringer: {1}. Gjenopprette økten?",
@@ -17245,7 +17335,16 @@
     "Leere Seite entfernen": "Fjern tom side",
     "Weiße Ränder kürzen": "Beskjær hvite marger",
     "Mindestens eine Seite behalten.": "Behold minst én side.",
-    "KI · Modell herunterladen": "Last ned modell"
+    "KI · Modell herunterladen": "Last ned modell",
+    "KI-Assistent": "KI-assistent",
+    "Was bedeutet das?": "Hva betyr dette?",
+    "Dokument erklären": "Forklar dokumentet",
+    "Aufgaben und Fristen": "Oppgaver og frister",
+    "Zur Seite springen": "Gå til siden",
+    "Mögliche Aufgaben im Originalwortlaut. Bitte Fristen und Bedingungen prüfen.": "Mulige oppgaver med original ordlyd. Sjekk frister og vilkår.",
+    "Keine eindeutigen Aufgaben erkannt. Bitte Original prüfen.": "Ingen tydelige oppgaver funnet. Sjekk originalen.",
+    "Erklärung aus den angezeigten Textstellen. Bitte am Original prüfen.": "Forklaring av utdragene som vises. Sammenlign med originalen.",
+    "Keine verlässliche Erklärung. Bitte Original prüfen.": "Ingen pålitelig forklaring. Sjekk originalen."
   },
   "fi": {
     "Offene PDFs: {0}. Mit ungespeicherten Änderungen: {1}. Sitzung wiederherstellen?": "Avoimia PDF-tiedostoja: {0}. Tallentamattomia muutoksia sisältäviä: {1}. Palautetaanko istunto?",
@@ -18813,7 +18912,16 @@
     "Leere Seite entfernen": "Poista tyhjä sivu",
     "Weiße Ränder kürzen": "Rajaa valkoisia reunuksia",
     "Mindestens eine Seite behalten.": "Säilytä vähintään yksi sivu.",
-    "KI · Modell herunterladen": "Lataa malli"
+    "KI · Modell herunterladen": "Lataa malli",
+    "KI-Assistent": "Tekoälyavustaja",
+    "Was bedeutet das?": "Mitä tämä tarkoittaa?",
+    "Dokument erklären": "Selitä asiakirja",
+    "Aufgaben und Fristen": "Tehtävät ja määräajat",
+    "Zur Seite springen": "Siirry sivulle",
+    "Mögliche Aufgaben im Originalwortlaut. Bitte Fristen und Bedingungen prüfen.": "Mahdolliset tehtävät alkuperäisessä muodossa. Tarkista määräajat ja ehdot.",
+    "Keine eindeutigen Aufgaben erkannt. Bitte Original prüfen.": "Selkeitä tehtäviä ei löytynyt. Tarkista alkuperäinen asiakirja.",
+    "Erklärung aus den angezeigten Textstellen. Bitte am Original prüfen.": "Selitys perustuu näkyviin otteisiin. Vertaa alkuperäiseen.",
+    "Keine verlässliche Erklärung. Bitte Original prüfen.": "Luotettavaa selitystä ei ole. Tarkista alkuperäinen asiakirja."
   },
   "tr": {
     "Offene PDFs: {0}. Mit ungespeicherten Änderungen: {1}. Sitzung wiederherstellen?": "Açık PDF sayısı: {0}. Kaydedilmemiş değişiklik içeren: {1}. Oturum geri yüklensin mi?",
@@ -20381,7 +20489,16 @@
     "Leere Seite entfernen": "Boş sayfayı kaldır",
     "Weiße Ränder kürzen": "Beyaz kenarları kırp",
     "Mindestens eine Seite behalten.": "En az bir sayfa bırakın.",
-    "KI · Modell herunterladen": "Modeli indir"
+    "KI · Modell herunterladen": "Modeli indir",
+    "KI-Assistent": "Yapay zekâ asistanı",
+    "Was bedeutet das?": "Bu ne anlama geliyor?",
+    "Dokument erklären": "Belgeyi açıkla",
+    "Aufgaben und Fristen": "Görevler ve son tarihler",
+    "Zur Seite springen": "Sayfaya git",
+    "Mögliche Aufgaben im Originalwortlaut. Bitte Fristen und Bedingungen prüfen.": "Olası görevler özgün metinden alınmıştır. Tarihleri ve koşulları kontrol edin.",
+    "Keine eindeutigen Aufgaben erkannt. Bitte Original prüfen.": "Belirgin görev bulunamadı. Özgün metni kontrol edin.",
+    "Erklärung aus den angezeigten Textstellen. Bitte am Original prüfen.": "Açıklama gösterilen bölümlere dayanır. Özgün metinle karşılaştırın.",
+    "Keine verlässliche Erklärung. Bitte Original prüfen.": "Güvenilir açıklama yok. Özgün metni kontrol edin."
   },
   "uk": {
     "Offene PDFs: {0}. Mit ungespeicherten Änderungen: {1}. Sitzung wiederherstellen?": "Відкриті PDF: {0}. З незбереженими змінами: {1}. Відновити сеанс?",
@@ -21949,7 +22066,16 @@
     "Leere Seite entfernen": "Видалити порожню сторінку",
     "Weiße Ränder kürzen": "Обрізати білі поля",
     "Mindestens eine Seite behalten.": "Залиште принаймні одну сторінку.",
-    "KI · Modell herunterladen": "Завантажити модель"
+    "KI · Modell herunterladen": "Завантажити модель",
+    "KI-Assistent": "ШІ-помічник",
+    "Was bedeutet das?": "Що це означає?",
+    "Dokument erklären": "Пояснити документ",
+    "Aufgaben und Fristen": "Завдання та строки",
+    "Zur Seite springen": "Перейти до сторінки",
+    "Mögliche Aufgaben im Originalwortlaut. Bitte Fristen und Bedingungen prüfen.": "Можливі завдання дослівно. Перевірте строки й умови.",
+    "Keine eindeutigen Aufgaben erkannt. Bitte Original prüfen.": "Чітких завдань не виявлено. Перевірте оригінал.",
+    "Erklärung aus den angezeigten Textstellen. Bitte am Original prüfen.": "Пояснення наведених уривків. Звірте з оригіналом.",
+    "Keine verlässliche Erklärung. Bitte Original prüfen.": "Немає надійного пояснення. Перевірте оригінал."
   },
   "el": {
     "Offene PDFs: {0}. Mit ungespeicherten Änderungen: {1}. Sitzung wiederherstellen?": "Ανοιχτά PDF: {0}. Με μη αποθηκευμένες αλλαγές: {1}. Επαναφορά συνεδρίας;",
@@ -23517,7 +23643,16 @@
     "Leere Seite entfernen": "Αφαίρεση κενής σελίδας",
     "Weiße Ränder kürzen": "Περικοπή λευκών περιθωρίων",
     "Mindestens eine Seite behalten.": "Διατηρήστε τουλάχιστον μία σελίδα.",
-    "KI · Modell herunterladen": "Λήψη μοντέλου"
+    "KI · Modell herunterladen": "Λήψη μοντέλου",
+    "KI-Assistent": "Βοηθός ΤΝ",
+    "Was bedeutet das?": "Τι σημαίνει αυτό;",
+    "Dokument erklären": "Εξήγηση εγγράφου",
+    "Aufgaben und Fristen": "Εργασίες και προθεσμίες",
+    "Zur Seite springen": "Μετάβαση στη σελίδα",
+    "Mögliche Aufgaben im Originalwortlaut. Bitte Fristen und Bedingungen prüfen.": "Πιθανές εργασίες με την αρχική διατύπωση. Ελέγξτε προθεσμίες και όρους.",
+    "Keine eindeutigen Aufgaben erkannt. Bitte Original prüfen.": "Δεν βρέθηκαν σαφείς εργασίες. Ελέγξτε το πρωτότυπο.",
+    "Erklärung aus den angezeigten Textstellen. Bitte am Original prüfen.": "Εξήγηση των αποσπασμάτων που εμφανίζονται. Συγκρίνετε με το πρωτότυπο.",
+    "Keine verlässliche Erklärung. Bitte Original prüfen.": "Δεν υπάρχει αξιόπιστη εξήγηση. Ελέγξτε το πρωτότυπο."
   },
   "ja": {
     "Offene PDFs: {0}. Mit ungespeicherten Änderungen: {1}. Sitzung wiederherstellen?": "開いていた PDF：{0} 件。未保存の変更がある PDF：{1} 件。セッションを復元しますか？",
@@ -25085,7 +25220,16 @@
     "Leere Seite entfernen": "空白ページを削除",
     "Weiße Ränder kürzen": "白い余白を切り取る",
     "Mindestens eine Seite behalten.": "少なくとも1ページは残してください。",
-    "KI · Modell herunterladen": "モデルをダウンロード"
+    "KI · Modell herunterladen": "モデルをダウンロード",
+    "KI-Assistent": "AIアシスタント",
+    "Was bedeutet das?": "どういう意味ですか？",
+    "Dokument erklären": "文書を説明",
+    "Aufgaben und Fristen": "作業と期限",
+    "Zur Seite springen": "ページに移動",
+    "Mögliche Aufgaben im Originalwortlaut. Bitte Fristen und Bedingungen prüfen.": "必要と思われる作業を原文で表示します。期限と条件を確認してください。",
+    "Keine eindeutigen Aufgaben erkannt. Bitte Original prüfen.": "明確な作業は見つかりません。原文を確認してください。",
+    "Erklärung aus den angezeigten Textstellen. Bitte am Original prüfen.": "表示した抜粋に基づく説明です。原文と照合してください。",
+    "Keine verlässliche Erklärung. Bitte Original prüfen.": "信頼できる説明がありません。原文を確認してください。"
   },
   "ko": {
     "Offene PDFs: {0}. Mit ungespeicherten Änderungen: {1}. Sitzung wiederherstellen?": "열린 PDF: {0}개. 저장하지 않은 변경 사항이 있는 PDF: {1}개. 세션을 복원할까요?",
@@ -26653,7 +26797,16 @@
     "Leere Seite entfernen": "빈 페이지 삭제",
     "Weiße Ränder kürzen": "흰 여백 자르기",
     "Mindestens eine Seite behalten.": "한 페이지 이상 남겨 주세요.",
-    "KI · Modell herunterladen": "모델 다운로드"
+    "KI · Modell herunterladen": "모델 다운로드",
+    "KI-Assistent": "AI 도우미",
+    "Was bedeutet das?": "무슨 뜻인가요?",
+    "Dokument erklären": "문서 설명",
+    "Aufgaben und Fristen": "할 일과 기한",
+    "Zur Seite springen": "페이지로 이동",
+    "Mögliche Aufgaben im Originalwortlaut. Bitte Fristen und Bedingungen prüfen.": "할 일로 보이는 원문입니다. 기한과 조건을 확인하세요.",
+    "Keine eindeutigen Aufgaben erkannt. Bitte Original prüfen.": "명확한 할 일이 없습니다. 원문을 확인하세요.",
+    "Erklärung aus den angezeigten Textstellen. Bitte am Original prüfen.": "표시된 발췌문에 근거한 설명입니다. 원문과 비교하세요.",
+    "Keine verlässliche Erklärung. Bitte Original prüfen.": "신뢰할 만한 설명이 없습니다. 원문을 확인하세요."
   },
   "ar": {
     "Offene PDFs: {0}. Mit ungespeicherten Änderungen: {1}. Sitzung wiederherstellen?": "ملفات PDF المفتوحة: {0}. الملفات التي تحتوي على تغييرات غير محفوظة: {1}. هل تريد استعادة الجلسة؟",
@@ -28221,7 +28374,16 @@
     "Leere Seite entfernen": "إزالة الصفحة الفارغة",
     "Weiße Ränder kürzen": "قص الهوامش البيضاء",
     "Mindestens eine Seite behalten.": "احتفظ بصفحة واحدة على الأقل.",
-    "KI · Modell herunterladen": "تنزيل النموذج"
+    "KI · Modell herunterladen": "تنزيل النموذج",
+    "KI-Assistent": "مساعد الذكاء الاصطناعي",
+    "Was bedeutet das?": "ما معنى هذا؟",
+    "Dokument erklären": "شرح المستند",
+    "Aufgaben und Fristen": "المهام والمواعيد النهائية",
+    "Zur Seite springen": "الانتقال إلى الصفحة",
+    "Mögliche Aufgaben im Originalwortlaut. Bitte Fristen und Bedingungen prüfen.": "مهام محتملة بنصها الأصلي. تحقق من المواعيد والشروط.",
+    "Keine eindeutigen Aufgaben erkannt. Bitte Original prüfen.": "لم تظهر مهام واضحة. راجع الأصل.",
+    "Erklärung aus den angezeigten Textstellen. Bitte am Original prüfen.": "شرح يستند إلى المقاطع المعروضة. قارنه بالأصل.",
+    "Keine verlässliche Erklärung. Bitte Original prüfen.": "لا يوجد شرح موثوق. راجع الأصل."
   },
   "he": {
     "Offene PDFs: {0}. Mit ungespeicherten Änderungen: {1}. Sitzung wiederherstellen?": "קובצי PDF פתוחים: {0}. עם שינויים שלא נשמרו: {1}. לשחזר את ההפעלה?",
@@ -29789,6 +29951,15 @@
     "Leere Seite entfernen": "הסרת עמוד ריק",
     "Weiße Ränder kürzen": "חיתוך שוליים לבנים",
     "Mindestens eine Seite behalten.": "יש להשאיר לפחות עמוד אחד.",
-    "KI · Modell herunterladen": "הורדת המודל"
+    "KI · Modell herunterladen": "הורדת המודל",
+    "KI-Assistent": "עוזר בינה מלאכותית",
+    "Was bedeutet das?": "מה המשמעות?",
+    "Dokument erklären": "הסבר המסמך",
+    "Aufgaben und Fristen": "משימות ומועדים",
+    "Zur Seite springen": "מעבר לעמוד",
+    "Mögliche Aufgaben im Originalwortlaut. Bitte Fristen und Bedingungen prüfen.": "משימות אפשריות בנוסח המקורי. יש לבדוק מועדים ותנאים.",
+    "Keine eindeutigen Aufgaben erkannt. Bitte Original prüfen.": "לא זוהו משימות ברורות. יש לבדוק את המקור.",
+    "Erklärung aus den angezeigten Textstellen. Bitte am Original prüfen.": "הסבר המבוסס על הקטעים המוצגים. יש להשוות למקור.",
+    "Keine verlässliche Erklärung. Bitte Original prüfen.": "אין הסבר מהימן. יש לבדוק את המקור."
   }
 }

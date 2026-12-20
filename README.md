@@ -1,5 +1,16 @@
 # PDF Digital 1.104.0 für Windows
 
+## KI-Assistent (Entwicklungsstand)
+
+Unter **Verbessern → KI-Assistent** findest du drei Hilfen für geöffnete PDFs.
+
+- **Was bedeutet das?** zeigt ausgewählte Textstellen. Auf „Dokument erklären“ fasst Qwen sie lokal in einem Satz zusammen. Prüfe die Aussage am Original.
+- **Aufgaben und Fristen** sucht nach Schlüsselwörtern und zeigt mögliche Aufgaben im Wortlaut. Ein Klick öffnet die Fundseite. Bedingungen oder Fristen können fehlen. Bei Bildscans zuerst die Texterkennung ausführen.
+- **Dateiname** schlägt anhand der Kopfzeilen einen Namen vor. Ändere ihn bei Bedarf und wähle über „Kopie speichern“ den Zielordner.
+
+Aufgaben und Dateinamen funktionieren auch ohne Modell. Die Erklärung nutzt bis zu 2.600 Zeichen aus ausgewählten Stellen. Die Textauswahl berücksichtigt bis zu 500 Seiten mit geeigneten Sätzen, die Aufgabensuche bis zu 60.000 Zeichen pro Seite und 100 Treffer. Es werden keine Dokumente hochgeladen.
+
+
 **Alles finden und bearbeiten**
 
 ### Neu in 1.104.0 – Qwen3.8-27B für lokale Textvorschläge
@@ -26,7 +37,7 @@ Starter und Programm zeigen dieselbe Version. Der Updateweg verhindert einen ern
 
 ### Neu in 1.101.0 – Offline-Dokumentanalyse
 
-Unter **Verbessern → KI-Textvorschläge** findest du acht Neuerungen.
+Unter **Verbessern → KI-Assistent → KI-Textvorschläge** findest du acht Neuerungen.
 
 1. Textkorrektur mit sichtbaren Änderungen
 2. Dokumentart und bearbeitbarer Dateinamenvorschlag
@@ -320,7 +331,7 @@ und eine Internetverbindung bei der ersten Einrichtung. Die Dateien liegen
 standardmäßig unter `%LOCALAPPDATA%\PDF Werkbank\GitHub\1.87.0`.
 Eine eigene Python- oder Qt-Installation ist nicht nötig.
 
-Unter **Verbessern → KI-Textvorschläge** arbeitet die Analyse offline.
+Unter **Verbessern → KI-Assistent → KI-Textvorschläge** arbeitet die Analyse offline.
 Die Textkorrektur verwendet das vorhandene Modell (ca. 1,1 GB) aus
 `%LOCALAPPDATA%\PDF Werkbank\KI`. Es kann auch mit dem bestehenden
 USB-Zusatzpaket übertragen werden. Der Dialog lädt kein Modell herunter.
