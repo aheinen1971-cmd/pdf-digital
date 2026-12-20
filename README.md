@@ -1,12 +1,16 @@
-# PDF Digital 1.103.0 für Windows
+# PDF Digital 1.104.0 für Windows
 
 **Alles finden und bearbeiten**
 
-### Neu in 1.103.0 – Lokale Textvorschläge und PDF-Werkzeuge
+### Neu in 1.104.0 – Qwen3.8-27B für lokale Textvorschläge
 
-Die lokale Textkorrektur erkennt die Dokumentsprache besser und prüft Änderungen an Beträgen, Verneinungen und Bedingungen strenger. Bitte Vorschläge weiterhin mit dem Original vergleichen.
+PDF Digital verwendet für lokale Textvorschläge ausschließlich Qwen3.8-27B. Die Spracherkennung wurde verbessert. Bei mehrdeutigen Änderungen kann die App Vorschläge zurückhalten. Bitte prüfe Ergebnisse am Original.
 
-Entwicklungsstand für die lokale Prüfung. Als einziges Modell für Textvorschläge dient Qwen3.8-27B (16,56 GB). Der Download von Hugging Face erfordert eine Bestätigung. Modell und Texte bleiben auf dem Gerät. Die Laufzeit unterstützt Vulkan. Auf PCs mit wenig Speicher kann die Ausführung langsam sein oder scheitern. Die früheren Modelldateien bleiben erhalten.
+Nach dem Update musst du das neue Modell einmalig im Fenster „Textvorschläge mit lokaler KI“ herunterladen, sofern es noch fehlt. Der Download von Hugging Face (16,56 GB) beginnt erst nach deiner Bestätigung. Ältere Modelle bleiben auf dem PC, werden aber nicht mehr verwendet. Die übrigen PDF-Werkzeuge sind ohne den Modelldownload nutzbar.
+
+Die Verarbeitung läuft lokal. Die KI unterstützt Vulkan-Grafikbeschleunigung. Ohne geeignete Grafikkarte kann die Verarbeitung auf dem Prozessor deutlich länger dauern. Bei zu wenig Speicher kann der Modellstart scheitern.
+
+### Neu in 1.103.0 – PDF-Werkzeuge
 
 Außerdem kannst du PDF-Kopien auf eine Wunschgröße verkleinern, sichtbare Bilder exportieren und Dokumente gezielt bereinigen.
 
