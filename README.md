@@ -1,5 +1,13 @@
 # PDF Digital 1.105.0 für Windows
 
+## Erweiterungen des KI-Assistenten (Entwicklungsstand)
+
+Öffne eine PDF und wähle **Verbessern → KI-Assistent**.
+
+- **Antwortentwurf** erstellt mit dem lokalen Modell aus ausgewählten Auszügen und deinem optionalen Antwortwunsch einen freundlichen, sachlichen oder förmlichen Text. Prüfe Inhalt und Zusagen vor dem Verwenden. Du kannst den Text bearbeiten und selbst kopieren. Es wird nichts gesendet. Kopiere den Entwurf vor dem Schließen oder dem Sprung ins Dokument.
+- **Versandcheck** durchsucht die Seiten nach möglichen persönlichen Daten wie E-Mail-Adressen oder IBANs, leeren interaktiven Formularfeldern, offenen Signaturfeldern und möglicherweise leeren Seiten. Klicke auf einen Hinweis, um die Seite zu öffnen. Prüfe auch die übrigen Seiten selbst, insbesondere Scans und gedruckte Unterschriftszeilen. Die Prüfung verändert und schwärzt nichts.
+- **Dateiname** bietet bei erkennbarer Dokumentart einen Unterordner für Rechnungen, Briefe, Verträge, Versicherungen oder Behördenpost an. Bei passendem Datum kommt das Jahr hinzu. Aktiviere den Vorschlag, wähle „Kopie speichern“ und gib den Ausgangsordner an. Neue Verzeichnisse werden erst nach Bestätigung angelegt. Im letzten Schritt lässt sich das Speicherziel ändern. Das Original bleibt am bisherigen Ort.
+
 ## Neu in 1.105.0 – KI-Assistent
 
 Unter **Verbessern → KI-Assistent** findest du drei Hilfen für geöffnete PDFs.

@@ -41,7 +41,7 @@ with TemporaryDirectory() as tmp:
             def drive(d):
                 assert d.windowTitle()==w.ui("KI-Assistent")
                 tabs=d.findChild(QTabWidget,"assistantTabs")
-                assert tabs.count()==3
+                assert tabs.count()==5
                 name=d.findChild(QLineEdit,"assistantName")
                 end=time.monotonic()+5
                 while name.isReadOnly() and time.monotonic()<end:

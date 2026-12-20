@@ -236,7 +236,7 @@ class LocalTextEngine(QObject):
         self.ready = False
         self.payload = None
 
-    def generate(self, source, task, max_tokens=2300, *, assistant_language=None):
+    def generate(self, source, task, max_tokens=2300, *, assistant_language=None, reply=None):
         if self.active:
             return
         if not self.runtime.is_file():
@@ -248,6 +248,9 @@ class LocalTextEngine(QObject):
         if assistant_language is not None:
             from document_assistant import instruction
             prompt = instruction(assistant_language)
+            if reply is not None:
+                from document_assistant import reply_messages
+                prompt, source = reply_messages(assistant_language, source, *reply)
         else:
             prompt = system_instruction(source, task)
         self.payload = {"messages": [

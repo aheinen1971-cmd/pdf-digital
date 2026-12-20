@@ -9557,6 +9557,87 @@ class Window(QMainWindow):
         naming_layout.addWidget(save)
         naming_layout.addStretch()
         tabs.addTab(naming, ui("Dateiname"))
+        # Drafts remain in this dialog only. Never send or write them automatically.
+        reply_tab = QWidget()
+        form = QVBoxLayout(reply_tab)
+        tone = QComboBox()
+        tone.setObjectName("replyTone")
+        tone.addItems([ui(k) for k in ("Freundlich", "Sachlich", "Förmlich")])
+        intent = QLineEdit()
+        intent.setMaxLength(500)
+        intent.setObjectName("replyIntent")
+        intent.setPlaceholderText(ui("Was möchtest du antworten?"))
+        intent.setAccessibleName(intent.placeholderText())
+        draft = QPlainTextEdit()
+        draft.setObjectName("replyDraft")
+        draft.setAccessibleName(ui("Antwortentwurf"))
+        create = QPushButton(ui("Entwurf erstellen"))
+        create.setObjectName("replyCreate")
+        create.setEnabled(False)
+        copy_reply = QPushButton(ui("Vorschlag kopieren"))
+        copy_reply.setEnabled(False)
+        copy_reply.clicked.connect(lambda: QApplication.clipboard().setText(draft.toPlainText()))
+        draft.textChanged.connect(lambda: copy_reply.setEnabled(bool(draft.toPlainText().strip())))
+        notice = QLabel(ui("Entwurf prüfen. Es wird nichts gesendet."))
+        notice.setWordWrap(True)
+        reply_state = QLabel()
+        reply_state.setWordWrap(True)
+        for control in (intent, tone, create, reply_state, draft, notice, copy_reply):
+            form.addWidget(control)
+        tabs.addTab(reply_tab, ui("Antwortentwurf"))
+        tabs.setUsesScrollButtons(True)
+        tabs.setElideMode(Qt.TextElideMode.ElideNone)
+        tabs.tabBar().setExpanding(False)
+        review_tab = QWidget()
+        review_layout = QVBoxLayout(review_tab)
+        review_hint = QLabel(ui("Hinweise können fehlen. Bitte jede Seite prüfen."))
+        review_hint.setWordWrap(True)
+        review_start = QPushButton(ui("Versandcheck"))
+        review_start.setObjectName("assistantReview")
+        review_start.setEnabled(False)
+        findings = QListWidget()
+        findings.setObjectName("reviewFindings")
+        review_layout.addWidget(review_hint)
+        review_layout.addWidget(review_start)
+        review_layout.addWidget(findings)
+        tabs.addTab(review_tab, ui("Versandcheck"))
+        filing = QCheckBox()
+        filing.setObjectName("assistantFolder")
+        filing.hide()
+        naming_layout.insertWidget(2, filing)
+        parts = ()
+        review_timer = QTimer(dialog)
+        reviewed = 0
+
+        def start_review():
+            nonlocal reviewed
+            findings.clear()
+            reviewed = 0
+            review_start.setEnabled(False)
+            review_timer.start(1)
+
+        def review_next():
+            nonlocal reviewed
+            from document_assistant import review_page
+            if self.current is not session:
+                review_timer.stop()
+                dialog.reject()
+                return
+            try:
+                issues = review_page(session.doc[reviewed])
+            except Exception:
+                issues = ["Prüfung unvollständig"]
+            reviewed += 1
+            fill(findings, [(reviewed, ui(k)) for k in issues])
+            review_start.setText(f"{ui('Versandcheck')} · {reviewed}/{len(session.doc)}")
+            if reviewed == len(session.doc):
+                review_timer.stop()
+                review_start.setEnabled(True)
+                if not findings.count():
+                    findings.addItem(ui("Keine Hinweise gefunden."))
+
+        review_start.clicked.connect(start_review)
+        review_timer.timeout.connect(review_next)
         buttons = QDialogButtonBox(QDialogButtonBox.StandardButton.Close)
         buttons.button(QDialogButtonBox.StandardButton.Close).setText(ui("Schließen"))
         buttons.rejected.connect(dialog.reject)
@@ -9580,7 +9661,7 @@ class Window(QMainWindow):
             if target_page is not None:
                 dialog.done(3)
 
-        for widget in (sources, tasks):
+        for widget in (sources, tasks, findings):
             widget.setWordWrap(True)
             widget.setTextElideMode(Qt.TextElideMode.ElideNone)
             widget.setSpacing(5)
@@ -9596,7 +9677,7 @@ class Window(QMainWindow):
                 widget.addItem(item)
 
         def advance():
-            nonlocal cursor, context
+            nonlocal cursor, context, parts
             if self.current is not session:
                 dialog.reject()
                 return
@@ -9623,24 +9704,68 @@ class Window(QMainWindow):
                     result.setPlainText(label("Lokales Modell fehlt") + " · " + ui("KI-Textvorschläge"))
                 else:
                     explain.setEnabled(True)
+                    create.setEnabled(True)
                     result.setPlaceholderText(ui("Erklärung aus den angezeigten Textstellen. Bitte am Original prüfen."))
+                if not create.isEnabled():
+                    reply_state.setText(result.toPlainText())
                 fallback = suggested_pdf_name(session.doc, session.path.name)
                 name.setText(scan.filename(label, fallback))
                 name.setReadOnly(False)
+                from document_assistant import folder_parts
+                parts = folder_parts(scan, ui)
+                if parts:
+                    filing.setText(ui("Unterordner") + " · " + " / ".join(parts))
+                    filing.show()
+                review_start.setEnabled(True)
             except Exception as exc:
                 timer.stop()
                 status.setText(label("Keine sichere Korrektur"))
                 self.error(exc)
 
+        replying = False
+
+        def busy(active):
+            explain.setEnabled(not active)
+            create.setEnabled(not active)
+            intent.setEnabled(not active)
+            tone.setEnabled(not active)
+            draft.setReadOnly(active)
+
+        def compose():
+            nonlocal replying
+            if not context or engine.active:
+                return
+            if draft.toPlainText().strip() and QMessageBox.question(
+                    dialog, ui("Antwortentwurf"), ui("Entwurf ersetzen?"),
+                    QMessageBox.Yes | QMessageBox.No, QMessageBox.No) != QMessageBox.Yes:
+                return
+            replying = True
+            busy(True)
+            reply_state.setText(label("Offline-Analyse") + " …")
+            engine.generate(context, "", max_tokens=320, assistant_language=self.ui_language,
+                            reply=(tone.currentIndex(), intent.text()))
+
+        create.clicked.connect(compose)
+
         def run():
             if not context or engine.active:
                 return
-            explain.setEnabled(False)
+            busy(True)
             result.setPlainText(label("Offline-Analyse") + " …")
             engine.generate(context, "", max_tokens=180, assistant_language=self.ui_language)
 
         def finished(text, truncated):
-            explain.setEnabled(True)
+            nonlocal replying
+            busy(False)
+            if replying:
+                from document_assistant import reply_ok
+                replying = False
+                if truncated or not reply_ok(text, intent.text(), context):
+                    reply_state.setText(ui("Kein verlässlicher Entwurf."))
+                else:
+                    draft.setPlainText(text.strip())
+                    reply_state.clear()
+                return
             if truncated or not explanation_ok(text, self.ui_language):
                 result.setPlainText(ui("Keine verlässliche Erklärung. Bitte Original prüfen."))
             else:
@@ -9661,8 +9786,10 @@ class Window(QMainWindow):
         try:
             choice = dialog.exec()
             proposed = name.text()
+            use_folder = filing.isChecked() and bool(parts)
         finally:
             timer.stop()
+            review_timer.stop()
             engine.stop()
             dialog.deleteLater()
         if self.current is not session:
@@ -9673,7 +9800,27 @@ class Window(QMainWindow):
             self.go_page(target_page)
         elif choice == 4 and valid_name(proposed):
             from document_assistant import safe_name
-            self.save(suggested_name=safe_name(proposed))
+            folder = None
+            if use_folder:
+                parent = QFileDialog.getExistingDirectory(self, ui("Archivordner wählen"), str(session.path.parent))
+                if not parent or self.current is not session:
+                    return
+                try:
+                    root = Path(parent).resolve()
+                    folder = root.joinpath(*parts).resolve()
+                    if not folder.is_relative_to(root) or folder == root:
+                        raise ValueError(ui("Ordner konnte nicht geöffnet werden."))
+                    if not folder.exists():
+                        if QMessageBox.question(self, ui("Ordner erstellen?"), str(folder),
+                                                QMessageBox.Yes | QMessageBox.No, QMessageBox.No) != QMessageBox.Yes:
+                            return
+                        folder.mkdir(parents=True, exist_ok=True)
+                    if not folder.is_dir():
+                        raise NotADirectoryError(str(folder))
+                except (OSError, ValueError, RuntimeError) as exc:
+                    self.error(str(exc))
+                    return
+            self.save(suggested_name=safe_name(proposed), suggested_folder=folder)
 
 
     def ai_text(self, checked=False, *, initial=0):
@@ -11913,7 +12060,7 @@ class Window(QMainWindow):
         finally:
             dialog.deleteLater()
 
-    def save(self, *, suggested_name=None):
+    def save(self, *, suggested_name=None, suggested_folder=None):
         session = self.current
         if not session:
             return False
@@ -11928,7 +12075,9 @@ class Window(QMainWindow):
         suggested = (suggested.with_name(suggested_name) if suggested_name else
                      suggested.with_stem(suggested.stem + " - " + self.ui("bearbeitet")))
         previous = next((p for p in self.recent_pdf_folders() if p.is_dir()), None)
-        if previous:
+        if suggested_folder is not None:
+            suggested = suggested_folder / suggested.name
+        elif previous:
             suggested = previous / suggested.name
         while True:
             target = self.choose_pdf_target(suggested)
