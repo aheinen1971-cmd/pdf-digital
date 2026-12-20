@@ -89,7 +89,7 @@ from plan_measure import (EPSILON, MAX_VERTICES, MEASURE_MODES, METRES_PER_POINT
                           alignment, decode_project, encode_project, measurement_group_totals, measurement_rows, snap_point, vector_geometry,
                           CountedSymbol, add_cutout, move_vertex, numbered_symbols, polygon_perimeter)
 
-VERSION = (1, 102, 0)
+VERSION = (1, 103, 0)
 APP_TITLE = "PDF Digital"
 APP_SLOGAN = "Alles finden und bearbeiten"
 UI_LANGUAGES = {
@@ -9494,7 +9494,7 @@ class Window(QMainWindow):
             self.error(exc)
 
     def ai_text(self, checked=False, *, initial=0):
-        from local_ai import Summary, Evidence, correction_changes
+        from local_ai import Summary, Evidence, correction_changes, LARGE_NAME, ModelDownload
         session = self.current
         if not session:
             return
@@ -9516,6 +9516,13 @@ class Window(QMainWindow):
         controls.addWidget(mode)
         generate = QPushButton(self.ui("Vorschlag erstellen"))
         controls.addWidget(generate)
+        models = QComboBox()
+        models.setObjectName("textModel")
+        models.addItems(["Qwen2.5-1.5B · 1.12 GB", "Qwen3.5-4B · 2.74 GB"])
+        controls.addWidget(models)
+        fetch = QPushButton(label("Modell herunterladen"))
+        fetch.setObjectName("getTextModel")
+        controls.addWidget(fetch)
         controls.addStretch()
         layout.addLayout(controls)
         query = QLineEdit()
@@ -9550,7 +9557,11 @@ class Window(QMainWindow):
         proposed.textChanged.connect(lambda: copy.setEnabled(bool(proposed.toPlainText().strip())))
         buttons.rejected.connect(dialog.reject)
         layout.addWidget(buttons)
-        path = model_path()
+        small = model_path()
+        large = small.with_name(LARGE_NAME)
+        if self.favorite_settings.value("ai/model", "") == LARGE_NAME and model_ready(large):
+            models.setCurrentIndex(1)
+        path = large if models.currentIndex() else small
         root = Path(getattr(sys, "_MEIPASS", Path(__file__).parent))
         engine = LocalTextEngine(root / "ki" / "runtime" / "llama-server.exe", path, dialog)
         timer = QTimer(dialog)
@@ -9559,7 +9570,57 @@ class Window(QMainWindow):
         source = ""
         draft = text
 
+        transfer = None
+
+        def model_controls():
+            relevant = mode.currentIndex() in (0, 1, 8)
+            models.setVisible(relevant)
+            fetch.setVisible(relevant and not model_ready(path))
+
+        def select_model():
+            nonlocal path
+            engine.stop()
+            path = large if models.currentIndex() else small
+            engine.model = path
+            if model_ready(path):
+                self.favorite_settings.setValue("ai/model", path.name)
+            clear()
+            model_controls()
+            if not model_ready(path):
+                status.setText(label("Lokales Modell fehlt"))
+
+        def complete_model(ok):
+            nonlocal transfer
+            if transfer is None:
+                return
+            transfer.deleteLater()
+            transfer = None
+            busy(False)
+            if ok:
+                select_model()
+            else:
+                status.setText(label("Lokales Modell fehlt"))
+
+        def download_model():
+            nonlocal transfer
+            if transfer is not None or model_ready(path):
+                return
+            if QMessageBox.question(dialog, label("Modell herunterladen"),
+                    models.currentText() + " · huggingface.co\n" + label("Modell herunterladen") + "?",
+                    QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No,
+                    QMessageBox.StandardButton.No) != QMessageBox.StandardButton.Yes:
+                return
+            busy(True)
+            transfer = ModelDownload(path, dialog)
+            transfer.progress.connect(lambda percent: status.setText(f"{models.currentText()} · {percent} %"))
+            transfer.finished.connect(lambda: complete_model(True))
+            transfer.failed.connect(lambda _: complete_model(False))
+            status.setText(models.currentText() + " · 0 %")
+            transfer.start()
+
         def busy(active):
+            models.setEnabled(not active)
+            fetch.setEnabled(not active)
             mode.setEnabled(not active)
             query.setEnabled(not active)
             generate.setEnabled(not active)
@@ -9577,6 +9638,7 @@ class Window(QMainWindow):
         def switch():
             nonlocal summary
             summary = None
+            model_controls()
             query.setVisible(mode.currentIndex() in (4, 5))
             clear()
             busy(False)
@@ -9599,7 +9661,7 @@ class Window(QMainWindow):
 
         def show_suggestion(result, truncated):
             busy(False)
-            diff = correction_changes(source, result)
+            diff = correction_changes(source, result, proofreading=mode.currentIndex() == 0)
             if truncated or diff is None:
                 failed()
                 return
@@ -9698,6 +9760,8 @@ class Window(QMainWindow):
         engine.status.connect(lambda _: status.setText(label("Offline-Analyse") + " …"))
         engine.finished.connect(show_suggestion)
         engine.failed.connect(failed)
+        models.currentIndexChanged.connect(select_model)
+        fetch.clicked.connect(download_model)
         mode.currentIndexChanged.connect(switch)
         original.textChanged.connect(edited)
         generate.clicked.connect(generate_text)
@@ -9711,6 +9775,8 @@ class Window(QMainWindow):
             dialog.exec()
         finally:
             timer.stop()
+            if transfer is not None:
+                transfer.stop()
             engine.stop()
             dialog.deleteLater()
 

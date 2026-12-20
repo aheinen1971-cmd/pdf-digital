@@ -1,6 +1,14 @@
-# PDF Digital 1.102.0 für Windows
+# PDF Digital 1.103.0 für Windows
 
 **Alles finden und bearbeiten**
+
+### Neu in 1.103.0 – Lokale Textvorschläge und PDF-Werkzeuge
+
+Die lokale Textkorrektur erkennt die Dokumentsprache besser und prüft Änderungen an Beträgen, Verneinungen und Bedingungen strenger. Bitte Vorschläge weiterhin mit dem Original vergleichen.
+
+Im Fenster „Textvorschläge mit lokaler KI“ kannst du zwischen Qwen2.5-1.5B und Qwen3.5-4B wählen. Das größere Modell wird erst nach Bestätigung von Hugging Face geladen (2,74 GB). Die Textverarbeitung bleibt lokal. Das bisherige Modell bleibt erhalten. Der USB-Transfer für KI unterstützt weiterhin nur Qwen2.5.
+
+Außerdem kannst du PDF-Kopien auf eine Wunschgröße verkleinern, sichtbare Bilder exportieren und Dokumente gezielt bereinigen.
 
 ### Neu in 1.102.0 – Dokumenthilfe
 

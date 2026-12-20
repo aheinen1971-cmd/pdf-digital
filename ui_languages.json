@@ -1564,7 +1564,8 @@
     "Alle auswählen": "Select all",
     "Leere Seite entfernen": "Remove blank page",
     "Weiße Ränder kürzen": "Trim white margins",
-    "Mindestens eine Seite behalten.": "Keep at least one page."
+    "Mindestens eine Seite behalten.": "Keep at least one page.",
+    "KI · Modell herunterladen": "Download model"
   },
   "fr": {
     "Offene PDFs: {0}. Mit ungespeicherten Änderungen: {1}. Sitzung wiederherstellen?": "PDF ouverts : {0}. Avec des modifications non enregistrées : {1}. Restaurer la session ?",
@@ -3131,7 +3132,8 @@
     "Alle auswählen": "Tout sélectionner",
     "Leere Seite entfernen": "Supprimer la page vierge",
     "Weiße Ränder kürzen": "Réduire les marges blanches",
-    "Mindestens eine Seite behalten.": "Conservez au moins une page."
+    "Mindestens eine Seite behalten.": "Conservez au moins une page.",
+    "KI · Modell herunterladen": "Télécharger le modèle"
   },
   "es-ES": {
     "Offene PDFs: {0}. Mit ungespeicherten Änderungen: {1}. Sitzung wiederherstellen?": "PDF abiertos: {0}. Con cambios sin guardar: {1}. ¿Restaurar la sesión?",
@@ -4698,7 +4700,8 @@
     "Alle auswählen": "Seleccionar todo",
     "Leere Seite entfernen": "Eliminar página en blanco",
     "Weiße Ränder kürzen": "Recortar márgenes blancos",
-    "Mindestens eine Seite behalten.": "Conserva al menos una página."
+    "Mindestens eine Seite behalten.": "Conserva al menos una página.",
+    "KI · Modell herunterladen": "Descargar modelo"
   },
   "nl": {
     "Offene PDFs: {0}. Mit ungespeicherten Änderungen: {1}. Sitzung wiederherstellen?": "Geopende pdf’s: {0}. Met niet-opgeslagen wijzigingen: {1}. Sessie herstellen?",
@@ -6265,7 +6268,8 @@
     "Alle auswählen": "Alles selecteren",
     "Leere Seite entfernen": "Lege pagina verwijderen",
     "Weiße Ränder kürzen": "Witte marges bijsnijden",
-    "Mindestens eine Seite behalten.": "Behoud ten minste één pagina."
+    "Mindestens eine Seite behalten.": "Behoud ten minste één pagina.",
+    "KI · Modell herunterladen": "Model downloaden"
   },
   "it": {
     "Offene PDFs: {0}. Mit ungespeicherten Änderungen: {1}. Sitzung wiederherstellen?": "PDF aperti: {0}. Con modifiche non salvate: {1}. Ripristinare la sessione?",
@@ -7832,7 +7836,8 @@
     "Alle auswählen": "Seleziona tutto",
     "Leere Seite entfernen": "Elimina pagina vuota",
     "Weiße Ränder kürzen": "Ritaglia margini bianchi",
-    "Mindestens eine Seite behalten.": "Mantieni almeno una pagina."
+    "Mindestens eine Seite behalten.": "Mantieni almeno una pagina.",
+    "KI · Modell herunterladen": "Scarica modello"
   },
   "pt-PT": {
     "Offene PDFs: {0}. Mit ungespeicherten Änderungen: {1}. Sitzung wiederherstellen?": "PDF abertos: {0}. Com alterações por guardar: {1}. Restaurar a sessão?",
@@ -9399,7 +9404,8 @@
     "Alle auswählen": "Selecionar tudo",
     "Leere Seite entfernen": "Remover página em branco",
     "Weiße Ränder kürzen": "Recortar margens brancas",
-    "Mindestens eine Seite behalten.": "Mantenha pelo menos uma página."
+    "Mindestens eine Seite behalten.": "Mantenha pelo menos uma página.",
+    "KI · Modell herunterladen": "Transferir modelo"
   },
   "pl": {
     "Offene PDFs: {0}. Mit ungespeicherten Änderungen: {1}. Sitzung wiederherstellen?": "Otwarte pliki PDF: {0}. Z niezapisanymi zmianami: {1}. Przywrócić sesję?",
@@ -10966,7 +10972,8 @@
     "Alle auswählen": "Zaznacz wszystko",
     "Leere Seite entfernen": "Usuń pustą stronę",
     "Weiße Ränder kürzen": "Przytnij białe marginesy",
-    "Mindestens eine Seite behalten.": "Zachowaj co najmniej jedną stronę."
+    "Mindestens eine Seite behalten.": "Zachowaj co najmniej jedną stronę.",
+    "KI · Modell herunterladen": "Pobierz model"
   },
   "cs": {
     "Offene PDFs: {0}. Mit ungespeicherten Änderungen: {1}. Sitzung wiederherstellen?": "Otevřené soubory PDF: {0}. S neuloženými změnami: {1}. Obnovit relaci?",
@@ -12533,7 +12540,8 @@
     "Alle auswählen": "Vybrat vše",
     "Leere Seite entfernen": "Odstranit prázdnou stránku",
     "Weiße Ränder kürzen": "Oříznout bílé okraje",
-    "Mindestens eine Seite behalten.": "Ponechte alespoň jednu stránku."
+    "Mindestens eine Seite behalten.": "Ponechte alespoň jednu stránku.",
+    "KI · Modell herunterladen": "Stáhnout model"
   },
   "da": {
     "Offene PDFs: {0}. Mit ungespeicherten Änderungen: {1}. Sitzung wiederherstellen?": "Åbne PDF-filer: {0}. Med ændringer, der ikke er gemt: {1}. Gendan sessionen?",
@@ -14100,7 +14108,8 @@
     "Alle auswählen": "Vælg alle",
     "Leere Seite entfernen": "Fjern tom side",
     "Weiße Ränder kürzen": "Beskær hvide margener",
-    "Mindestens eine Seite behalten.": "Behold mindst én side."
+    "Mindestens eine Seite behalten.": "Behold mindst én side.",
+    "KI · Modell herunterladen": "Hent model"
   },
   "sv-SE": {
     "Offene PDFs: {0}. Mit ungespeicherten Änderungen: {1}. Sitzung wiederherstellen?": "Öppna PDF-filer: {0}. Med osparade ändringar: {1}. Återställ sessionen?",
@@ -15667,7 +15676,8 @@
     "Alle auswählen": "Markera alla",
     "Leere Seite entfernen": "Ta bort tom sida",
     "Weiße Ränder kürzen": "Beskär vita marginaler",
-    "Mindestens eine Seite behalten.": "Behåll minst en sida."
+    "Mindestens eine Seite behalten.": "Behåll minst en sida.",
+    "KI · Modell herunterladen": "Hämta modell"
   },
   "nb-NO": {
     "Offene PDFs: {0}. Mit ungespeicherten Änderungen: {1}. Sitzung wiederherstellen?": "Åpne PDF-filer: {0}. Med ulagrede endringer: {1}. Gjenopprette økten?",
@@ -17234,7 +17244,8 @@
     "Alle auswählen": "Velg alle",
     "Leere Seite entfernen": "Fjern tom side",
     "Weiße Ränder kürzen": "Beskjær hvite marger",
-    "Mindestens eine Seite behalten.": "Behold minst én side."
+    "Mindestens eine Seite behalten.": "Behold minst én side.",
+    "KI · Modell herunterladen": "Last ned modell"
   },
   "fi": {
     "Offene PDFs: {0}. Mit ungespeicherten Änderungen: {1}. Sitzung wiederherstellen?": "Avoimia PDF-tiedostoja: {0}. Tallentamattomia muutoksia sisältäviä: {1}. Palautetaanko istunto?",
@@ -18801,7 +18812,8 @@
     "Alle auswählen": "Valitse kaikki",
     "Leere Seite entfernen": "Poista tyhjä sivu",
     "Weiße Ränder kürzen": "Rajaa valkoisia reunuksia",
-    "Mindestens eine Seite behalten.": "Säilytä vähintään yksi sivu."
+    "Mindestens eine Seite behalten.": "Säilytä vähintään yksi sivu.",
+    "KI · Modell herunterladen": "Lataa malli"
   },
   "tr": {
     "Offene PDFs: {0}. Mit ungespeicherten Änderungen: {1}. Sitzung wiederherstellen?": "Açık PDF sayısı: {0}. Kaydedilmemiş değişiklik içeren: {1}. Oturum geri yüklensin mi?",
@@ -20368,7 +20380,8 @@
     "Alle auswählen": "Tümünü seç",
     "Leere Seite entfernen": "Boş sayfayı kaldır",
     "Weiße Ränder kürzen": "Beyaz kenarları kırp",
-    "Mindestens eine Seite behalten.": "En az bir sayfa bırakın."
+    "Mindestens eine Seite behalten.": "En az bir sayfa bırakın.",
+    "KI · Modell herunterladen": "Modeli indir"
   },
   "uk": {
     "Offene PDFs: {0}. Mit ungespeicherten Änderungen: {1}. Sitzung wiederherstellen?": "Відкриті PDF: {0}. З незбереженими змінами: {1}. Відновити сеанс?",
@@ -21935,7 +21948,8 @@
     "Alle auswählen": "Вибрати все",
     "Leere Seite entfernen": "Видалити порожню сторінку",
     "Weiße Ränder kürzen": "Обрізати білі поля",
-    "Mindestens eine Seite behalten.": "Залиште принаймні одну сторінку."
+    "Mindestens eine Seite behalten.": "Залиште принаймні одну сторінку.",
+    "KI · Modell herunterladen": "Завантажити модель"
   },
   "el": {
     "Offene PDFs: {0}. Mit ungespeicherten Änderungen: {1}. Sitzung wiederherstellen?": "Ανοιχτά PDF: {0}. Με μη αποθηκευμένες αλλαγές: {1}. Επαναφορά συνεδρίας;",
@@ -23502,7 +23516,8 @@
     "Alle auswählen": "Επιλογή όλων",
     "Leere Seite entfernen": "Αφαίρεση κενής σελίδας",
     "Weiße Ränder kürzen": "Περικοπή λευκών περιθωρίων",
-    "Mindestens eine Seite behalten.": "Διατηρήστε τουλάχιστον μία σελίδα."
+    "Mindestens eine Seite behalten.": "Διατηρήστε τουλάχιστον μία σελίδα.",
+    "KI · Modell herunterladen": "Λήψη μοντέλου"
   },
   "ja": {
     "Offene PDFs: {0}. Mit ungespeicherten Änderungen: {1}. Sitzung wiederherstellen?": "開いていた PDF：{0} 件。未保存の変更がある PDF：{1} 件。セッションを復元しますか？",
@@ -25069,7 +25084,8 @@
     "Alle auswählen": "すべて選択",
     "Leere Seite entfernen": "空白ページを削除",
     "Weiße Ränder kürzen": "白い余白を切り取る",
-    "Mindestens eine Seite behalten.": "少なくとも1ページは残してください。"
+    "Mindestens eine Seite behalten.": "少なくとも1ページは残してください。",
+    "KI · Modell herunterladen": "モデルをダウンロード"
   },
   "ko": {
     "Offene PDFs: {0}. Mit ungespeicherten Änderungen: {1}. Sitzung wiederherstellen?": "열린 PDF: {0}개. 저장하지 않은 변경 사항이 있는 PDF: {1}개. 세션을 복원할까요?",
@@ -26636,7 +26652,8 @@
     "Alle auswählen": "모두 선택",
     "Leere Seite entfernen": "빈 페이지 삭제",
     "Weiße Ränder kürzen": "흰 여백 자르기",
-    "Mindestens eine Seite behalten.": "한 페이지 이상 남겨 주세요."
+    "Mindestens eine Seite behalten.": "한 페이지 이상 남겨 주세요.",
+    "KI · Modell herunterladen": "모델 다운로드"
   },
   "ar": {
     "Offene PDFs: {0}. Mit ungespeicherten Änderungen: {1}. Sitzung wiederherstellen?": "ملفات PDF المفتوحة: {0}. الملفات التي تحتوي على تغييرات غير محفوظة: {1}. هل تريد استعادة الجلسة؟",
@@ -28203,7 +28220,8 @@
     "Alle auswählen": "تحديد الكل",
     "Leere Seite entfernen": "إزالة الصفحة الفارغة",
     "Weiße Ränder kürzen": "قص الهوامش البيضاء",
-    "Mindestens eine Seite behalten.": "احتفظ بصفحة واحدة على الأقل."
+    "Mindestens eine Seite behalten.": "احتفظ بصفحة واحدة على الأقل.",
+    "KI · Modell herunterladen": "تنزيل النموذج"
   },
   "he": {
     "Offene PDFs: {0}. Mit ungespeicherten Änderungen: {1}. Sitzung wiederherstellen?": "קובצי PDF פתוחים: {0}. עם שינויים שלא נשמרו: {1}. לשחזר את ההפעלה?",
@@ -29770,6 +29788,7 @@
     "Alle auswählen": "בחירת הכול",
     "Leere Seite entfernen": "הסרת עמוד ריק",
     "Weiße Ränder kürzen": "חיתוך שוליים לבנים",
-    "Mindestens eine Seite behalten.": "יש להשאיר לפחות עמוד אחד."
+    "Mindestens eine Seite behalten.": "יש להשאיר לפחות עמוד אחד.",
+    "KI · Modell herunterladen": "הורדת המודל"
   }
 }

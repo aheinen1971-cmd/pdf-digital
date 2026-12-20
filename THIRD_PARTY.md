@@ -16,6 +16,7 @@ ihren jeweiligen Lizenzen.
 | PyMuPDF 1.26.7 / MuPDF | AGPL v3 für diese Nutzung. [PyMuPDF-Quellpaket](https://pypi.org/project/PyMuPDF/1.26.7/#files) · [MuPDF-Quellcode](https://mupdf.com/releases/) · [Lizenz](https://pymupdf.readthedocs.io/en/latest/about.html#license-and-copyright) |
 | Tesseract-Sprachdaten | Apache-2.0. [Quellrepository und Lizenz am festgelegten Stand](https://github.com/tesseract-ocr/tessdata_fast/tree/87416418657359cb625c412a48b6e1d6d41c29bd) |
 | llama.cpp b12189 und dessen Laufzeit | MIT und Drittanbieterhinweise. [Release](https://github.com/ggml-org/llama.cpp/releases/tag/b12189) · [Quellcode und Hinweise](https://github.com/ggml-org/llama.cpp/tree/b12189) |
+| Qwen3.5-4B Q4_K_M | Apache-2.0. Optionaler separater Download. [Modell und Lizenz](https://huggingface.co/unsloth/Qwen3.5-4B-GGUF/tree/e87f176479d0855a907a41277aca2f8ee7a09523) |
 | Qwen2.5-1.5B-Instruct-GGUF | Apache-2.0. Die App lädt das Modell erst nach Bestätigung separat. [Modell und Lizenz](https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct-GGUF/tree/91cad51170dc346986eccefdc2dd33a9da36ead9) |
 
 Die Originalpakete können weitere Komponenten wie Microsoft Visual C++,
