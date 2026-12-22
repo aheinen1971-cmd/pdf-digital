@@ -1,4 +1,16 @@
-# PDF Digital 1.108.0 für Windows
+# PDF Digital 1.109.0 für Windows
+
+## Neu in 1.109.0 – Rechnungen prüfen und Versandkopien vorbereiten
+
+1. Der KI-Assistent weist bei erkannten Rechnungen auf nicht gefundene Angaben und abweichende Gesamtbeträge hin. Das lokale Modell kann die Hinweise erklären.
+2. Im Versandcheck lassen sich mögliche persönliche Daten in der Textebene finden. Nur ausgewählte Stellen werden in einer separaten Kopie geschwärzt. Bilder, Formulare und Anlagen bitte zusätzlich prüfen.
+3. Der bearbeitbare Dateinamenvorschlag berücksichtigt eindeutig beschriftete Rechnungsnummern und das Rechnungsdatum.
+
+Drei neue Funktionen im KI-Assistenten
+
+1. Mehrere PDFs offline durchsuchen und Fundstellen direkt öffnen. Die KI nutzt die ersten zehn Textauszüge. Ausgewählte Beträge lassen sich je Währung addieren. Rechnungen sind keine Zahlungsnachweise.
+2. PDF-Kopien nach Vorschlägen in Unterordner sortieren. Die Originale bleiben erhalten.
+3. Leere Formularfelder mit einer persönlichen Vorlage ausfüllen. Die Vorlage lässt sich freiwillig geschützt im eigenen Windows-Konto speichern.
 
 ## Neu in 1.108.0 – drei lokale Werkzeuge im KI-Assistenten
 
