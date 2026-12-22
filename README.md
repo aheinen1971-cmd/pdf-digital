@@ -6,12 +6,6 @@
 2. Im Versandcheck lassen sich mögliche persönliche Daten in der Textebene finden. Nur ausgewählte Stellen werden in einer separaten Kopie geschwärzt. Bilder, Formulare und Anlagen bitte zusätzlich prüfen.
 3. Der bearbeitbare Dateinamenvorschlag berücksichtigt eindeutig beschriftete Rechnungsnummern und das Rechnungsdatum.
 
-Drei neue Funktionen im KI-Assistenten
-
-1. Mehrere PDFs offline durchsuchen und Fundstellen direkt öffnen. Die KI nutzt die ersten zehn Textauszüge. Ausgewählte Beträge lassen sich je Währung addieren. Rechnungen sind keine Zahlungsnachweise.
-2. PDF-Kopien nach Vorschlägen in Unterordner sortieren. Die Originale bleiben erhalten.
-3. Leere Formularfelder mit einer persönlichen Vorlage ausfüllen. Die Vorlage lässt sich freiwillig geschützt im eigenen Windows-Konto speichern.
-
 ## Neu in 1.108.0 – drei lokale Werkzeuge im KI-Assistenten
 
 - **Mehrere PDFs durchsuchen** durchsucht auswählbaren Text der gewählten Dateien. Bei Bildscans zuerst die Texterkennung ausführen. Die Liste enthält bis zu drei Fundstellen pro Datei. Die lokale KI erhält die ersten zehn Ausschnitte mit je maximal 480 Zeichen. Quellenverweise beziehen sich auf die Zeilennummern. Zum Prüfen eine Zeile doppelt anklicken. Die Antwort kann Fehler enthalten. Nur selbst markierte Beträge werden je Währung summiert, höchstens einer pro Datei. Rechnungen belegen keine Zahlung.

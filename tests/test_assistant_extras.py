@@ -90,8 +90,10 @@ with TemporaryDirectory() as tmp:
                     check.click()
                     wait(check.isEnabled)
                     items=find(QListWidget,"reviewFindings")
-                    assert items.count()==5,items.count()
-                    assert all("@" not in items.item(i).text() for i in range(5))
+                    assert items.count()==8,items.count()
+                    assert all("@" not in items.item(i).text() for i in range(8))
+                    for i,key in enumerate(("Rechnungsnummer","Rechnungsdatum","Gesamtbetrag"),5):
+                        assert items.item(i).text().endswith(w.ui("Angabe nicht gefunden")+" · "+w.ui(key))
                     items.itemClicked.emit(items.item(4))
                 else:
                     tabs.setCurrentIndex(2)
