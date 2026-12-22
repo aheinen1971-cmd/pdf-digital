@@ -1621,7 +1621,11 @@
     "Straße und Hausnummer": "Street and house number",
     "Ort": "City",
     "Telefon": "Phone",
-    "E-Mail": "Email"
+    "E-Mail": "Email",
+    "Angabe nicht gefunden": "Information not found",
+    "Unterschiedliche Gesamtbeträge": "Different totals",
+    "Persönliche Daten im Text suchen": "Find personal data in text",
+    "Metadaten": "Metadata"
   },
   "fr": {
     "Offene PDFs: {0}. Mit ungespeicherten Änderungen: {1}. Sitzung wiederherstellen?": "PDF ouverts : {0}. Avec des modifications non enregistrées : {1}. Restaurer la session ?",
@@ -3245,7 +3249,11 @@
     "Straße und Hausnummer": "Rue et numéro",
     "Ort": "Ville",
     "Telefon": "Téléphone",
-    "E-Mail": "Courriel"
+    "E-Mail": "Courriel",
+    "Angabe nicht gefunden": "Information introuvable",
+    "Unterschiedliche Gesamtbeträge": "Totaux différents",
+    "Persönliche Daten im Text suchen": "Rechercher des données personnelles dans le texte",
+    "Metadaten": "Métadonnées"
   },
   "es-ES": {
     "Offene PDFs: {0}. Mit ungespeicherten Änderungen: {1}. Sitzung wiederherstellen?": "PDF abiertos: {0}. Con cambios sin guardar: {1}. ¿Restaurar la sesión?",
@@ -4869,7 +4877,11 @@
     "Straße und Hausnummer": "Calle y número",
     "Ort": "Ciudad",
     "Telefon": "Teléfono",
-    "E-Mail": "Correo electrónico"
+    "E-Mail": "Correo electrónico",
+    "Angabe nicht gefunden": "Dato no encontrado",
+    "Unterschiedliche Gesamtbeträge": "Totales diferentes",
+    "Persönliche Daten im Text suchen": "Buscar datos personales en el texto",
+    "Metadaten": "Metadatos"
   },
   "nl": {
     "Offene PDFs: {0}. Mit ungespeicherten Änderungen: {1}. Sitzung wiederherstellen?": "Geopende pdf’s: {0}. Met niet-opgeslagen wijzigingen: {1}. Sessie herstellen?",
@@ -6493,7 +6505,11 @@
     "Straße und Hausnummer": "Straat en huisnummer",
     "Ort": "Woonplaats",
     "Telefon": "Telefoon",
-    "E-Mail": "E-mail"
+    "E-Mail": "E-mail",
+    "Angabe nicht gefunden": "Gegeven niet gevonden",
+    "Unterschiedliche Gesamtbeträge": "Verschillende totaalbedragen",
+    "Persönliche Daten im Text suchen": "Persoonsgegevens in tekst zoeken",
+    "Metadaten": "Metadata"
   },
   "it": {
     "Offene PDFs: {0}. Mit ungespeicherten Änderungen: {1}. Sitzung wiederherstellen?": "PDF aperti: {0}. Con modifiche non salvate: {1}. Ripristinare la sessione?",
@@ -8117,7 +8133,11 @@
     "Straße und Hausnummer": "Via e numero civico",
     "Ort": "Città",
     "Telefon": "Telefono",
-    "E-Mail": "Email"
+    "E-Mail": "Email",
+    "Angabe nicht gefunden": "Dato non trovato",
+    "Unterschiedliche Gesamtbeträge": "Totali diversi",
+    "Persönliche Daten im Text suchen": "Cerca dati personali nel testo",
+    "Metadaten": "Metadati"
   },
   "pt-PT": {
     "Offene PDFs: {0}. Mit ungespeicherten Änderungen: {1}. Sitzung wiederherstellen?": "PDF abertos: {0}. Com alterações por guardar: {1}. Restaurar a sessão?",
@@ -9741,7 +9761,11 @@
     "Straße und Hausnummer": "Rua e número",
     "Ort": "Localidade",
     "Telefon": "Telefone",
-    "E-Mail": "E-mail"
+    "E-Mail": "E-mail",
+    "Angabe nicht gefunden": "Dado não encontrado",
+    "Unterschiedliche Gesamtbeträge": "Totais diferentes",
+    "Persönliche Daten im Text suchen": "Procurar dados pessoais no texto",
+    "Metadaten": "Metadados"
   },
   "pl": {
     "Offene PDFs: {0}. Mit ungespeicherten Änderungen: {1}. Sitzung wiederherstellen?": "Otwarte pliki PDF: {0}. Z niezapisanymi zmianami: {1}. Przywrócić sesję?",
@@ -11365,7 +11389,11 @@
     "Straße und Hausnummer": "Ulica i numer domu",
     "Ort": "Miejscowość",
     "Telefon": "Telefon",
-    "E-Mail": "E-mail"
+    "E-Mail": "E-mail",
+    "Angabe nicht gefunden": "Nie znaleziono informacji",
+    "Unterschiedliche Gesamtbeträge": "Różne kwoty łączne",
+    "Persönliche Daten im Text suchen": "Znajdź dane osobowe w tekście",
+    "Metadaten": "Metadane"
   },
   "cs": {
     "Offene PDFs: {0}. Mit ungespeicherten Änderungen: {1}. Sitzung wiederherstellen?": "Otevřené soubory PDF: {0}. S neuloženými změnami: {1}. Obnovit relaci?",
@@ -12989,7 +13017,11 @@
     "Straße und Hausnummer": "Ulice a číslo domu",
     "Ort": "Obec",
     "Telefon": "Telefon",
-    "E-Mail": "E-mail"
+    "E-Mail": "E-mail",
+    "Angabe nicht gefunden": "Údaj nenalezen",
+    "Unterschiedliche Gesamtbeträge": "Rozdílné celkové částky",
+    "Persönliche Daten im Text suchen": "Vyhledat osobní údaje v textu",
+    "Metadaten": "Metadata"
   },
   "da": {
     "Offene PDFs: {0}. Mit ungespeicherten Änderungen: {1}. Sitzung wiederherstellen?": "Åbne PDF-filer: {0}. Med ændringer, der ikke er gemt: {1}. Gendan sessionen?",
@@ -14613,7 +14645,11 @@
     "Straße und Hausnummer": "Gade og husnummer",
     "Ort": "By",
     "Telefon": "Telefon",
-    "E-Mail": "E-mail"
+    "E-Mail": "E-mail",
+    "Angabe nicht gefunden": "Oplysning ikke fundet",
+    "Unterschiedliche Gesamtbeträge": "Forskellige totalbeløb",
+    "Persönliche Daten im Text suchen": "Find personoplysninger i teksten",
+    "Metadaten": "Metadata"
   },
   "sv-SE": {
     "Offene PDFs: {0}. Mit ungespeicherten Änderungen: {1}. Sitzung wiederherstellen?": "Öppna PDF-filer: {0}. Med osparade ändringar: {1}. Återställ sessionen?",
@@ -16237,7 +16273,11 @@
     "Straße und Hausnummer": "Gata och husnummer",
     "Ort": "Ort",
     "Telefon": "Telefon",
-    "E-Mail": "E-post"
+    "E-Mail": "E-post",
+    "Angabe nicht gefunden": "Uppgift saknas",
+    "Unterschiedliche Gesamtbeträge": "Olika totalbelopp",
+    "Persönliche Daten im Text suchen": "Hitta personuppgifter i texten",
+    "Metadaten": "Metadata"
   },
   "nb-NO": {
     "Offene PDFs: {0}. Mit ungespeicherten Änderungen: {1}. Sitzung wiederherstellen?": "Åpne PDF-filer: {0}. Med ulagrede endringer: {1}. Gjenopprette økten?",
@@ -17861,7 +17901,11 @@
     "Straße und Hausnummer": "Gate og husnummer",
     "Ort": "Sted",
     "Telefon": "Telefon",
-    "E-Mail": "E-post"
+    "E-Mail": "E-post",
+    "Angabe nicht gefunden": "Fant ikke opplysningen",
+    "Unterschiedliche Gesamtbeträge": "Ulike totalbeløp",
+    "Persönliche Daten im Text suchen": "Finn personopplysninger i teksten",
+    "Metadaten": "Metadata"
   },
   "fi": {
     "Offene PDFs: {0}. Mit ungespeicherten Änderungen: {1}. Sitzung wiederherstellen?": "Avoimia PDF-tiedostoja: {0}. Tallentamattomia muutoksia sisältäviä: {1}. Palautetaanko istunto?",
@@ -19485,7 +19529,11 @@
     "Straße und Hausnummer": "Katu ja talon numero",
     "Ort": "Paikkakunta",
     "Telefon": "Puhelin",
-    "E-Mail": "Sähköposti"
+    "E-Mail": "Sähköposti",
+    "Angabe nicht gefunden": "Tietoa ei löytynyt",
+    "Unterschiedliche Gesamtbeträge": "Eri loppusummat",
+    "Persönliche Daten im Text suchen": "Etsi henkilötietoja tekstistä",
+    "Metadaten": "Metatiedot"
   },
   "tr": {
     "Offene PDFs: {0}. Mit ungespeicherten Änderungen: {1}. Sitzung wiederherstellen?": "Açık PDF sayısı: {0}. Kaydedilmemiş değişiklik içeren: {1}. Oturum geri yüklensin mi?",
@@ -21109,7 +21157,11 @@
     "Straße und Hausnummer": "Sokak ve kapı numarası",
     "Ort": "Şehir",
     "Telefon": "Telefon",
-    "E-Mail": "E-posta"
+    "E-Mail": "E-posta",
+    "Angabe nicht gefunden": "Bilgi bulunamadı",
+    "Unterschiedliche Gesamtbeträge": "Farklı toplam tutarlar",
+    "Persönliche Daten im Text suchen": "Metinde kişisel verileri ara",
+    "Metadaten": "Üst veriler"
   },
   "uk": {
     "Offene PDFs: {0}. Mit ungespeicherten Änderungen: {1}. Sitzung wiederherstellen?": "Відкриті PDF: {0}. З незбереженими змінами: {1}. Відновити сеанс?",
@@ -22733,7 +22785,11 @@
     "Straße und Hausnummer": "Вулиця й номер будинку",
     "Ort": "Місто",
     "Telefon": "Телефон",
-    "E-Mail": "Електронна пошта"
+    "E-Mail": "Електронна пошта",
+    "Angabe nicht gefunden": "Дані не знайдено",
+    "Unterschiedliche Gesamtbeträge": "Різні підсумкові суми",
+    "Persönliche Daten im Text suchen": "Знайти особисті дані в тексті",
+    "Metadaten": "Метадані"
   },
   "el": {
     "Offene PDFs: {0}. Mit ungespeicherten Änderungen: {1}. Sitzung wiederherstellen?": "Ανοιχτά PDF: {0}. Με μη αποθηκευμένες αλλαγές: {1}. Επαναφορά συνεδρίας;",
@@ -24357,7 +24413,11 @@
     "Straße und Hausnummer": "Οδός και αριθμός",
     "Ort": "Πόλη",
     "Telefon": "Τηλέφωνο",
-    "E-Mail": "Email"
+    "E-Mail": "Email",
+    "Angabe nicht gefunden": "Δεν βρέθηκε στοιχείο",
+    "Unterschiedliche Gesamtbeträge": "Διαφορετικά σύνολα",
+    "Persönliche Daten im Text suchen": "Εύρεση προσωπικών δεδομένων στο κείμενο",
+    "Metadaten": "Μεταδεδομένα"
   },
   "ja": {
     "Offene PDFs: {0}. Mit ungespeicherten Änderungen: {1}. Sitzung wiederherstellen?": "開いていた PDF：{0} 件。未保存の変更がある PDF：{1} 件。セッションを復元しますか？",
@@ -25981,7 +26041,11 @@
     "Straße und Hausnummer": "町名・番地",
     "Ort": "市区町村",
     "Telefon": "電話番号",
-    "E-Mail": "メール"
+    "E-Mail": "メール",
+    "Angabe nicht gefunden": "項目が見つかりません",
+    "Unterschiedliche Gesamtbeträge": "合計金額が異なります",
+    "Persönliche Daten im Text suchen": "テキスト内の個人情報を検索",
+    "Metadaten": "メタデータ"
   },
   "ko": {
     "Offene PDFs: {0}. Mit ungespeicherten Änderungen: {1}. Sitzung wiederherstellen?": "열린 PDF: {0}개. 저장하지 않은 변경 사항이 있는 PDF: {1}개. 세션을 복원할까요?",
@@ -27605,7 +27669,11 @@
     "Straße und Hausnummer": "도로명 및 건물 번호",
     "Ort": "도시",
     "Telefon": "전화번호",
-    "E-Mail": "이메일"
+    "E-Mail": "이메일",
+    "Angabe nicht gefunden": "정보를 찾을 수 없음",
+    "Unterschiedliche Gesamtbeträge": "합계 불일치",
+    "Persönliche Daten im Text suchen": "텍스트에서 개인 정보 찾기",
+    "Metadaten": "메타데이터"
   },
   "ar": {
     "Offene PDFs: {0}. Mit ungespeicherten Änderungen: {1}. Sitzung wiederherstellen?": "ملفات PDF المفتوحة: {0}. الملفات التي تحتوي على تغييرات غير محفوظة: {1}. هل تريد استعادة الجلسة؟",
@@ -29229,7 +29297,11 @@
     "Straße und Hausnummer": "الشارع ورقم المنزل",
     "Ort": "المدينة",
     "Telefon": "الهاتف",
-    "E-Mail": "البريد الإلكتروني"
+    "E-Mail": "البريد الإلكتروني",
+    "Angabe nicht gefunden": "لم يتم العثور على المعلومة",
+    "Unterschiedliche Gesamtbeträge": "المبالغ الإجمالية مختلفة",
+    "Persönliche Daten im Text suchen": "البحث عن بيانات شخصية في النص",
+    "Metadaten": "البيانات الوصفية"
   },
   "he": {
     "Offene PDFs: {0}. Mit ungespeicherten Änderungen: {1}. Sitzung wiederherstellen?": "קובצי PDF פתוחים: {0}. עם שינויים שלא נשמרו: {1}. לשחזר את ההפעלה?",
@@ -30853,6 +30925,10 @@
     "Straße und Hausnummer": "רחוב ומספר בית",
     "Ort": "יישוב",
     "Telefon": "טלפון",
-    "E-Mail": "דוא״ל"
+    "E-Mail": "דוא״ל",
+    "Angabe nicht gefunden": "המידע לא נמצא",
+    "Unterschiedliche Gesamtbeträge": "סכומים כוללים שונים",
+    "Persönliche Daten im Text suchen": "חיפוש מידע אישי בטקסט",
+    "Metadaten": "מטא־נתונים"
   }
 }

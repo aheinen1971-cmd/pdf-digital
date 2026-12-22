@@ -5425,7 +5425,7 @@ class Window(QMainWindow):
         split.setStretchFactor(1, 2)
         layout.addWidget(split, 1)
         for index, rect, label in candidates:
-            item = QListWidgetItem(f"{self.ui('Seite')} {index + 1} · {label}")
+            item = QListWidgetItem(f"{self.ui('PDF-Seite')} {index + 1} · {label}")
             item.setCheckState(Qt.CheckState.Unchecked)
             rows.addItem(item)
         checkboxes = []
@@ -9605,6 +9605,22 @@ class Window(QMainWindow):
         findings.setObjectName("reviewFindings")
         review_layout.addWidget(review_hint)
         review_layout.addWidget(review_start)
+        privacy = QPushButton(ui("Persönliche Daten im Text suchen"))
+        privacy.setObjectName("assistantPrivateText")
+        def private_copy():
+            if self.current is session:
+                dialog.done(6)
+        privacy.clicked.connect(private_copy)
+        review_ai = QPushButton(ui("KI-Assistent") + " · " + ui("Versandcheck"))
+        review_ai.setObjectName("assistantReviewExplain")
+        review_ai.hide()
+        review_text = QLabel()
+        review_text.setWordWrap(True)
+        review_text.setTextFormat(Qt.TextFormat.PlainText)
+        review_text.hide()
+        review_layout.addWidget(review_ai)
+        review_layout.addWidget(review_text)
+        review_layout.addWidget(privacy)
         review_layout.addWidget(findings)
         tabs.addTab(review_tab, ui("Versandcheck"))
         filing = QCheckBox()
@@ -9615,8 +9631,13 @@ class Window(QMainWindow):
         review_timer = QTimer(dialog)
         reviewed = 0
 
+        invoice_check = None
         def start_review():
-            nonlocal reviewed
+            nonlocal reviewed, invoice_check
+            from document_assistant import InvoiceReview
+            review_ai.hide()
+            review_text.hide()
+            invoice_check = InvoiceReview()
             findings.clear()
             reviewed = 0
             review_start.setEnabled(False)
@@ -9630,7 +9651,9 @@ class Window(QMainWindow):
                 dialog.reject()
                 return
             try:
-                issues = review_page(session.doc[reviewed])
+                page = session.doc[reviewed]
+                issues = review_page(page)
+                invoice_check.add(page.get_text(), reviewed+1)
             except Exception:
                 issues = ["Prüfung unvollständig"]
             reviewed += 1
@@ -9638,9 +9661,12 @@ class Window(QMainWindow):
             review_start.setText(f"{ui('Versandcheck')} · {reviewed}/{len(session.doc)}")
             if reviewed == len(session.doc):
                 review_timer.stop()
-                review_start.setEnabled(True)
+                review_start.setEnabled(not engine.active)
+                fill(findings, invoice_check.findings(ui))
                 if not findings.count():
                     findings.addItem(ui("Keine Hinweise gefunden."))
+                elif model_ready(model) and context:
+                    review_ai.show()
 
         review_start.clicked.connect(start_review)
         review_timer.timeout.connect(review_next)
@@ -9750,7 +9776,8 @@ class Window(QMainWindow):
                 if not create.isEnabled():
                     reply_state.setText(result.toPlainText())
                 fallback = suggested_pdf_name(session.doc, session.path.name)
-                name.setText(scan.filename(label, fallback))
+                from document_assistant import smarter_name
+                name.setText(smarter_name("\n".join(scan.header), label("Rechnung"), scan.filename(label, fallback)))
                 name.setReadOnly(False)
                 from document_assistant import folder_parts
                 parts = folder_parts(scan, ui)
@@ -9766,7 +9793,12 @@ class Window(QMainWindow):
 
         replying = False
 
+        explaining_review = False
+
         def busy(active):
+            review_ai.setEnabled(not active)
+            privacy.setEnabled(not active)
+            review_start.setEnabled(not active and not review_timer.isActive())
             explain.setEnabled(not active)
             create.setEnabled(not active)
             extra.setEnabled(not active)
@@ -9797,9 +9829,31 @@ class Window(QMainWindow):
             result.setPlainText(label("Offline-Analyse") + " …")
             engine.generate(context, "", max_tokens=180, assistant_language=self.ui_language)
 
+        def explain_review():
+            nonlocal explaining_review
+            if engine.active or self.current is not session or not findings.count():
+                return
+            # Only localized findings, never detected addresses or field values.
+            lines = dict.fromkeys(findings.item(i).text().partition("  ·  ")[2]
+                                  for i in range(findings.count()))
+            explaining_review = True
+            busy(True)
+            review_text.setText(label("Offline-Analyse") + " …")
+            review_text.show()
+            engine.generate("\n".join(lines)[:1800], "", max_tokens=180,
+                            assistant_language=self.ui_language)
+
+        review_ai.clicked.connect(explain_review)
+
         def finished(text, truncated):
-            nonlocal replying
+            nonlocal replying, explaining_review
             busy(False)
+            if explaining_review:
+                explaining_review = False
+                review_text.setText(ui("Keine verlässliche Erklärung. Bitte Original prüfen.")
+                                    if truncated or not explanation_ok(text, self.ui_language)
+                                    else text + " " + ui("Hinweise können fehlen. Bitte jede Seite prüfen."))
+                return
             if replying:
                 from document_assistant import reply_ok
                 replying = False
@@ -9837,7 +9891,9 @@ class Window(QMainWindow):
             dialog.deleteLater()
         if self.current is not session:
             return
-        if choice == 5:
+        if choice == 6:
+            self.dispatch_check(automatic=True)
+        elif choice == 5:
             self.ai_text(initial=4)
         elif choice == 2:
             self.ai_text()
@@ -10300,29 +10356,44 @@ class Window(QMainWindow):
         show_page(0)
         return dialog.exec() == QDialog.DialogCode.Accepted
 
-    def dispatch_check(self):
+    def dispatch_check(self, *, automatic=False):
         session = self.current
         if not session:
             return
         if session.doc.needs_pass:
             self.error(self.ui("Der Versandcheck benötigt eine PDF ohne Passwortschutz."))
             return
-        text, ok = QInputDialog.getMultiLineText(self, "Versandcheck", "Ein Suchbegriff pro Zeile. Leer lassen, um nur versteckte Inhalte zu entfernen.")
+        text, ok = ("", True) if automatic else QInputDialog.getMultiLineText(self, "Versandcheck", "Ein Suchbegriff pro Zeile. Leer lassen, um nur versteckte Inhalte zu entfernen.")
         if not ok:
             return
         terms = list(dict.fromkeys(line.strip() for line in text.splitlines() if line.strip()))
         try:
             with pdf.open(stream=session.doc.tobytes(), filetype="pdf") as copy:
-                candidates = list(redaction_candidates(copy, terms))
-                review = self.review_candidates("Versandcheck", copy, candidates,
-                                                f"{len(candidates)} Textbereiche gefunden. Markiere die Bereiche, die dauerhaft geschwärzt werden sollen.",
-                                                ("Dokumenteigenschaften und XML-Metadaten entfernen",
-                                                 "Eingebettete Dateien und Dateianhänge entfernen"))
+                from document_assistant import private_candidates
+                candidates = list(private_candidates(copy, self.ui("Mögliche persönliche Daten"))
+                                  if automatic else redaction_candidates(copy, terms))
+                if automatic and not candidates:
+                    QMessageBox.information(self, self.ui("Versandcheck"), self.ui("Keine Hinweise gefunden.") + " " + self.ui("Hinweise können fehlen. Bitte jede Seite prüfen."))
+                    return
+                options = ("Dokumenteigenschaften und XML-Metadaten entfernen",
+                           "Eingebettete Dateien und Dateianhänge entfernen")
+                description = f"{len(candidates)} Textbereiche gefunden. Markiere die Bereiche, die dauerhaft geschwärzt werden sollen."
+                if automatic:
+                    options = tuple(self.ui("Entfernen") + " · " + self.ui(k) for k in ("Metadaten", "Anlagen"))
+                    description = (self.ui("Schwärzen") + " · " + self.ui("Versandkopie") +
+                                   f" ({len(candidates)})\n" + self.ui("Hinweise können fehlen. Bitte jede Seite prüfen."))
+                review = self.review_candidates(self.ui("Versandcheck"), copy, candidates, description, options)
                 if not review or not (review[0] or any(review[1])):
                     return
-                target = self.output_path(" - geprüft", "Geprüfte Versandkopie speichern")
+                target = (self.output_path(" - " + self.ui("Versandkopie"), self.ui("Kopie speichern"))
+                          if automatic else self.output_path(" - geprüft", "Geprüfte Versandkopie speichern"))
                 if target is None:
                     return
+                if target.resolve() == session.path.resolve() or (target.exists() and session.path.exists() and target.samefile(session.path)):
+                    raise ValueError(self.ui("Bitte einen anderen Namen als den einer geöffneten PDF wählen."))
+                if automatic:
+                    terms = list(dict.fromkeys(value for i, rect, _ in review[0]
+                                               if (value := copy[i].get_textbox(rect).strip())))
                 by_page = {}
                 for index, rect, _ in review[0]:
                     by_page.setdefault(index, []).append(rect)
@@ -10348,7 +10419,7 @@ class Window(QMainWindow):
                                       "nicht durchsucht. Die Prüfung ersetzt die Sichtprüfung der Versandkopie nicht."))
             details = [f"{term}\n" + "\n".join(locations) for term, locations in findings.items()]
             if image_pages:
-                details.append("Seiten mit Bildern zur Sichtprüfung: " + ", ".join(image_pages))
+                details.append(self.ui("KI · Bitte prüfen") + " · " + self.ui("Seiten") + " · " + ", ".join(image_pages))
             if details:
                 report.setDetailedText("\n\n".join(details))
             report.exec()
@@ -12047,7 +12118,8 @@ class Window(QMainWindow):
                     sample, kind = document_hint(self.current.doc)
                     if kind and not (self.current.doc.metadata or {}).get("title", "").strip():
                         label = kind if self.ui_language == "de" else self.ui("KI · " + kind)
-                        value = dated_name(sample, label)
+                        from document_assistant import smarter_name
+                        value = smarter_name(sample, label, dated_name(sample, label))
                 except (OSError, ValueError, RuntimeError, KeyError):
                     pass
                 if value.casefold() == self.current.path.name.casefold():

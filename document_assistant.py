@@ -205,3 +205,75 @@ _GROUPS = {
                      "skatteverket", "skatteetaten", "verohallinto", "vergi dairesi", "податкова служба",
                      "εφορία", "税務署", "세무서", "مصلحة الضرائب", "רשות המסים"]
 }
+
+
+class InvoiceReview:
+    """Collect labels across pages without guessing values or sending any text."""
+    required = ("Rechnungsnummer", "Rechnungsdatum", "Gesamtbetrag")
+
+    def __init__(self):
+        from assistants import invoice_matcher
+        self.catalog = json.loads(Path(__file__).with_name("ui_languages.json").read_bytes())
+        self.match = invoice_matcher(self.catalog)
+        self.fields = set()
+        self.totals = {}
+        self.invoice = False
+        self.numbers = set()
+
+    def add(self, text, page):
+        if page <= 2 and document_type(text[:6000], self.catalog) == "Rechnung":
+            self.invoice = True
+        for key, line in self.match(text[:60000]):
+            if key == "Rechnungsnummer":
+                self.numbers.add(line.casefold())
+            self.fields.add(key)
+            if key != "Gesamtbetrag":
+                continue
+            # Only compare unambiguous amounts in the same currency.
+            hit = re.search(r"(?<![\d.,\-])(\d{1,12})[.,](\d{2})\s*(EUR|USD|GBP|€|£|\$)?\s*$", line, re.I)
+            if hit and not re.search(r"[\d\-−]", line[:hit.start()]):
+                currency = (hit[3] or "").upper()
+                currency = {"€":"EUR","£":"GBP"}.get(currency,currency)
+                self.totals.setdefault(currency, {})[(int(hit[1]), int(hit[2]))] = page
+
+    def findings(self, ui):
+        if not self.invoice or len(self.numbers) > 1:
+            return []
+        rows = [(1, ui("Angabe nicht gefunden") + " · " + ui(k))
+                for k in self.required if k not in self.fields]
+        for values in self.totals.values():
+            if len(values) > 1:
+                rows.extend((page, ui("Unterschiedliche Gesamtbeträge")) for page in sorted(set(values.values())))
+        return rows
+
+
+def private_candidates(doc, label):
+    """Offer text rectangles only. Do not copy detected data into labels."""
+    for page in doc:
+        seen = set()
+        text = page.get_text()
+        page_text = page.get_textpage()
+        for term in dict.fromkeys(m.group() for m in _PRIVATE.finditer(text)):
+            for rect in page.search_for(term, textpage=page_text):
+                if tuple(rect) not in seen:
+                    seen.add(tuple(rect))
+                    yield page.number, rect, label
+
+
+def smarter_name(sample, label, fallback):
+    """Use a unique, explicitly labelled invoice number, never bank or contact data."""
+    from assistants import invoice_matcher
+    catalog = json.loads(Path(__file__).with_name("ui_languages.json").read_bytes())
+    if document_type(sample, catalog) != "Rechnung":
+        return fallback
+    ids = set()
+    for key, line in invoice_matcher(catalog)(sample):
+        if key == "Rechnungsnummer":
+            token = re.search(r"(?:[:#\s])([\w][\w./-]{0,31})$", line)
+            if token and not _PRIVATE.search(token[1]) and any(c.isdigit() for c in token[1]):
+                ids.add(token[1])
+    if len(ids) != 1:
+        return fallback
+    number = ids.pop()
+    dates = [line for key, line in invoice_matcher(catalog)(sample) if key == "Rechnungsdatum"]
+    return safe_name(dated_name(dates[0] if len(dates)==1 else "", label+" – "+number)) or fallback
