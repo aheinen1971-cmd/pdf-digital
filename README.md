@@ -1,4 +1,14 @@
-# PDF Digital 1.110.0 für Windows
+# PDF Digital 1.111.0 für Windows
+
+## Neu in 1.111.0 – Genauere Offline-KI
+
+Die Textkorrektur mit Qwen3.8-27B schützt Zahlen, Bedingungen und Verneinungen und prüft Vorschläge für getrennte Wörter und doppelte Satzzeichen. Vertrauliche Kurzfassungen sollen Namen und Beträge weglassen. Die zusätzliche Namensprüfung erkennt einige wiederholte Namen. Bitte vor dem Weitergeben selbst prüfen, eine vollständige Anonymisierung ist nicht garantiert.
+
+Die gemeinsame lokale Warteschlange unterstützt die kompatible Rosavio Beta für Windows bei Fragen, Zusammenfassungen und Erklärungen. Kennungen und Beträge sollen erhalten bleiben. Für die Nutzung muss das Modell auf demselben PC eingerichtet sein. Antworten bitte am Original prüfen.
+
+Windows x64 · 20 Oberflächensprachen. Die Dokumente werden lokal verarbeitet. Beim ersten Start werden benötigte Laufzeitpakete heruntergeladen. Für KI-Texte und Übersetzungen kannst du das vorhandene Qwen3.8-27B weiterverwenden. Fehlt es, lässt sich der einmalige Download unter „KI-Textvorschläge“ bestätigen (rund 16,56 GB). Die Projektsignatur dient der Updateprüfung.
+
+## Bisherige Änderungen
 
 ## Neu in 1.110.0 – Gemeinsame Offline-KI
 

@@ -14,7 +14,7 @@ for lang in LANGS:
             assert request["temperature"] == 0
             assert ("الوردة" if lang == "ar" else "το τριαντάφυλλο") in system["content"]
         else:
-            assert request["temperature"] == 0.2
+            assert request["temperature"] == 0  # Deterministic generation for every supported language.
             assert language_guidance(lang, source) == ""
 
 for lang in ("ar", "el"):
