@@ -9863,7 +9863,7 @@ class Window(QMainWindow):
                     draft.setPlainText(text.strip())
                     reply_state.clear()
                 return
-            if truncated or not explanation_ok(text, self.ui_language):
+            if truncated or not explanation_ok(text, self.ui_language, context):
                 result.setPlainText(ui("Keine verlässliche Erklärung. Bitte Original prüfen."))
             else:
                 result.setPlainText(text + "\n\n" + ui("Erklärung aus den angezeigten Textstellen. Bitte am Original prüfen."))
@@ -10081,6 +10081,9 @@ class Window(QMainWindow):
 
         def show_suggestion(result, truncated):
             busy(False)
+            if mode.currentIndex() == 0 and not truncated:
+                from local_ai import agreement_proposal
+                result = agreement_proposal(source, result)
             diff = correction_changes(source, result, proofreading=mode.currentIndex() == 0)
             if truncated or diff is None:
                 failed()
