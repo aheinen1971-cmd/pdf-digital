@@ -1,4 +1,6 @@
 # SPDX-License-Identifier: AGPL-3.0-only
+import atexit
+import subprocess
 import hashlib
 import json
 import os
@@ -7,7 +9,7 @@ import secrets
 import socket
 import time
 
-from PySide6.QtCore import QIODevice, QObject, QProcess, QSaveFile, QStandardPaths, QTimer, QUrl, Signal
+from PySide6.QtCore import QIODevice, QObject, QSaveFile, QStandardPaths, QTimer, QUrl, Signal
 from PySide6.QtNetwork import QNetworkAccessManager, QNetworkProxy, QNetworkReply, QNetworkRequest
 
 
@@ -267,6 +269,14 @@ class LocalTextEngine(QObject):
             self.failed.emit("Die lokale KI konnte keinen vollständigen Vorschlag liefern. Versuche einen kürzeren Ausschnitt.")
 
 
+def start_private_engine(runtime, arguments):
+    # Windows PDF handles must never be inherited by the long-lived model.
+    return subprocess.Popen([str(runtime), *arguments], cwd=str(runtime.parent),
+                            stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL,
+                            stderr=subprocess.DEVNULL, close_fds=True,
+                            creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
+
+
 class _Runner(QObject):
     status = Signal(str)
     finished = Signal(str, bool)
@@ -276,12 +286,10 @@ class _Runner(QObject):
         super().__init__(parent)
         self.runtime = runtime
         self.model = model
-        self.process = QProcess(self)
-        self.process.setWorkingDirectory(str(runtime.parent))
-        self.process.setStandardOutputFile(QProcess.nullDevice())
-        self.process.setStandardErrorFile(QProcess.nullDevice())
-        self.process.errorOccurred.connect(self.process_error)
-        self.process.finished.connect(self.process_exited)
+        self.process = None
+        self.watch = QTimer(self, interval=500)
+        self.watch.timeout.connect(self.check_exit)
+        atexit.register(self.terminate_child)
         self.manager = QNetworkAccessManager(self)
         self.manager.setProxy(QNetworkProxy(QNetworkProxy.ProxyType.NoProxy))
         self.timer = QTimer(self, interval=350)
@@ -296,7 +304,7 @@ class _Runner(QObject):
     def start_payload(self, body):
         self.payload = body
         self.active = True
-        if self.ready and self.process.state() == QProcess.ProcessState.Running:
+        if self.ready and self.running():
             self.complete_text()
             return
         try:
@@ -311,10 +319,16 @@ class _Runner(QObject):
         self.deadline = time.monotonic() + 150
         self.status.emit("Das lokale Modell wird geladen …")
         threads = str(min(8, max(2, (os.cpu_count() or 4) // 2)))
-        self.process.start(str(self.runtime), ["--model", str(self.model), "--host", "127.0.0.1",
+        try:
+            self.process = start_private_engine(self.runtime, ["--model", str(self.model), "--host", "127.0.0.1",
                            "--port", str(port), "--api-key", self.token, "--no-webui", "--no-warmup",
                            "--ctx-size", "8192", "--parallel", "1", "--threads", threads, "--n-gpu-layers", "99",
                            "--offline", "--reasoning", "off"])
+        except OSError:
+            self.ready = False
+            self.fail("Der lokale KI-Motor konnte nicht gestartet werden.")
+            return
+        self.watch.start()
         self.timer.start()
 
     def request(self, path, payload=None, timeout=2000):
@@ -333,7 +347,7 @@ class _Runner(QObject):
             self.stop()
             self.failed.emit("Das lokale Modell konnte nicht rechtzeitig geladen werden.")
             return
-        if self.pending is not None or self.process.state() != QProcess.ProcessState.Running:
+        if self.pending is not None or not self.running():
             return
         reply = self.pending = self.request("/health")
 
@@ -378,15 +392,23 @@ class _Runner(QObject):
         self.active = False
         self.failed.emit(message)
 
-    def process_error(self, _):
-        self.ready = False
-        if self.active:
-            self.fail("Der lokale KI-Motor konnte nicht gestartet werden.")
+    def running(self):
+        return self.process is not None and self.process.poll() is None
 
-    def process_exited(self, *_):
+    def terminate_child(self):
+        if self.running():
+            self.process.kill()
+            self.process.wait(timeout=5)
+        self.process = None
+
+    def check_exit(self):
+        if self.running():
+            return
+        self.watch.stop()
         self.ready = False
         if self.active:
-            self.fail("Der lokale KI-Motor wurde beendet. Prüfe den freien Arbeitsspeicher und versuche es erneut.")
+            self.stop()
+            self.failed.emit("Der lokale KI-Motor wurde beendet. Prüfe den freien Arbeitsspeicher und versuche es erneut.")
 
     def stop(self):
         self.active = False
@@ -394,9 +416,8 @@ class _Runner(QObject):
         self.timer.stop()
         if self.pending is not None:
             self.pending.abort()
-        if self.process.state() != QProcess.ProcessState.NotRunning:
-            self.process.kill()
-            self.process.waitForFinished(1500)
+        self.watch.stop()
+        self.terminate_child()
 
 
 

@@ -68,5 +68,9 @@ with TemporaryDirectory() as tmp:
     app.processEvents()
     QCoreApplication.sendPostedEvents(None, QEvent.Type.DeferredDelete)
     gc.collect()
+    assert app._shared_ai.runner.running()
+    moved = path.with_suffix(".moved")
+    path.rename(moved)
+    moved.rename(path)
     app._shared_ai.close()
     assert path.read_bytes() == original

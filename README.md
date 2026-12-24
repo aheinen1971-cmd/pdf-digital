@@ -1,4 +1,12 @@
-# PDF Digital 1.109.0 für Windows
+# PDF Digital 1.110.0 für Windows
+
+## Neu in 1.110.0 – Gemeinsame Offline-KI
+
+PDF Digital verwaltet Anfragen seiner KI-Werkzeuge und der kompatiblen Rosavio Beta in einer gemeinsamen Warteschlange. Qwen3.8-27B wird bei Bedarf geladen und nach drei Minuten Leerlauf freigegeben.
+
+Für den Browser-Assistenten benötigt ihr die passende Windows-Beta mit dem Menüeintrag „KI-Assistent“. PDF Digital mit eingerichtetem Modell auf demselben PC öffnen. Nur selbst eingegebener oder eingefügter Text und die Frage werden lokal verarbeitet. Keine automatische Übernahme von Webseiten oder PDF-Inhalten. Antworten bitte prüfen. Weitere Hinweise in SHARED_AI.md.
+
+Windows x64 · 20 Oberflächensprachen. Die Dokumente werden lokal verarbeitet. Beim ersten Start werden benötigte Laufzeitpakete heruntergeladen. Für KI-Texte und Übersetzungen kannst du das vorhandene Qwen3.8-27B weiterverwenden. Fehlt es, lässt sich der einmalige Download unter „KI-Textvorschläge“ bestätigen (rund 16,56 GB). Die Projektsignatur dient der Updateprüfung.
 
 ## Neu in 1.109.0 – Rechnungen prüfen und Versandkopien vorbereiten
 
