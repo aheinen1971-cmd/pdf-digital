@@ -219,22 +219,13 @@ class LocalTextEngine(QObject):
         super().__init__(parent)
         self.runtime = runtime
         self.model = model
-        self.process = QProcess(self)
-        self.process.setWorkingDirectory(str(runtime.parent))
-        self.process.setStandardOutputFile(QProcess.nullDevice())
-        self.process.setStandardErrorFile(QProcess.nullDevice())
-        self.process.errorOccurred.connect(self.process_error)
-        self.process.finished.connect(self.process_exited)
-        self.manager = QNetworkAccessManager(self)
-        self.manager.setProxy(QNetworkProxy(QNetworkProxy.ProxyType.NoProxy))
-        self.timer = QTimer(self, interval=350)
-        self.timer.timeout.connect(self.probe)
-        self.base = ""
-        self.token = ""
-        self.pending = None
         self.active = False
-        self.ready = False
-        self.payload = None
+        self.queue = None
+
+    def stop(self):
+        if self.queue is not None:
+            self.queue.cancel(self)
+        self.active = False
 
     def generate(self, source, task, max_tokens=2300, *, assistant_language=None, reply=None, translation=None, collection=None):
         if self.active:
@@ -267,6 +258,43 @@ class LocalTextEngine(QObject):
             {"role": "system", "content": prompt},
             {"role": "user", "content": source}],
             "stream": False, "temperature": 0.2, "max_tokens": max_tokens}
+        self.active = True
+        from shared_ai import service
+        self.queue = service(self.runtime, self.model)
+        body, self.payload = self.payload, None
+        if not self.queue.submit(self, body):
+            self.active = False
+            self.failed.emit("Die lokale KI konnte keinen vollständigen Vorschlag liefern. Versuche einen kürzeren Ausschnitt.")
+
+
+class _Runner(QObject):
+    status = Signal(str)
+    finished = Signal(str, bool)
+    failed = Signal(str)
+
+    def __init__(self, runtime, model, parent):
+        super().__init__(parent)
+        self.runtime = runtime
+        self.model = model
+        self.process = QProcess(self)
+        self.process.setWorkingDirectory(str(runtime.parent))
+        self.process.setStandardOutputFile(QProcess.nullDevice())
+        self.process.setStandardErrorFile(QProcess.nullDevice())
+        self.process.errorOccurred.connect(self.process_error)
+        self.process.finished.connect(self.process_exited)
+        self.manager = QNetworkAccessManager(self)
+        self.manager.setProxy(QNetworkProxy(QNetworkProxy.ProxyType.NoProxy))
+        self.timer = QTimer(self, interval=350)
+        self.timer.timeout.connect(self.probe)
+        self.base = ""
+        self.token = ""
+        self.pending = None
+        self.active = False
+        self.ready = False
+        self.payload = None
+
+    def start_payload(self, body):
+        self.payload = body
         self.active = True
         if self.ready and self.process.state() == QProcess.ProcessState.Running:
             self.complete_text()

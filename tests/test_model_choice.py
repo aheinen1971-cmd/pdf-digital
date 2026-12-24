@@ -60,3 +60,13 @@ with TemporaryDirectory() as tmp:
             w.deleteLater()
             app.processEvents()
             print("PASS",lang,flush=True)
+
+    # Flush thumbnail work and deferred Qt deletes before Windows removes Test.pdf.
+    from PySide6.QtCore import QCoreApplication, QEvent, QThreadPool
+    import gc
+    assert QThreadPool.globalInstance().waitForDone(10000)
+    app.processEvents()
+    QCoreApplication.sendPostedEvents(None, QEvent.Type.DeferredDelete)
+    gc.collect()
+    app._shared_ai.close()
+    assert path.read_bytes() == original

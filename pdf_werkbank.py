@@ -13547,6 +13547,16 @@ def main():
         QTimer.singleShot(0, lambda: window.invoice_folder(show=False))
     if os.environ.get("PDF_WERKBANK_OFFLINE") != "1":
         QTimer.singleShot(1200, window.release_check.check)
+    def start_local_assistant():
+        from shared_ai import service
+        runtime = Path(__file__).parent / "ki/runtime/llama-server.exe"
+        model = model_path()
+        if runtime.is_file() and model_ready(model):
+            try:
+                service(runtime, model).listen(model.parent)
+            except OSError:
+                pass  # PDF tools remain available if the Beta endpoint is unavailable.
+    QTimer.singleShot(0, start_local_assistant)
     return app.exec()
 
 
