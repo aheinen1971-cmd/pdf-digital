@@ -1,4 +1,14 @@
-# PDF Digital 1.111.0 für Windows
+# PDF Digital 1.112.0 für Windows
+
+## Neu in 1.112.0 – Neues Design
+
+Auf der Startseite kannst du PDFs öffnen, eine leere PDF anlegen oder scannen. Die kompakte Werkzeugleiste und dunkelrote Akzente schaffen mehr Übersicht. Die PDF-Seite hebt sich mit einem dezenten Schatten vom Hintergrund ab.
+
+Miniaturen und Lesezeichen lassen sich einblenden. Über die neue Seitenleiste erreichst du die Funktionen des lokalen KI-Assistenten direkt neben dem Dokument. Die Einstellungen bündeln Ansicht, Sprache, Werkzeugleiste und Sitzung. Für das Farbschema kannst du zwischen Hell, Dunkel und Systemstandard wählen. Eine bisher fest eingestellte Ansicht bleibt erhalten.
+
+Windows x64 · 20 Oberflächensprachen. Die Dokumente werden lokal verarbeitet. Beim ersten Start werden benötigte Laufzeitpakete heruntergeladen. Für KI-Texte und Übersetzungen kannst du das vorhandene Qwen3.8-27B weiterverwenden. Fehlt es, lässt sich der einmalige Download unter „KI-Textvorschläge“ bestätigen (rund 16,56 GB). Die Projektsignatur dient der Updateprüfung.
+
+## Bisherige Änderungen
 
 ## Neu in 1.111.0 – Genauere Offline-KI
 
