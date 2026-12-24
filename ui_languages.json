@@ -1625,7 +1625,10 @@
     "Angabe nicht gefunden": "Information not found",
     "Unterschiedliche Gesamtbeträge": "Different totals",
     "Persönliche Daten im Text suchen": "Find personal data in text",
-    "Metadaten": "Metadata"
+    "Metadaten": "Metadata",
+    "Neues PDF": "New PDF",
+    "Systemstandard": "System default",
+    "Bitte einen anderen Dateinamen wählen.": "Please choose a different file name."
   },
   "fr": {
     "Offene PDFs: {0}. Mit ungespeicherten Änderungen: {1}. Sitzung wiederherstellen?": "PDF ouverts : {0}. Avec des modifications non enregistrées : {1}. Restaurer la session ?",
@@ -3253,7 +3256,10 @@
     "Angabe nicht gefunden": "Information introuvable",
     "Unterschiedliche Gesamtbeträge": "Totaux différents",
     "Persönliche Daten im Text suchen": "Rechercher des données personnelles dans le texte",
-    "Metadaten": "Métadonnées"
+    "Metadaten": "Métadonnées",
+    "Neues PDF": "Nouveau PDF",
+    "Systemstandard": "Thème du système",
+    "Bitte einen anderen Dateinamen wählen.": "Veuillez choisir un autre nom de fichier."
   },
   "es-ES": {
     "Offene PDFs: {0}. Mit ungespeicherten Änderungen: {1}. Sitzung wiederherstellen?": "PDF abiertos: {0}. Con cambios sin guardar: {1}. ¿Restaurar la sesión?",
@@ -4881,7 +4887,10 @@
     "Angabe nicht gefunden": "Dato no encontrado",
     "Unterschiedliche Gesamtbeträge": "Totales diferentes",
     "Persönliche Daten im Text suchen": "Buscar datos personales en el texto",
-    "Metadaten": "Metadatos"
+    "Metadaten": "Metadatos",
+    "Neues PDF": "Nuevo PDF",
+    "Systemstandard": "Tema del sistema",
+    "Bitte einen anderen Dateinamen wählen.": "Elige otro nombre de archivo."
   },
   "nl": {
     "Offene PDFs: {0}. Mit ungespeicherten Änderungen: {1}. Sitzung wiederherstellen?": "Geopende pdf’s: {0}. Met niet-opgeslagen wijzigingen: {1}. Sessie herstellen?",
@@ -6509,7 +6518,10 @@
     "Angabe nicht gefunden": "Gegeven niet gevonden",
     "Unterschiedliche Gesamtbeträge": "Verschillende totaalbedragen",
     "Persönliche Daten im Text suchen": "Persoonsgegevens in tekst zoeken",
-    "Metadaten": "Metadata"
+    "Metadaten": "Metadata",
+    "Neues PDF": "Nieuwe PDF",
+    "Systemstandard": "Systeemstandaard",
+    "Bitte einen anderen Dateinamen wählen.": "Kies een andere bestandsnaam."
   },
   "it": {
     "Offene PDFs: {0}. Mit ungespeicherten Änderungen: {1}. Sitzung wiederherstellen?": "PDF aperti: {0}. Con modifiche non salvate: {1}. Ripristinare la sessione?",
@@ -8137,7 +8149,10 @@
     "Angabe nicht gefunden": "Dato non trovato",
     "Unterschiedliche Gesamtbeträge": "Totali diversi",
     "Persönliche Daten im Text suchen": "Cerca dati personali nel testo",
-    "Metadaten": "Metadati"
+    "Metadaten": "Metadati",
+    "Neues PDF": "Nuovo PDF",
+    "Systemstandard": "Tema di sistema",
+    "Bitte einen anderen Dateinamen wählen.": "Scegli un altro nome di file."
   },
   "pt-PT": {
     "Offene PDFs: {0}. Mit ungespeicherten Änderungen: {1}. Sitzung wiederherstellen?": "PDF abertos: {0}. Com alterações por guardar: {1}. Restaurar a sessão?",
@@ -9765,7 +9780,10 @@
     "Angabe nicht gefunden": "Dado não encontrado",
     "Unterschiedliche Gesamtbeträge": "Totais diferentes",
     "Persönliche Daten im Text suchen": "Procurar dados pessoais no texto",
-    "Metadaten": "Metadados"
+    "Metadaten": "Metadados",
+    "Neues PDF": "Novo PDF",
+    "Systemstandard": "Tema do sistema",
+    "Bitte einen anderen Dateinamen wählen.": "Escolha outro nome de ficheiro."
   },
   "pl": {
     "Offene PDFs: {0}. Mit ungespeicherten Änderungen: {1}. Sitzung wiederherstellen?": "Otwarte pliki PDF: {0}. Z niezapisanymi zmianami: {1}. Przywrócić sesję?",
@@ -11393,7 +11411,10 @@
     "Angabe nicht gefunden": "Nie znaleziono informacji",
     "Unterschiedliche Gesamtbeträge": "Różne kwoty łączne",
     "Persönliche Daten im Text suchen": "Znajdź dane osobowe w tekście",
-    "Metadaten": "Metadane"
+    "Metadaten": "Metadane",
+    "Neues PDF": "Nowy PDF",
+    "Systemstandard": "Motyw systemowy",
+    "Bitte einen anderen Dateinamen wählen.": "Wybierz inną nazwę pliku."
   },
   "cs": {
     "Offene PDFs: {0}. Mit ungespeicherten Änderungen: {1}. Sitzung wiederherstellen?": "Otevřené soubory PDF: {0}. S neuloženými změnami: {1}. Obnovit relaci?",
@@ -13021,7 +13042,10 @@
     "Angabe nicht gefunden": "Údaj nenalezen",
     "Unterschiedliche Gesamtbeträge": "Rozdílné celkové částky",
     "Persönliche Daten im Text suchen": "Vyhledat osobní údaje v textu",
-    "Metadaten": "Metadata"
+    "Metadaten": "Metadata",
+    "Neues PDF": "Nové PDF",
+    "Systemstandard": "Podle systému",
+    "Bitte einen anderen Dateinamen wählen.": "Zvolte jiný název souboru."
   },
   "da": {
     "Offene PDFs: {0}. Mit ungespeicherten Änderungen: {1}. Sitzung wiederherstellen?": "Åbne PDF-filer: {0}. Med ændringer, der ikke er gemt: {1}. Gendan sessionen?",
@@ -14649,7 +14673,10 @@
     "Angabe nicht gefunden": "Oplysning ikke fundet",
     "Unterschiedliche Gesamtbeträge": "Forskellige totalbeløb",
     "Persönliche Daten im Text suchen": "Find personoplysninger i teksten",
-    "Metadaten": "Metadata"
+    "Metadaten": "Metadata",
+    "Neues PDF": "Ny PDF",
+    "Systemstandard": "Systemstandard",
+    "Bitte einen anderen Dateinamen wählen.": "Vælg et andet filnavn."
   },
   "sv-SE": {
     "Offene PDFs: {0}. Mit ungespeicherten Änderungen: {1}. Sitzung wiederherstellen?": "Öppna PDF-filer: {0}. Med osparade ändringar: {1}. Återställ sessionen?",
@@ -16277,7 +16304,10 @@
     "Angabe nicht gefunden": "Uppgift saknas",
     "Unterschiedliche Gesamtbeträge": "Olika totalbelopp",
     "Persönliche Daten im Text suchen": "Hitta personuppgifter i texten",
-    "Metadaten": "Metadata"
+    "Metadaten": "Metadata",
+    "Neues PDF": "Ny PDF",
+    "Systemstandard": "Systemstandard",
+    "Bitte einen anderen Dateinamen wählen.": "Välj ett annat filnamn."
   },
   "nb-NO": {
     "Offene PDFs: {0}. Mit ungespeicherten Änderungen: {1}. Sitzung wiederherstellen?": "Åpne PDF-filer: {0}. Med ulagrede endringer: {1}. Gjenopprette økten?",
@@ -17905,7 +17935,10 @@
     "Angabe nicht gefunden": "Fant ikke opplysningen",
     "Unterschiedliche Gesamtbeträge": "Ulike totalbeløp",
     "Persönliche Daten im Text suchen": "Finn personopplysninger i teksten",
-    "Metadaten": "Metadata"
+    "Metadaten": "Metadata",
+    "Neues PDF": "Ny PDF",
+    "Systemstandard": "Systemstandard",
+    "Bitte einen anderen Dateinamen wählen.": "Velg et annet filnavn."
   },
   "fi": {
     "Offene PDFs: {0}. Mit ungespeicherten Änderungen: {1}. Sitzung wiederherstellen?": "Avoimia PDF-tiedostoja: {0}. Tallentamattomia muutoksia sisältäviä: {1}. Palautetaanko istunto?",
@@ -19533,7 +19566,10 @@
     "Angabe nicht gefunden": "Tietoa ei löytynyt",
     "Unterschiedliche Gesamtbeträge": "Eri loppusummat",
     "Persönliche Daten im Text suchen": "Etsi henkilötietoja tekstistä",
-    "Metadaten": "Metatiedot"
+    "Metadaten": "Metatiedot",
+    "Neues PDF": "Uusi PDF",
+    "Systemstandard": "Järjestelmän oletus",
+    "Bitte einen anderen Dateinamen wählen.": "Valitse toinen tiedostonimi."
   },
   "tr": {
     "Offene PDFs: {0}. Mit ungespeicherten Änderungen: {1}. Sitzung wiederherstellen?": "Açık PDF sayısı: {0}. Kaydedilmemiş değişiklik içeren: {1}. Oturum geri yüklensin mi?",
@@ -21161,7 +21197,10 @@
     "Angabe nicht gefunden": "Bilgi bulunamadı",
     "Unterschiedliche Gesamtbeträge": "Farklı toplam tutarlar",
     "Persönliche Daten im Text suchen": "Metinde kişisel verileri ara",
-    "Metadaten": "Üst veriler"
+    "Metadaten": "Üst veriler",
+    "Neues PDF": "Yeni PDF",
+    "Systemstandard": "Sistem varsayılanı",
+    "Bitte einen anderen Dateinamen wählen.": "Lütfen başka bir dosya adı seçin."
   },
   "uk": {
     "Offene PDFs: {0}. Mit ungespeicherten Änderungen: {1}. Sitzung wiederherstellen?": "Відкриті PDF: {0}. З незбереженими змінами: {1}. Відновити сеанс?",
@@ -22789,7 +22828,10 @@
     "Angabe nicht gefunden": "Дані не знайдено",
     "Unterschiedliche Gesamtbeträge": "Різні підсумкові суми",
     "Persönliche Daten im Text suchen": "Знайти особисті дані в тексті",
-    "Metadaten": "Метадані"
+    "Metadaten": "Метадані",
+    "Neues PDF": "Новий PDF",
+    "Systemstandard": "Як у системі",
+    "Bitte einen anderen Dateinamen wählen.": "Виберіть інше ім’я файлу."
   },
   "el": {
     "Offene PDFs: {0}. Mit ungespeicherten Änderungen: {1}. Sitzung wiederherstellen?": "Ανοιχτά PDF: {0}. Με μη αποθηκευμένες αλλαγές: {1}. Επαναφορά συνεδρίας;",
@@ -24417,7 +24459,10 @@
     "Angabe nicht gefunden": "Δεν βρέθηκε στοιχείο",
     "Unterschiedliche Gesamtbeträge": "Διαφορετικά σύνολα",
     "Persönliche Daten im Text suchen": "Εύρεση προσωπικών δεδομένων στο κείμενο",
-    "Metadaten": "Μεταδεδομένα"
+    "Metadaten": "Μεταδεδομένα",
+    "Neues PDF": "Νέο PDF",
+    "Systemstandard": "Προεπιλογή συστήματος",
+    "Bitte einen anderen Dateinamen wählen.": "Επιλέξτε διαφορετικό όνομα αρχείου."
   },
   "ja": {
     "Offene PDFs: {0}. Mit ungespeicherten Änderungen: {1}. Sitzung wiederherstellen?": "開いていた PDF：{0} 件。未保存の変更がある PDF：{1} 件。セッションを復元しますか？",
@@ -26045,7 +26090,10 @@
     "Angabe nicht gefunden": "項目が見つかりません",
     "Unterschiedliche Gesamtbeträge": "合計金額が異なります",
     "Persönliche Daten im Text suchen": "テキスト内の個人情報を検索",
-    "Metadaten": "メタデータ"
+    "Metadaten": "メタデータ",
+    "Neues PDF": "新規PDF",
+    "Systemstandard": "システム設定に従う",
+    "Bitte einen anderen Dateinamen wählen.": "別のファイル名を選択してください。"
   },
   "ko": {
     "Offene PDFs: {0}. Mit ungespeicherten Änderungen: {1}. Sitzung wiederherstellen?": "열린 PDF: {0}개. 저장하지 않은 변경 사항이 있는 PDF: {1}개. 세션을 복원할까요?",
@@ -27673,7 +27721,10 @@
     "Angabe nicht gefunden": "정보를 찾을 수 없음",
     "Unterschiedliche Gesamtbeträge": "합계 불일치",
     "Persönliche Daten im Text suchen": "텍스트에서 개인 정보 찾기",
-    "Metadaten": "메타데이터"
+    "Metadaten": "메타데이터",
+    "Neues PDF": "새 PDF",
+    "Systemstandard": "시스템 기본값",
+    "Bitte einen anderen Dateinamen wählen.": "다른 파일 이름을 선택하세요."
   },
   "ar": {
     "Offene PDFs: {0}. Mit ungespeicherten Änderungen: {1}. Sitzung wiederherstellen?": "ملفات PDF المفتوحة: {0}. الملفات التي تحتوي على تغييرات غير محفوظة: {1}. هل تريد استعادة الجلسة؟",
@@ -29301,7 +29352,10 @@
     "Angabe nicht gefunden": "لم يتم العثور على المعلومة",
     "Unterschiedliche Gesamtbeträge": "المبالغ الإجمالية مختلفة",
     "Persönliche Daten im Text suchen": "البحث عن بيانات شخصية في النص",
-    "Metadaten": "البيانات الوصفية"
+    "Metadaten": "البيانات الوصفية",
+    "Neues PDF": "ملف PDF جديد",
+    "Systemstandard": "حسب النظام",
+    "Bitte einen anderen Dateinamen wählen.": "يرجى اختيار اسم ملف آخر."
   },
   "he": {
     "Offene PDFs: {0}. Mit ungespeicherten Änderungen: {1}. Sitzung wiederherstellen?": "קובצי PDF פתוחים: {0}. עם שינויים שלא נשמרו: {1}. לשחזר את ההפעלה?",
@@ -30929,6 +30983,9 @@
     "Angabe nicht gefunden": "המידע לא נמצא",
     "Unterschiedliche Gesamtbeträge": "סכומים כוללים שונים",
     "Persönliche Daten im Text suchen": "חיפוש מידע אישי בטקסט",
-    "Metadaten": "מטא־נתונים"
+    "Metadaten": "מטא־נתונים",
+    "Neues PDF": "PDF חדש",
+    "Systemstandard": "ברירת המחדל של המערכת",
+    "Bitte einen anderen Dateinamen wählen.": "נא לבחור שם קובץ אחר."
   }
 }

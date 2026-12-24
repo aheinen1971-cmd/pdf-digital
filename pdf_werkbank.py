@@ -1398,7 +1398,8 @@ class Window(QMainWindow):
         self.resize(1200, 820)
         self.setMinimumSize(820, 500)
         self.setup_favorites()
-        self.apply_appearance(self.favorite_settings.value("view/dark-mode", False, bool))
+        self.restore_appearance(self.favorite_settings)
+        QApplication.styleHints().colorSchemeChanged.connect(self.system_appearance)
         shell = QWidget(objectName="shell")
         self.setCentralWidget(shell)
         layout = QVBoxLayout(shell)
@@ -1507,8 +1508,18 @@ class Window(QMainWindow):
         self.extend_favorite_commands()
         for name, _ in self.groups:
             self.tools.addTab(self.ui(name))
+        self.page_controls = []
         self.setup_simple_toolbar(layout)
-        layout.addWidget(self.tools)
+        for key, fn in (("Einstellungen", self.rose_settings), ("KI-Assistent", self.toggle_assistant),
+                        ("Lesezeichen", self.toggle_outline)):
+            self.tools.addAction(self.ui(key),fn)
+        self.tools.setContextMenuPolicy(Qt.ContextMenuPolicy.ActionsContextMenu)
+        self.advanced_row = QWidget()
+        advanced = QHBoxLayout(self.advanced_row)
+        advanced.setContentsMargins(0,0,0,0)
+        advanced.addWidget(self.tools,1)
+        self.rose_controls(self.advanced_row, advanced)
+        layout.addWidget(self.advanced_row)
         ribbon_panel = QWidget(objectName="ribbon")
         self.ribbon = QHBoxLayout(ribbon_panel)
         self.ribbon.setContentsMargins(10, 8, 10, 8)
@@ -1523,6 +1534,7 @@ class Window(QMainWindow):
 
         self.tabs = QTabBar()
         self.tabs.setDocumentMode(True)
+        self.tabs.setFixedHeight(max(36,self.fontMetrics().height()+20))
         self.tabs.setExpanding(False)
         self.tabs.setTabsClosable(True)
         self.tabs.currentChanged.connect(self.switch_doc)
@@ -1549,13 +1561,9 @@ class Window(QMainWindow):
         self.welcome = QWidget()
         welcome = QVBoxLayout(self.welcome)
         welcome.setAlignment(Qt.AlignmentFlag.AlignCenter)
-        title = QLabel(APP_TITLE)
-        title.setStyleSheet("font-size: 32px; font-weight: 650;")
-        welcome.addWidget(title, alignment=Qt.AlignmentFlag.AlignHCenter)
-        welcome.addWidget(QLabel(self.ui("PDFs öffnen, bearbeiten und drucken")), alignment=Qt.AlignmentFlag.AlignHCenter)
-        start = QPushButton(self.ui("PDF öffnen"))
-        start.clicked.connect(self.open_files)
-        welcome.addWidget(start, alignment=Qt.AlignmentFlag.AlignHCenter)
+        self.welcome.setObjectName("startSurface")
+        self.start_card(welcome)
+        self.rose_panels()
         layout.addWidget(self.welcome, 1)
         layout.addWidget(self.splitter, 1)
         self.splitter.hide()
@@ -1623,29 +1631,258 @@ class Window(QMainWindow):
         index = self.tabs.currentIndex()
         return self.sessions[index] if 0 <= index < len(self.sessions) else None
 
+    def rose_controls(self, host, row):
+        for key, glyph, callback in (
+                ("Miniaturen", "▤", self.toggle_thumbs),
+                ("Lesezeichen", "☆", self.toggle_outline),
+                ("KI-Assistent", "✦", self.toggle_assistant),
+                ("Einstellungen", "⚙", self.rose_settings)):
+            b = QToolButton(host)
+            b.setObjectName("roseTool")
+            if key in ("Miniaturen","Lesezeichen"):
+                self.page_controls.append(b)
+            b.setToolTip(self.ui(key))
+            b.setAccessibleName(self.ui(key))
+            b.setText(glyph)
+            b.setFixedSize(34, 34)
+            b.clicked.connect(lambda checked=False, run=callback: run())
+            row.addWidget(b)
+
+    def start_card(self, welcome):
+        from PySide6.QtWidgets import QStyle
+        card = QWidget(objectName="startCard")
+        box = QVBoxLayout(card)
+        box.setContentsMargins(32, 24, 32, 26)
+        box.setSpacing(10)
+        mark = QLabel()
+        mark.setPixmap(self.windowIcon().pixmap(52, 52))
+        box.addWidget(mark, 0, Qt.AlignmentFlag.AlignHCenter)
+        title = QLabel(APP_TITLE, objectName="roseTitle")
+        box.addWidget(title, 0, Qt.AlignmentFlag.AlignHCenter)
+        lead = QLabel(self.ui("PDFs öffnen, bearbeiten und drucken"))
+        lead.setWordWrap(True)
+        lead.setAlignment(Qt.AlignmentFlag.AlignCenter)
+        box.addWidget(lead)
+        box.addSpacing(8)
+        row = QHBoxLayout()
+        for key, icon, fn in (
+                ("PDF öffnen", "SP_DialogOpenButton", self.open_files),
+                ("Neues PDF", "SP_FileIcon", self.new_blank_pdf),
+                ("Scannen", "SP_ComputerIcon", self.scan_stack)):
+            b = QPushButton(self.ui(key))
+            b.setIcon(self.style().standardIcon(getattr(QStyle.StandardPixmap, icon)))
+            b.setMinimumHeight(46)
+            b.setObjectName("rosePrimary" if key == "PDF öffnen" else "roseStart")
+            b.clicked.connect(lambda checked=False, run=fn: run())
+            row.addWidget(b)
+        box.addLayout(row)
+        welcome.addWidget(card, 0, Qt.AlignmentFlag.AlignCenter)
+
+    def new_blank_pdf(self):
+        name, _ = QFileDialog.getSaveFileName(self, self.ui("Neues PDF"), self.ui("Neues PDF")+".pdf",
+                                              "PDF (*.pdf)", options=QFileDialog.Option.DontConfirmOverwrite)
+        if not name:
+            return
+        path = Path(name if name.lower().endswith(".pdf") else name+".pdf")
+        try:
+            with pdf.open() as blank:
+                blank.new_page(width=595, height=842)
+                data = blank.tobytes()
+            with path.open("xb") as stream:
+                stream.write(data)
+        except FileExistsError:
+            QMessageBox.warning(self, self.ui("Neues PDF"), self.ui("Bitte einen anderen Dateinamen wählen."))
+            return
+        except OSError as exc:
+            self.file_error(exc, saving=True)
+            return
+        self.open_path(str(path))
+
+    def rose_settings(self):
+        d = QDialog(self)
+        d.setWindowTitle(self.ui("Einstellungen"))
+        d.setObjectName("roseSettings")
+        box = QVBoxLayout(d)
+        box.setContentsMargins(20, 20, 20, 20)
+        box.addWidget(QLabel(self.ui("Einstellungen"), objectName="roseHeading"))
+        simple = QCheckBox(self.ui("Einfache Ansicht"))
+        simple.setChecked(not self.simple_panel.isHidden())
+        simple.toggled.connect(self.set_simple_view)
+        box.addWidget(simple)
+        for key, fn in (("Darstellung", self.choose_appearance), ("Sprache", self.choose_language),
+                        ("Werkzeugleiste anpassen", self.customize_toolbar), ("Sitzung fortsetzen", self.session_options)):
+            b = QPushButton(self.ui(key))
+            b.clicked.connect(lambda checked=False, run=fn: (d.accept(),run()))
+            box.addWidget(b)
+        close = QPushButton(self.ui("Schließen"), objectName="rosePrimary")
+        close.clicked.connect(d.accept)
+        box.addWidget(close)
+        d.exec()
+        d.deleteLater()
+
+    def toggle_outline(self):
+        if not self.current:
+            return
+        if not self.outline_panel.isHidden():
+            self.outline_panel.hide()
+            self.thumbs.show()
+            self.schedule_thumbnails()
+            return
+        self.thumbs.hide()
+        self.thumbnails.stop()
+        self.populate_outline()
+        self.outline_panel.show()
+
+    def populate_outline(self):
+        self.rose_outline.clear()
+        if not self.current:
+            return
+        try:
+            outline = self.current.doc.get_toc()
+        except (RuntimeError, ValueError):
+            return
+        for level, title, page in outline:
+            if 1 <= page <= len(self.current.doc):
+                item = QListWidgetItem("  " * min(6,max(0,level-1)) + title)
+                item.setToolTip(title)
+                item.setData(Qt.ItemDataRole.UserRole, page-1)
+                self.rose_outline.addItem(item)
+
+    def rose_panels(self):
+        from PySide6.QtWidgets import QGraphicsDropShadowEffect
+        shadow = QGraphicsDropShadowEffect(self.canvas)
+        shadow.setBlurRadius(16)
+        shadow.setOffset(0, 3)
+        shadow.setColor(QColor(48, 16, 29, 55))
+        self.canvas.setGraphicsEffect(shadow)
+        self.scroll.setObjectName("paperDesk")
+        self.outline_panel = QWidget()
+        left = QVBoxLayout(self.outline_panel)
+        left.setContentsMargins(4, 6, 4, 6)
+        self.rose_outline = QListWidget()
+        self.rose_outline.setAccessibleName(self.ui("Lesezeichen"))
+        self.rose_outline.itemClicked.connect(lambda item: self.thumbs.setCurrentRow(item.data(Qt.ItemDataRole.UserRole)))
+        self.rose_outline.itemActivated.connect(lambda item: self.thumbs.setCurrentRow(item.data(Qt.ItemDataRole.UserRole)))
+        left.addWidget(self.rose_outline, 1)
+        edit = QPushButton(self.ui("Lesezeichen")+" …")
+        edit.clicked.connect(lambda: (self.bookmarks(),self.populate_outline()))
+        left.addWidget(edit)
+        self.splitter.insertWidget(0,self.outline_panel)
+        self.outline_panel.hide()
+        self.ai_panel = QScrollArea()
+        self.ai_panel.setObjectName("roseSide")
+        self.ai_panel.setWidgetResizable(True)
+        self.ai_panel.setMinimumWidth(210)
+        self.ai_panel.setMaximumWidth(360)
+        inner = QWidget(objectName="roseInner")
+        box = QVBoxLayout(inner)
+        box.setContentsMargins(12, 14, 12, 14)
+        title = QLabel("✦  "+self.ui("KI-Assistent"), objectName="roseHeading")
+        title.setWordWrap(True)
+        box.addWidget(title)
+        self.ai_page = QLabel()
+        self.ai_page.setTextFormat(Qt.TextFormat.PlainText)
+        self.ai_page.setWordWrap(True)
+        box.addWidget(self.ai_page)
+        for i,key in enumerate(("Was bedeutet das?", "Aufgaben und Fristen", "Dateiname", "Antwortentwurf", "Versandcheck")):
+            b = QPushButton(self.ui(key))
+            b.setObjectName("rosePrimary" if i==0 else "roseOption")
+            b.clicked.connect(lambda checked=False, n=i: self.document_assistant(initial_tab=n))
+            box.addWidget(b)
+        b = QPushButton(self.ui("KI-Textvorschläge"))
+        b.clicked.connect(lambda: self.ai_text())
+        box.addWidget(b)
+        box.addStretch(1)
+        b = QPushButton(self.ui("Schließen"))
+        b.clicked.connect(self.ai_panel.hide)
+        box.addWidget(b)
+        self.ai_panel.setWidget(inner)
+        self.splitter.addWidget(self.ai_panel)
+        self.ai_panel.hide()
+        self.splitter.setSizes([180,160,900,272])
+        self.splitter.setStretchFactor(2,1)
+        self.splitter.setCollapsible(2,False)
+
+    def toggle_assistant(self):
+        if not self.current:
+            return self.document_assistant()
+        self.ai_panel.setVisible(self.ai_panel.isHidden())
+        if self.ai_panel.isVisible():
+            sizes = self.splitter.sizes()
+            desired = min(360, max(240, self.ai_panel.widget().minimumSizeHint().width()+8))
+            sizes[2] = max(120, sizes[2]+sizes[3]-desired)
+            sizes[3] = desired
+            self.splitter.setSizes(sizes)
+
+    def system_appearance(self, scheme):
+        if self.follow_system:
+            self.apply_appearance(scheme == Qt.ColorScheme.Dark)
+
+    def restore_appearance(self, settings):
+        self.follow_system = not settings.contains("view/dark-mode")
+        if self.follow_system:
+            self.system_appearance(QApplication.styleHints().colorScheme())
+        else:
+            self.apply_appearance(settings.value("view/dark-mode", False, bool))
+
+
+
     def apply_appearance(self, dark):
         app = QApplication.instance()
         if not hasattr(app, "_werkbank_default_style"):
             app._werkbank_default_style = app.style().name()
             app._werkbank_default_palette = QPalette(app.palette())
-        if getattr(app, "_werkbank_dark", False) != dark:
+            if app.palette().color(QPalette.ColorRole.Window).lightness() < 128:
+                app._werkbank_default_style = "Fusion"
+                app._werkbank_default_palette = QStyleFactory.create("Fusion").standardPalette()
+        if getattr(app, "_werkbank_dark", None) != dark:
             style = QStyleFactory.create("Fusion" if dark else app._werkbank_default_style)
             if style is not None:
                 app.setStyle(style)
             app.setPalette(dark_palette() if dark else app._werkbank_default_palette)
             app._werkbank_dark = dark
         self.dark_mode = dark
-        self.setStyleSheet(DARK_STYLE if dark else STYLE)
+        ink, accent, tint, panel, line, desk = (
+            ("#edf3fa","#ffafc4","#492737","#23212a","#664151","#151419") if dark else
+            ("#391e29","#8f1438","#fbe7ed","#ffffff","#e5cbd4","#ede7ea"))
+        self.setStyleSheet((DARK_STYLE if dark else STYLE) + """
+        QWidget#shell, QStatusBar, QToolBar#favorites {background:%P; color:%I;}
+        QTabBar, QWidget#shell QLabel, QStatusBar QLabel, QWidget#roseInner QLabel, QDialog#roseSettings QCheckBox {color:%I;}
+        QTabBar {background:%P;}
+        QToolBar {border:none; spacing:2px; padding:3px;}
+        QToolButton {border:none; border-radius:6px; color:%I; padding:5px 7px;}
+        QToolButton#roseTool {font-size:19px; color:%A; padding:0;}
+        QToolButton:hover, QPushButton:hover, QTabBar::tab:hover {background:%T; color:%A;}
+        QToolButton:disabled, QPushButton:disabled {color:#93878c;}
+        QTabBar::tab {background:%P; color:%I; padding:6px 12px;}
+        QTabBar::tab:selected {background:%T; color:%A; border-bottom:2px solid %A;}
+        QWidget#ribbon, QWidget#roseInner, QDialog#roseSettings {background:%P; color:%I;}
+        QListWidget {background:%P; color:%I;}
+        QListWidget::item:selected {background:%T; color:%A;}
+        QSplitter::handle {background:%L;}
+        QScrollArea#paperDesk, QScrollArea#paperDesk > QWidget#qt_scrollarea_viewport {background:%D;}
+        QWidget#startSurface {background:qlineargradient(x1:0,y1:0,x2:1,y2:1,stop:0 %T,stop:1 %P);}
+        QWidget#startCard {border-radius:18px; border:1px solid %L; background:%P;}
+        QWidget#shell QLabel#roseTitle {font-size:32px; font-weight:700; color:%A;}
+        QWidget#roseInner QLabel#roseHeading, QLabel#roseHeading {font-size:18px; font-weight:600; color:%A;}
+        QPushButton {border:1px solid %L; border-radius:7px; color:%I; background:%P;}
+        QPushButton#rosePrimary {background:#94163c; color:white; border:1px solid #94163c;}
+        QPushButton#rosePrimary:hover {background:#b22350;}
+        QPushButton:focus, QToolButton:focus {border:1px solid %A;}
+        """.replace("%I",ink).replace("%A",accent).replace("%T",tint).replace("%P",panel)
+           .replace("%L",line).replace("%D",desk))
 
     def choose_appearance(self):
-        choices = (self.ui("Hell"), self.ui("Dunkel"))
+        choices = (self.ui("Hell"), self.ui("Dunkel"), self.ui("Systemstandard"))
         choice, ok = QInputDialog.getItem(self, self.ui("Dunkelmodus"), self.ui("Darstellung"),
-                                          choices, int(self.dark_mode), editable=False)
+                                          choices, 2 if self.follow_system else int(self.dark_mode), editable=False)
         if ok:
-            enabled = choice == choices[1]
-            self.favorite_settings.setValue("view/dark-mode", enabled)
+            if choice == choices[2]:
+                self.favorite_settings.remove("view/dark-mode")
+            else:
+                self.favorite_settings.setValue("view/dark-mode", choice == choices[1])
             self.favorite_settings.sync()
-            self.apply_appearance(enabled)
+            self.restore_appearance(self.favorite_settings)
             if self.favorite_settings.status() != QSettings.Status.NoError:
                 self.error(self.ui("Die Darstellung konnte für den nächsten Start nicht gespeichert werden."))
 
@@ -2209,7 +2446,10 @@ class Window(QMainWindow):
             # Keep all five actions reachable even with long translated labels.
             compact = self.width() < self.simple_full_width
             style = Qt.ToolButtonStyle
-            self.simple_save_button.setToolButtonStyle(style.ToolButtonIconOnly if compact else style.ToolButtonTextOnly)
+            for act in self.simple_toolbar.actions():
+                widget = self.simple_toolbar.widgetForAction(act)
+                widget.setToolButtonStyle(style.ToolButtonIconOnly if compact else
+                    style.ToolButtonTextOnly if widget is self.simple_save_button else style.ToolButtonTextBesideIcon)
 
     def setup_simple_toolbar(self, layout):
         from PySide6.QtWidgets import QStyle
@@ -2217,6 +2457,7 @@ class Window(QMainWindow):
         self.simple_toolbar.setMovable(False)
         self.simple_toolbar.setToolButtonStyle(Qt.ToolButtonStyle.ToolButtonTextOnly)
         self.simple_panel = QWidget()
+        self.simple_panel.setMinimumHeight(max(42,self.fontMetrics().height()+22))
         row = QHBoxLayout(self.simple_panel)
         row.setContentsMargins(0, 0, 4, 0)
         row.addWidget(self.simple_toolbar, 1)
@@ -2231,12 +2472,22 @@ class Window(QMainWindow):
         self.more_button.setText(self.ui("Weitere"))
         self.more_button.setMenu(self.more_menu)
         self.more_button.setPopupMode(QToolButton.ToolButtonPopupMode.InstantPopup)
+        for action, icon in zip(self.simple_toolbar.actions(), (
+                "SP_DialogOpenButton","SP_DialogSaveButton","SP_FileDialogDetailedView",
+                "SP_ArrowBack","SP_FileDialogContentsView")):
+            action.setIcon(self.style().standardIcon(getattr(QStyle.StandardPixmap, icon)))
+            widget = self.simple_toolbar.widgetForAction(action)
+            widget.setAccessibleName(action.text())
+            widget.setToolTip(action.text())
+        self.simple_toolbar.setIconSize(QSize(18,18))
+        self.rose_controls(self.simple_panel, row)
         row.addWidget(self.more_button)
+        self.more_menu.addAction(self.ui("Einstellungen")).triggered.connect(self.rose_settings)
         save_action = self.simple_toolbar.actions()[1]
         save_action.setIcon(self.style().standardIcon(QStyle.StandardPixmap.SP_DialogSaveButton))
         self.simple_save_button = self.simple_toolbar.widgetForAction(save_action)
         self.simple_save_button.setAccessibleName(save_action.text())
-        self.simple_full_width = self.simple_toolbar.sizeHint().width() + self.more_button.sizeHint().width() + 32
+        self.simple_full_width = self.simple_toolbar.sizeHint().width() + self.more_button.sizeHint().width() + 320
         self.advanced_action = self.more_menu.addAction(self.ui("Erweiterte Ansicht"))
         self.advanced_action.triggered.connect(lambda: self.set_simple_view(False))
         self.more_menu.addAction(self.tool_search_action)
@@ -2256,6 +2507,7 @@ class Window(QMainWindow):
         self.simple_panel.setVisible(simple)
         self.favorite_toolbar.setVisible(not simple)
         self.favorite_toolbar.toggleViewAction().setEnabled(not simple)
+        self.advanced_row.setVisible(not simple)
         self.tools.setVisible(not simple)
         self.ribbon_scroll.setVisible(not simple)
         if remember:
@@ -2472,6 +2724,8 @@ class Window(QMainWindow):
         self.thumbnails.stop()
         self.thumb_icons.clear()
         self.thumbs.blockSignals(True)
+        if not self.outline_panel.isHidden():
+            self.populate_outline()
         self.thumbs.clear()
         session = self.current
         if session:
@@ -2540,9 +2794,14 @@ class Window(QMainWindow):
         self.canvas.lens_point = None
         self.measure_cursor = self.measure_hover = None
         session = self.current
+        for button in self.page_controls:
+            button.setEnabled(session is not None)
         self.welcome.setVisible(session is None)
         self.splitter.setVisible(session is not None)
+        self.ai_page.setText(session.path.name if session else "")
         if not session:
+            self.ai_panel.hide()
+            self.rose_outline.clear()
             self.zoom_value.setText("—")
             self.status.setText(self.ui("Bereit"))
             return
@@ -2584,6 +2843,7 @@ class Window(QMainWindow):
                             painter.drawLine(0, y, image.width(), y)
                 painter.end()
             self.canvas.setPixmap(image)
+            self.canvas.graphicsEffect().setEnabled(image.width()*image.height() <= 4000000)
             self.canvas.resize(image.size())
         except Exception as exc:
             self.canvas.clear()
@@ -2658,6 +2918,7 @@ class Window(QMainWindow):
             self.scroll.verticalScrollBar().setValue(0)
 
     def toggle_thumbs(self):
+        self.outline_panel.hide()
         hidden = not self.thumbs.isHidden()
         self.thumbs.setHidden(hidden)
         if hidden:
@@ -3245,7 +3506,7 @@ class Window(QMainWindow):
         selection = {key for key, box in checks.items() if box.isChecked()}
         conflicts = restore_backup(data, selection, settings, self.measurement_store(), mapped)
         if "settings" in selection and data.get("dark_mode") is not None:
-            self.apply_appearance(settings.value("view/dark-mode", False, bool))
+            self.restore_appearance(settings)
         warnings = []
         if "locations" in selection:
             previous = settings.value("invoice-watch/folder", "", str)
@@ -9497,7 +9758,7 @@ class Window(QMainWindow):
         except Exception as exc:
             self.error(exc)
 
-    def document_assistant(self, checked=False):
+    def document_assistant(self, checked=False, *, initial_tab=0):
         from document_assistant import Assistant, explanation_ok
         from PySide6.QtWidgets import QTabWidget, QMenu
         import assistant_actions as actions
@@ -9878,6 +10139,7 @@ class Window(QMainWindow):
         explain.clicked.connect(run)
         engine.finished.connect(finished)
         engine.failed.connect(lambda _: finished("", True))
+        tabs.setCurrentIndex(initial_tab)
         timer.timeout.connect(advance)
         timer.start(1)
         try:
