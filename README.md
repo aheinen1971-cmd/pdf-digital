@@ -1,4 +1,14 @@
-# PDF Digital 1.112.0 für Windows
+# PDF Digital 1.113.0 für Windows
+
+## Neu in 1.113.0 – Sicherer speichern und versenden
+
+Vor dem Versand zeigt die Datenschutzprüfung auch Metadaten und Anhänge an. Du entscheidest, was aus der Kopie entfernt wird. Die Originaldatei bleibt unverändert.
+
+Im Versandcheck kannst du offene Änderungen sofort sichern. Bei der Wiederherstellung siehst du Dateinamen und Seitenzahlen.
+
+Bei eindeutigen Datumsangaben warnt die Rechnungsprüfung, wenn eine Zahlung schon vor dem Rechnungsdatum fällig wäre.
+
+Windows x64 · 20 Oberflächensprachen. Die Dokumente werden lokal verarbeitet. Beim ersten Start werden benötigte Laufzeitpakete heruntergeladen. Für KI-Texte und Übersetzungen kannst du das vorhandene Qwen3.8-27B weiterverwenden. Fehlt es, lässt sich der einmalige Download unter „KI-Textvorschläge“ bestätigen (rund 16,56 GB). Die Projektsignatur dient der Updateprüfung.
 
 ## Neu in 1.112.0 – Neues Design
 
