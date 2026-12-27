@@ -777,6 +777,7 @@ internal sealed class SetupWindow : Form
     internal SetupWindow(string root, string offlinePackages)
     {
         Text = "PDF Digital einrichten";
+        Icon = System.Drawing.Icon.ExtractAssociatedIcon(Application.ExecutablePath);
         ClientSize = new Size(480, 153);
         StartPosition = FormStartPosition.CenterScreen;
         FormBorderStyle = FormBorderStyle.FixedDialog;
