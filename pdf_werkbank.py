@@ -2654,6 +2654,17 @@ class Window(QMainWindow):
                     unsaved = sum(bool(entry.get("snapshot")) for entry in records)
                     question = (self.ui_format("Offene PDFs: {0}. Mit ungespeicherten Änderungen: {1}. Sitzung wiederherstellen?", len(records), unsaved)
                                 if unsaved else self.ui_format('{0} offene PDF-Tabs aus einer früheren Sitzung wiederherstellen?', len(records)))
+                    previews = []
+                    for entry in records:
+                        if entry.get("snapshot"):
+                            name = Path(str(entry.get("path") or "")).name
+                            page = entry.get("page", 0)
+                            if isinstance(page, int) and page >= 0:
+                                previews.append(f"{name} · {self.ui('PDF-Seite')} {page+1}")
+                    if previews:
+                        question += "\n\n" + "\n".join(previews[:6])
+                        if len(previews)>6:
+                            question += f"\n+ {len(previews)-6}"
                     choice = QMessageBox.question(self, self.ui("Sitzung wiederherstellen"),
                                                   question,
                                                   QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No |
@@ -9882,6 +9893,16 @@ class Window(QMainWindow):
         review_layout.addWidget(review_ai)
         review_layout.addWidget(review_text)
         review_layout.addWidget(privacy)
+        rescue = QPushButton(ui("Rettungskopie jetzt sichern"))
+        rescue.setObjectName("assistantRecovery")
+        rescue.setEnabled(bool(self.recovery and session.changed))
+        def rescue_now():
+            if self.current is session and session.changed and self.write_recovery():
+                rescue.setText(ui("Rettungskopie gesichert"))
+            else:
+                rescue.setText(ui("Sicherung wiederholen"))
+        rescue.clicked.connect(rescue_now)
+        review_layout.addWidget(rescue)
         review_layout.addWidget(findings)
         tabs.addTab(review_tab, ui("Versandcheck"))
         filing = QCheckBox()
@@ -10637,7 +10658,10 @@ class Window(QMainWindow):
                 from document_assistant import private_candidates
                 candidates = list(private_candidates(copy, self.ui("Mögliche persönliche Daten"))
                                   if automatic else redaction_candidates(copy, terms))
-                if automatic and not candidates:
+                if automatic:
+                    from document_assistant import hidden_data
+                    hidden = hidden_data(copy)
+                if automatic and not candidates and not any(hidden):
                     QMessageBox.information(self, self.ui("Versandcheck"), self.ui("Keine Hinweise gefunden.") + " " + self.ui("Hinweise können fehlen. Bitte jede Seite prüfen."))
                     return
                 options = ("Dokumenteigenschaften und XML-Metadaten entfernen",
@@ -10647,6 +10671,8 @@ class Window(QMainWindow):
                     options = tuple(self.ui("Entfernen") + " · " + self.ui(k) for k in ("Metadaten", "Anlagen"))
                     description = (self.ui("Schwärzen") + " · " + self.ui("Versandkopie") +
                                    f" ({len(candidates)})\n" + self.ui("Hinweise können fehlen. Bitte jede Seite prüfen."))
+                    description += "\n" + self.ui("Versteckte Daten prüfen") + " · " + " · ".join(
+                        f"{self.ui(label)} ({count})" for label,count in zip(("Metadaten","Anlagen"),hidden))
                 review = self.review_candidates(self.ui("Versandcheck"), copy, candidates, description, options)
                 if not review or not (review[0] or any(review[1])):
                     return
@@ -10674,6 +10700,9 @@ class Window(QMainWindow):
                     candidate = Path(folder) / "geprüft.pdf"
                     save_copy(copy, candidate)
                     with pdf.open(candidate) as saved:
+                        if automatic and any(selected and count for selected,count in
+                                             zip(review[1], hidden_data(saved))):
+                            raise ValueError(self.ui("Versteckte Daten prüfen"))
                         findings = redaction_findings(saved, terms)
                         image_pages = [str(page.number + 1) for page in saved if page.get_image_info()]
                     os.replace(candidate, target)

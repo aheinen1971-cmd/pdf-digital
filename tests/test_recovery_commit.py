@@ -55,7 +55,10 @@ with TemporaryDirectory() as tmp:
         with patch.object(Box,'question',return_value=Box.No) as ask,patch.object(Box,'warning',return_value=Box.Cancel) as warn:
             b.start_recovery(root)
         assert warn.call_count==ask.call_count==1 and manifest.exists()
-        assert ask.call_args.args[2].count('1')==2
+        summary, preview = ask.call_args.args[2].split("\n\n", 1)
+        assert summary.count('1')==2
+        assert src.name in preview and str(base) not in preview
+        assert preview.endswith(' 1')
         if lang!='de':assert 'Ungespeicherte' not in warn.call_args.args[2] and 'Offene PDFs' not in ask.call_args.args[2]
         b.close()
         c=window()

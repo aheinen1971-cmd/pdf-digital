@@ -1628,7 +1628,11 @@
     "Metadaten": "Metadata",
     "Neues PDF": "New PDF",
     "Systemstandard": "System default",
-    "Bitte einen anderen Dateinamen wählen.": "Please choose a different file name."
+    "Bitte einen anderen Dateinamen wählen.": "Please choose a different file name.",
+    "Versteckte Daten prüfen": "Review hidden data",
+    "Rettungskopie jetzt sichern": "Save recovery copy now",
+    "Fälligkeit vor Rechnungsdatum": "Due date before invoice date",
+    "Rettungskopie gesichert": "Recovery copy saved"
   },
   "fr": {
     "Offene PDFs: {0}. Mit ungespeicherten Änderungen: {1}. Sitzung wiederherstellen?": "PDF ouverts : {0}. Avec des modifications non enregistrées : {1}. Restaurer la session ?",
@@ -3259,7 +3263,11 @@
     "Metadaten": "Métadonnées",
     "Neues PDF": "Nouveau PDF",
     "Systemstandard": "Thème du système",
-    "Bitte einen anderen Dateinamen wählen.": "Veuillez choisir un autre nom de fichier."
+    "Bitte einen anderen Dateinamen wählen.": "Veuillez choisir un autre nom de fichier.",
+    "Versteckte Daten prüfen": "Vérifier les données cachées",
+    "Rettungskopie jetzt sichern": "Créer une copie de secours",
+    "Fälligkeit vor Rechnungsdatum": "Échéance antérieure à la facture",
+    "Rettungskopie gesichert": "Copie de secours enregistrée"
   },
   "es-ES": {
     "Offene PDFs: {0}. Mit ungespeicherten Änderungen: {1}. Sitzung wiederherstellen?": "PDF abiertos: {0}. Con cambios sin guardar: {1}. ¿Restaurar la sesión?",
@@ -4890,7 +4898,11 @@
     "Metadaten": "Metadatos",
     "Neues PDF": "Nuevo PDF",
     "Systemstandard": "Tema del sistema",
-    "Bitte einen anderen Dateinamen wählen.": "Elige otro nombre de archivo."
+    "Bitte einen anderen Dateinamen wählen.": "Elige otro nombre de archivo.",
+    "Versteckte Daten prüfen": "Revisar datos ocultos",
+    "Rettungskopie jetzt sichern": "Guardar copia de recuperación ahora",
+    "Fälligkeit vor Rechnungsdatum": "Vencimiento anterior a la factura",
+    "Rettungskopie gesichert": "Copia de recuperación guardada"
   },
   "nl": {
     "Offene PDFs: {0}. Mit ungespeicherten Änderungen: {1}. Sitzung wiederherstellen?": "Geopende pdf’s: {0}. Met niet-opgeslagen wijzigingen: {1}. Sessie herstellen?",
@@ -6521,7 +6533,11 @@
     "Metadaten": "Metadata",
     "Neues PDF": "Nieuwe PDF",
     "Systemstandard": "Systeemstandaard",
-    "Bitte einen anderen Dateinamen wählen.": "Kies een andere bestandsnaam."
+    "Bitte einen anderen Dateinamen wählen.": "Kies een andere bestandsnaam.",
+    "Versteckte Daten prüfen": "Verborgen gegevens controleren",
+    "Rettungskopie jetzt sichern": "Nu herstelkopie opslaan",
+    "Fälligkeit vor Rechnungsdatum": "Vervaldatum vóór factuurdatum",
+    "Rettungskopie gesichert": "Herstelkopie opgeslagen"
   },
   "it": {
     "Offene PDFs: {0}. Mit ungespeicherten Änderungen: {1}. Sitzung wiederherstellen?": "PDF aperti: {0}. Con modifiche non salvate: {1}. Ripristinare la sessione?",
@@ -8152,7 +8168,11 @@
     "Metadaten": "Metadati",
     "Neues PDF": "Nuovo PDF",
     "Systemstandard": "Tema di sistema",
-    "Bitte einen anderen Dateinamen wählen.": "Scegli un altro nome di file."
+    "Bitte einen anderen Dateinamen wählen.": "Scegli un altro nome di file.",
+    "Versteckte Daten prüfen": "Controlla dati nascosti",
+    "Rettungskopie jetzt sichern": "Salva ora copia di ripristino",
+    "Fälligkeit vor Rechnungsdatum": "Scadenza precedente alla fattura",
+    "Rettungskopie gesichert": "Copia di ripristino salvata"
   },
   "pt-PT": {
     "Offene PDFs: {0}. Mit ungespeicherten Änderungen: {1}. Sitzung wiederherstellen?": "PDF abertos: {0}. Com alterações por guardar: {1}. Restaurar a sessão?",
@@ -9783,7 +9803,11 @@
     "Metadaten": "Metadados",
     "Neues PDF": "Novo PDF",
     "Systemstandard": "Tema do sistema",
-    "Bitte einen anderen Dateinamen wählen.": "Escolha outro nome de ficheiro."
+    "Bitte einen anderen Dateinamen wählen.": "Escolha outro nome de ficheiro.",
+    "Versteckte Daten prüfen": "Verificar dados ocultos",
+    "Rettungskopie jetzt sichern": "Guardar cópia de recuperação agora",
+    "Fälligkeit vor Rechnungsdatum": "Vencimento anterior à fatura",
+    "Rettungskopie gesichert": "Cópia de recuperação guardada"
   },
   "pl": {
     "Offene PDFs: {0}. Mit ungespeicherten Änderungen: {1}. Sitzung wiederherstellen?": "Otwarte pliki PDF: {0}. Z niezapisanymi zmianami: {1}. Przywrócić sesję?",
@@ -11414,7 +11438,11 @@
     "Metadaten": "Metadane",
     "Neues PDF": "Nowy PDF",
     "Systemstandard": "Motyw systemowy",
-    "Bitte einen anderen Dateinamen wählen.": "Wybierz inną nazwę pliku."
+    "Bitte einen anderen Dateinamen wählen.": "Wybierz inną nazwę pliku.",
+    "Versteckte Daten prüfen": "Sprawdź ukryte dane",
+    "Rettungskopie jetzt sichern": "Zapisz teraz kopię odzyskiwania",
+    "Fälligkeit vor Rechnungsdatum": "Termin płatności przed datą faktury",
+    "Rettungskopie gesichert": "Zapisano kopię odzyskiwania"
   },
   "cs": {
     "Offene PDFs: {0}. Mit ungespeicherten Änderungen: {1}. Sitzung wiederherstellen?": "Otevřené soubory PDF: {0}. S neuloženými změnami: {1}. Obnovit relaci?",
@@ -13045,7 +13073,11 @@
     "Metadaten": "Metadata",
     "Neues PDF": "Nové PDF",
     "Systemstandard": "Podle systému",
-    "Bitte einen anderen Dateinamen wählen.": "Zvolte jiný název souboru."
+    "Bitte einen anderen Dateinamen wählen.": "Zvolte jiný název souboru.",
+    "Versteckte Daten prüfen": "Zkontrolovat skrytá data",
+    "Rettungskopie jetzt sichern": "Uložit kopii pro obnovení",
+    "Fälligkeit vor Rechnungsdatum": "Splatnost před datem faktury",
+    "Rettungskopie gesichert": "Kopie pro obnovení uložena"
   },
   "da": {
     "Offene PDFs: {0}. Mit ungespeicherten Änderungen: {1}. Sitzung wiederherstellen?": "Åbne PDF-filer: {0}. Med ændringer, der ikke er gemt: {1}. Gendan sessionen?",
@@ -14676,7 +14708,11 @@
     "Metadaten": "Metadata",
     "Neues PDF": "Ny PDF",
     "Systemstandard": "Systemstandard",
-    "Bitte einen anderen Dateinamen wählen.": "Vælg et andet filnavn."
+    "Bitte einen anderen Dateinamen wählen.": "Vælg et andet filnavn.",
+    "Versteckte Daten prüfen": "Kontrollér skjulte data",
+    "Rettungskopie jetzt sichern": "Gem gendannelseskopi nu",
+    "Fälligkeit vor Rechnungsdatum": "Forfald før fakturadato",
+    "Rettungskopie gesichert": "Gendannelseskopi gemt"
   },
   "sv-SE": {
     "Offene PDFs: {0}. Mit ungespeicherten Änderungen: {1}. Sitzung wiederherstellen?": "Öppna PDF-filer: {0}. Med osparade ändringar: {1}. Återställ sessionen?",
@@ -16307,7 +16343,11 @@
     "Metadaten": "Metadata",
     "Neues PDF": "Ny PDF",
     "Systemstandard": "Systemstandard",
-    "Bitte einen anderen Dateinamen wählen.": "Välj ett annat filnamn."
+    "Bitte einen anderen Dateinamen wählen.": "Välj ett annat filnamn.",
+    "Versteckte Daten prüfen": "Granska dolda data",
+    "Rettungskopie jetzt sichern": "Spara återställningskopia nu",
+    "Fälligkeit vor Rechnungsdatum": "Förfallodag före fakturadatum",
+    "Rettungskopie gesichert": "Återställningskopia sparad"
   },
   "nb-NO": {
     "Offene PDFs: {0}. Mit ungespeicherten Änderungen: {1}. Sitzung wiederherstellen?": "Åpne PDF-filer: {0}. Med ulagrede endringer: {1}. Gjenopprette økten?",
@@ -17938,7 +17978,11 @@
     "Metadaten": "Metadata",
     "Neues PDF": "Ny PDF",
     "Systemstandard": "Systemstandard",
-    "Bitte einen anderen Dateinamen wählen.": "Velg et annet filnavn."
+    "Bitte einen anderen Dateinamen wählen.": "Velg et annet filnavn.",
+    "Versteckte Daten prüfen": "Sjekk skjulte data",
+    "Rettungskopie jetzt sichern": "Lagre gjenopprettingskopi nå",
+    "Fälligkeit vor Rechnungsdatum": "Forfall før fakturadato",
+    "Rettungskopie gesichert": "Gjenopprettingskopi lagret"
   },
   "fi": {
     "Offene PDFs: {0}. Mit ungespeicherten Änderungen: {1}. Sitzung wiederherstellen?": "Avoimia PDF-tiedostoja: {0}. Tallentamattomia muutoksia sisältäviä: {1}. Palautetaanko istunto?",
@@ -19569,7 +19613,11 @@
     "Metadaten": "Metatiedot",
     "Neues PDF": "Uusi PDF",
     "Systemstandard": "Järjestelmän oletus",
-    "Bitte einen anderen Dateinamen wählen.": "Valitse toinen tiedostonimi."
+    "Bitte einen anderen Dateinamen wählen.": "Valitse toinen tiedostonimi.",
+    "Versteckte Daten prüfen": "Tarkista piilotetut tiedot",
+    "Rettungskopie jetzt sichern": "Tallenna palautuskopio nyt",
+    "Fälligkeit vor Rechnungsdatum": "Eräpäivä ennen laskun päivää",
+    "Rettungskopie gesichert": "Palautuskopio tallennettu"
   },
   "tr": {
     "Offene PDFs: {0}. Mit ungespeicherten Änderungen: {1}. Sitzung wiederherstellen?": "Açık PDF sayısı: {0}. Kaydedilmemiş değişiklik içeren: {1}. Oturum geri yüklensin mi?",
@@ -21200,7 +21248,11 @@
     "Metadaten": "Üst veriler",
     "Neues PDF": "Yeni PDF",
     "Systemstandard": "Sistem varsayılanı",
-    "Bitte einen anderen Dateinamen wählen.": "Lütfen başka bir dosya adı seçin."
+    "Bitte einen anderen Dateinamen wählen.": "Lütfen başka bir dosya adı seçin.",
+    "Versteckte Daten prüfen": "Gizli verileri denetle",
+    "Rettungskopie jetzt sichern": "Kurtarma kopyasını şimdi kaydet",
+    "Fälligkeit vor Rechnungsdatum": "Son ödeme tarihi fatura tarihinden önce",
+    "Rettungskopie gesichert": "Kurtarma kopyası kaydedildi"
   },
   "uk": {
     "Offene PDFs: {0}. Mit ungespeicherten Änderungen: {1}. Sitzung wiederherstellen?": "Відкриті PDF: {0}. З незбереженими змінами: {1}. Відновити сеанс?",
@@ -22831,7 +22883,11 @@
     "Metadaten": "Метадані",
     "Neues PDF": "Новий PDF",
     "Systemstandard": "Як у системі",
-    "Bitte einen anderen Dateinamen wählen.": "Виберіть інше ім’я файлу."
+    "Bitte einen anderen Dateinamen wählen.": "Виберіть інше ім’я файлу.",
+    "Versteckte Daten prüfen": "Перевірити приховані дані",
+    "Rettungskopie jetzt sichern": "Зберегти копію для відновлення",
+    "Fälligkeit vor Rechnungsdatum": "Термін оплати раніше дати рахунку",
+    "Rettungskopie gesichert": "Копію для відновлення збережено"
   },
   "el": {
     "Offene PDFs: {0}. Mit ungespeicherten Änderungen: {1}. Sitzung wiederherstellen?": "Ανοιχτά PDF: {0}. Με μη αποθηκευμένες αλλαγές: {1}. Επαναφορά συνεδρίας;",
@@ -24462,7 +24518,11 @@
     "Metadaten": "Μεταδεδομένα",
     "Neues PDF": "Νέο PDF",
     "Systemstandard": "Προεπιλογή συστήματος",
-    "Bitte einen anderen Dateinamen wählen.": "Επιλέξτε διαφορετικό όνομα αρχείου."
+    "Bitte einen anderen Dateinamen wählen.": "Επιλέξτε διαφορετικό όνομα αρχείου.",
+    "Versteckte Daten prüfen": "Έλεγχος κρυφών δεδομένων",
+    "Rettungskopie jetzt sichern": "Αποθήκευση αντιγράφου ανάκτησης τώρα",
+    "Fälligkeit vor Rechnungsdatum": "Λήξη πριν από την ημερομηνία τιμολογίου",
+    "Rettungskopie gesichert": "Το αντίγραφο ανάκτησης αποθηκεύτηκε"
   },
   "ja": {
     "Offene PDFs: {0}. Mit ungespeicherten Änderungen: {1}. Sitzung wiederherstellen?": "開いていた PDF：{0} 件。未保存の変更がある PDF：{1} 件。セッションを復元しますか？",
@@ -26093,7 +26153,11 @@
     "Metadaten": "メタデータ",
     "Neues PDF": "新規PDF",
     "Systemstandard": "システム設定に従う",
-    "Bitte einen anderen Dateinamen wählen.": "別のファイル名を選択してください。"
+    "Bitte einen anderen Dateinamen wählen.": "別のファイル名を選択してください。",
+    "Versteckte Daten prüfen": "非表示のデータを確認",
+    "Rettungskopie jetzt sichern": "今すぐ復元用コピーを保存",
+    "Fälligkeit vor Rechnungsdatum": "支払期限が請求日より前です",
+    "Rettungskopie gesichert": "復元用コピーを保存しました"
   },
   "ko": {
     "Offene PDFs: {0}. Mit ungespeicherten Änderungen: {1}. Sitzung wiederherstellen?": "열린 PDF: {0}개. 저장하지 않은 변경 사항이 있는 PDF: {1}개. 세션을 복원할까요?",
@@ -27724,7 +27788,11 @@
     "Metadaten": "메타데이터",
     "Neues PDF": "새 PDF",
     "Systemstandard": "시스템 기본값",
-    "Bitte einen anderen Dateinamen wählen.": "다른 파일 이름을 선택하세요."
+    "Bitte einen anderen Dateinamen wählen.": "다른 파일 이름을 선택하세요.",
+    "Versteckte Daten prüfen": "숨겨진 데이터 확인",
+    "Rettungskopie jetzt sichern": "지금 복구 사본 저장",
+    "Fälligkeit vor Rechnungsdatum": "납부 기한이 청구일보다 빠름",
+    "Rettungskopie gesichert": "복구 사본 저장됨"
   },
   "ar": {
     "Offene PDFs: {0}. Mit ungespeicherten Änderungen: {1}. Sitzung wiederherstellen?": "ملفات PDF المفتوحة: {0}. الملفات التي تحتوي على تغييرات غير محفوظة: {1}. هل تريد استعادة الجلسة؟",
@@ -29355,7 +29423,11 @@
     "Metadaten": "البيانات الوصفية",
     "Neues PDF": "ملف PDF جديد",
     "Systemstandard": "حسب النظام",
-    "Bitte einen anderen Dateinamen wählen.": "يرجى اختيار اسم ملف آخر."
+    "Bitte einen anderen Dateinamen wählen.": "يرجى اختيار اسم ملف آخر.",
+    "Versteckte Daten prüfen": "مراجعة البيانات المخفية",
+    "Rettungskopie jetzt sichern": "حفظ نسخة للاسترداد الآن",
+    "Fälligkeit vor Rechnungsdatum": "تاريخ الاستحقاق يسبق تاريخ الفاتورة",
+    "Rettungskopie gesichert": "تم حفظ نسخة الاسترداد"
   },
   "he": {
     "Offene PDFs: {0}. Mit ungespeicherten Änderungen: {1}. Sitzung wiederherstellen?": "קובצי PDF פתוחים: {0}. עם שינויים שלא נשמרו: {1}. לשחזר את ההפעלה?",
@@ -30986,6 +31058,10 @@
     "Metadaten": "מטא־נתונים",
     "Neues PDF": "PDF חדש",
     "Systemstandard": "ברירת המחדל של המערכת",
-    "Bitte einen anderen Dateinamen wählen.": "נא לבחור שם קובץ אחר."
+    "Bitte einen anderen Dateinamen wählen.": "נא לבחור שם קובץ אחר.",
+    "Versteckte Daten prüfen": "בדיקת נתונים מוסתרים",
+    "Rettungskopie jetzt sichern": "שמירת עותק לשחזור כעת",
+    "Fälligkeit vor Rechnungsdatum": "מועד התשלום קודם לתאריך החשבונית",
+    "Rettungskopie gesichert": "עותק השחזור נשמר"
   }
 }

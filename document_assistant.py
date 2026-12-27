@@ -220,6 +220,34 @@ _GROUPS = {
 }
 
 
+def hidden_data(doc):
+    """Return counts only, without exposing attachment names or author data."""
+    import pymupdf as pdf
+    metadata = sum(bool(v) for k,v in (doc.metadata or {}).items()
+                   if k not in ("format", "encryption")) + bool(doc.xref_xml_metadata())
+    attachments = doc.embfile_count() + sum(1 for page in doc for _ in
+        page.annots(types=[pdf.PDF_ANNOT_FILE_ATTACHMENT]))
+    return metadata, attachments
+
+
+def explicit_date(line):
+    from datetime import date
+    import unicodedata
+    line = unicodedata.normalize("NFKC", line)
+    parts = re.findall(r"(?<!\d)(\d{1,4})[./-](\d{1,2})[./-](\d{1,4})(?!\d)", line)
+    if len(parts) != 1:
+        return None
+    a,b,c = parts[0]
+    try:
+        if len(a)==4:
+            return date(int(a),int(b),int(c))
+        if len(c)==4 and (int(a)>12 or int(b)>12 or int(a)==int(b)):
+            day,month = sorted((int(a),int(b)),reverse=True)
+            return date(int(c),month,day)
+    except ValueError:
+        return None
+
+
 class InvoiceReview:
     """Collect labels across pages without guessing values or sending any text."""
     required = ("Rechnungsnummer", "Rechnungsdatum", "Gesamtbetrag")
@@ -232,11 +260,14 @@ class InvoiceReview:
         self.totals = {}
         self.invoice = False
         self.numbers = set()
+        self.dates = {"Rechnungsdatum": {}, "Fällig am": {}}
 
     def add(self, text, page):
         if page <= 2 and document_type(text[:6000], self.catalog) == "Rechnung":
             self.invoice = True
         for key, line in self.match(text[:60000]):
+            if key in self.dates:
+                self.dates[key].setdefault(explicit_date(line), page)
             if key == "Rechnungsnummer":
                 self.numbers.add(line.casefold())
             self.fields.add(key)
@@ -254,6 +285,11 @@ class InvoiceReview:
             return []
         rows = [(1, ui("Angabe nicht gefunden") + " · " + ui(k))
                 for k in self.required if k not in self.fields]
+        issued, due = self.dates.values()
+        if len(issued)==len(due)==1 and None not in issued and None not in due:
+            if min(due) < min(issued):
+                for page in sorted(set(issued.values()) | set(due.values())):
+                    rows.append((page, ui("Fälligkeit vor Rechnungsdatum")))
         for values in self.totals.values():
             if len(values) > 1:
                 rows.extend((page, ui("Unterschiedliche Gesamtbeträge")) for page in sorted(set(values.values())))
