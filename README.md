@@ -1,4 +1,10 @@
-# PDF Digital 1.113.0 für Windows
+# PDF Digital 1.114.0 für Windows
+
+## Neu in 1.114.0 – Die Rose für PDF Digital
+
+Auf dem weißen Dokument steht jetzt eine dunkelrote Rose mit grünem Stiel. Das rote Schild mit dem weißen PDF-Schriftzug hilft dir, PDF Digital auf dem Desktop und in der Taskleiste von Rosavio zu unterscheiden. Auch das Programmfenster, die Startansicht und die Einrichtung tragen das neue Symbol.
+
+Windows x64 · 20 Oberflächensprachen. Die Dokumente werden lokal verarbeitet. Beim ersten Start werden benötigte Laufzeitpakete heruntergeladen. Für KI-Texte und Übersetzungen kannst du das vorhandene Qwen3.8-27B weiterverwenden. Fehlt es, lässt sich der einmalige Download unter „KI-Textvorschläge“ bestätigen (rund 16,56 GB). Die Projektsignatur dient der Updateprüfung.
 
 ## Neu in 1.113.0 – Sicherer speichern und versenden
 
