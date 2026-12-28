@@ -1663,6 +1663,25 @@ class Window(QMainWindow):
         lead.setWordWrap(True)
         lead.setAlignment(Qt.AlignmentFlag.AlignCenter)
         box.addWidget(lead)
+        from PySide6.QtCore import QDate, QTimer
+        greeting = QLabel(self.ui("Frohes neues Jahr 2027!"), objectName="newYearGreeting")
+        greeting.setWordWrap(True)
+        greeting.setAlignment(Qt.AlignmentFlag.AlignCenter)
+        font = greeting.font()
+        font.setBold(True)
+        greeting.setFont(font)
+        box.addWidget(greeting)
+        clock = QTimer(greeting)
+        clock.setSingleShot(True)
+        def refresh_greeting():
+            today = QDate.currentDate()
+            greeting.setVisible(QDate(2027, 1, 1) <= today < QDate(2027, 1, 8))
+            if today < QDate(2027, 1, 8):
+                from PySide6.QtCore import QDateTime
+                delay = QDateTime.currentDateTime().msecsTo(today.addDays(1).startOfDay())
+                clock.start(max(1000, min(delay, 86400000)))
+        clock.timeout.connect(refresh_greeting)
+        refresh_greeting()
         box.addSpacing(8)
         row = QHBoxLayout()
         for key, icon, fn in (
