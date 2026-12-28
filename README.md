@@ -1,4 +1,8 @@
-# PDF Digital 1.114.0 für Windows
+# PDF Digital 1.115.0 für Windows
+
+## Neu in 1.115.0 – Neujahrsedition
+
+Vom 1. bis 7. Januar 2027 begrüßt dich PDF Digital in deiner Sprache. Danach erscheint automatisch wieder die gewohnte Startkarte. Dafür ist keine Internetverbindung nötig.
 
 ## Neu in 1.114.0 – Die Rose für PDF Digital
 
