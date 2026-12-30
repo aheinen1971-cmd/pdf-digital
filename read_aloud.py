@@ -36,6 +36,17 @@ def show_reader(parent, text):
     notice = QLabel(tr(NOTICE));notice.setWordWrap(True);layout.addWidget(notice)
     preview = QPlainTextEdit();preview.setPlainText(text);preview.setReadOnly(True);layout.addWidget(preview)
     voices = QComboBox();voices.setAccessibleName(tr('Stimme'));layout.addWidget(voices)
+    scope = QComboBox()
+    scope.setObjectName("readingScope")
+    scope.setAccessibleName(tr("Vorlesen"))
+    scope.addItems([tr("Gesamter Text"),tr("Auswahl")])
+    layout.addWidget(scope)
+    def selection_changed():
+        selected=preview.textCursor().hasSelection()
+        scope.model().item(1).setEnabled(selected)
+        scope.setCurrentIndex(int(selected))
+    preview.selectionChanged.connect(selection_changed)
+    selection_changed()
     language=getattr(parent,'_ocr_language',None)
     voice_notice=QLabel();voice_notice.setObjectName('voiceLanguageNotice');voice_notice.setWordWrap(True);layout.addWidget(voice_notice)
     speed = QSpinBox();speed.setRange(-5,5);speed.setPrefix(tr('Tempo') + ' ');layout.addWidget(speed)
@@ -105,6 +116,7 @@ def show_reader(parent, text):
                 status.setText(tr({'Ready':'Bereit zum Vorlesen','Speaking':'Wird vorgelesen','Paused':'Vorlesen pausiert'}.get(state,'Bereit zum Vorlesen')))
                 voices.setEnabled(state=='Ready')
                 speed.setEnabled(state=='Ready')
+                scope.setEnabled(state=='Ready')
                 buttons['Vorlesen'].setEnabled(voices.currentIndex()>=0)
                 buttons['Pause'].setEnabled(state=='Speaking')
                 buttons['Fortsetzen'].setEnabled(state=='Paused')
@@ -117,6 +129,10 @@ def show_reader(parent, text):
             clear_mark()
         original_cursor = preview.textCursor() if preview.textCursor().hasSelection() else None
         selected=preview.textCursor().selectedText().replace('\u2029','\n')
+        if scope.currentIndex()==0:
+            selected=""
+        elif not selected:
+            return
         selection_offset=preview.textCursor().selectionStart() if selected else 0
         spoken=selected or preview.toPlainText()
         spoken_length=len(spoken.encode('utf-16-le'))//2

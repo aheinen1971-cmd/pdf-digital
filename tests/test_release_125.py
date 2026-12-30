@@ -59,6 +59,8 @@ with TemporaryDirectory(ignore_cleanup_errors=True) as temporary:
     window.error = lambda exc: (_ for _ in ()).throw(AssertionError(exc))
     window.measurement_store = lambda: root / "Messungen"
     session = window.open_path(str(path))
+    window.zoom=1.0
+    window.render()
     plan = window.current_plan(create=True)
     plan.scale = 0.05
     plan.marks.append(mark)

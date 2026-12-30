@@ -27,7 +27,8 @@ def crash(root, original, protected):
         window.open_path(str(protected))
     window.current.doc[0].insert_text((40, 400), "Änderung vor dem Absturz")
     window.changed()
-    os._exit(0)
+    import ctypes
+    ctypes.windll.kernel32.TerminateProcess(ctypes.c_void_p(-1), 0)
 
 
 if len(sys.argv) == 5 and sys.argv[1] == "crash":

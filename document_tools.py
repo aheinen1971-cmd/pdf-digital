@@ -4,6 +4,7 @@ from collections import Counter
 from datetime import datetime
 from html import escape
 import re
+import hashlib
 
 import pymupdf as pdf
 from PySide6.QtCore import QLocale, Qt
@@ -45,7 +46,14 @@ def headings(doc, progress=lambda i: None):
     for page, title, size, bold, edge in lines:
         if edge and repeated[title] >= max(2, len(doc)*.5):
             continue
-        if size >= body*1.14 or (bold and size >= body and len(title)<90) or re.match(r"^\d+(?:\.\d+)*\.?\s+\D", title):
+        # Treat quantities and dates as body text even when numbered like a section.
+        words = title.split()
+        if (re.match(r"^\d{1,2}\.?\s+[^\W\d_]+\.?\s+\d{4}\b", title)
+                or re.match(r"^\d+(?:[.,]\d+)?\s*(?:%|€|\$|£|[¥￥])", title)
+                or re.match(r"^\d+(?:[.,]\d+)?\s+(?:kg|g|l|liter|litre|liters|litres|ml|mm|cm|m|km|eur|usd|gbp|kg|λίτρα|литр|لتر|リットル|리터)\b",title,re.I)):
+            continue
+        numbered = re.match(r"^\d+(?:\.\d+)*\.?\s+[^\W\d_]", title)
+        if size >= body*1.14 or (bold and size >= body and len(title)<90) or (numbered and len(words)<=10 and not title.endswith((".", "!", "?"))):
             candidates.append((page, title, size))
     levels = sorted({size for _, _, size in candidates}, reverse=True)
     return [[min(3, levels.index(size)+1), title, page] for page, title, size in candidates]
@@ -76,14 +84,80 @@ def rich(page, rect, value, size=11, rotation=0, rtl=False, color="#242129"):
         raise ValueError("Text passt nicht in den verfügbaren Bereich.")
 
 
-def add_contents(doc, title, rtl=False):
-    items = [(level, name, n) for level, name, n in doc.get_toc() if 1 <= n <= len(doc)]
+def append_index_bookmark(doc, title, first):
+    # Link a single top-level item without rebuilding user bookmarks or their destinations.
+    def ref(parent, key):
+        kind, value = doc.xref_get_key(parent, key)
+        if kind != "xref":
+            raise ValueError("Keine Hinweise gefunden.")
+        return int(value.split()[0]), value
+    root, parent_ref = ref(doc.pdf_catalog(), "Outlines")
+    last, last_ref = ref(root, "Last")
+    count_type, count_value = doc.xref_get_key(root, "Count")
+    xref = doc.get_new_xref()
+    doc.update_object(xref, "<< /Title " + pdf.get_pdf_str(title) +
+                      f" /Parent {parent_ref} /Prev {last_ref} /Dest [{doc.page_xref(first)} 0 R /Fit] >>")
+    doc.xref_set_key(last, "Next", f"{xref} 0 R")
+    doc.xref_set_key(root, "Last", f"{xref} 0 R")
+    if count_type=="int":
+        count=int(count_value)
+        doc.xref_set_key(root,"Count",str(count+1 if count>=0 else count-1))
+
+
+def index_digest(page):
+    # The visual checksum also covers changes to fonts, images and page rotation.
+    pix = page.get_pixmap(matrix=pdf.Matrix(1,1), alpha=False)
+    digest = hashlib.sha256(pix.samples_mv)
+    for link in page.get_links():
+        digest.update(str((link.get("kind"),link.get("page"),link.get("from"),link.get("to"),link.get("uri"))).encode())
+    digest.update(page.get_text().encode())
+    return digest.hexdigest()
+
+
+def index_tail(doc):
+    end = len(doc)
+    expected=None
+    for i in range(end-1,-1,-1):
+        p = doc[i]
+        kind, tag = doc.xref_get_key(p.xref,"PDFDigitalIndex")
+        if kind != "string":
+            return None
+        pos, sep, checksum = tag.partition(":")
+        if not sep or not pos.isdecimal() or list(p.annots()) or list(p.widgets()) or index_digest(p)!=checksum:
+            return None
+        if len(pos)>9 or (expected is not None and int(pos)!=expected):
+            return None
+        expected=int(pos)-1
+        if int(pos)==1:
+            return i if i else None
+    return None
+
+
+def add_contents(doc, title, rtl=False, refresh=False):
+    first = index_tail(doc) if refresh else None
+    if refresh and first is None:
+        raise ValueError("Keine Hinweise gefunden.")
+    start = first or len(doc)
+    items = [(level,name,n) for level,name,n in doc.get_toc() if 1<=n<=start]
     if not items:
         raise ValueError("Keine Hinweise gefunden.")
-    start = len(doc)
+    if first and (len(items)+20)//21 < len(doc)-first:
+        raise ValueError("Verzeichnis am Dokumentende hinzufügen?")
     for i, (level, name, n) in enumerate(items):
         if i % 21 == 0:
-            page = doc.new_page(width=595, height=842)
+            index = start + i//21
+            if index < len(doc):
+                page = doc[index]
+                for link in page.get_links():
+                    page.delete_link(link)
+                empty = doc.get_new_xref()
+                doc.update_object(empty, "<<>>")
+                doc.update_stream(empty,b"")
+                page.set_contents(empty)
+                del page
+                page = doc[index]
+            else:
+                page = doc.new_page(width=595, height=842)
             rich(page, pdf.Rect(34, 24, 560, 70), title, 18, rtl=rtl, color="#951435")
         top = 78 + 35*(i % 21)
         inset = min(6, max(0,level-1))*12
@@ -93,7 +167,13 @@ def add_contents(doc, title, rtl=False):
              name if len(name)<=80 else name[:79]+"…", rtl=rtl)
         page.insert_text((38 if rtl else 518,top+12),str(n),fontsize=10)
         page.insert_link({"kind":pdf.LINK_GOTO,"from":box,"page":n-1,"to":pdf.Point(0,0)})
-    doc.set_toc(doc.get_toc(simple=False)+[[1,title,start+1]])
+    del page
+    if first is None:
+        append_index_bookmark(doc,title,start)
+    for index in range(start,len(doc)):
+        page=doc[index]
+        tag=f"{index-start+1}:{index_digest(page)}"
+        doc.xref_set_key(page.xref,"PDFDigitalIndex",pdf.get_pdf_str(tag))
 
 
 def report(source, out, title, page_title, rtl=False, progress=lambda i:None):
@@ -381,11 +461,24 @@ def perform(owner, tool, save_copy, select):
         elif tool==1:
             if not doc.get_toc():
                 raise ValueError("Zuerst Lesezeichen erstellen.")
-            if QMessageBox.question(owner,title,ui("Verzeichnis am Dokumentende hinzufügen?"))!=QMessageBox.StandardButton.Yes:
+            refresh=False
+            tail=index_tail(doc)
+            if tail and sum(1 for _,_,n in doc.get_toc() if 1<=n<=tail) > 21*(len(doc)-tail-1):
+                box=QMessageBox(owner)
+                box.setWindowTitle(title)
+                box.setText(ui("Anklickbares Inhaltsverzeichnis"))
+                update=box.addButton(ui("Aktualisieren"),QMessageBox.ButtonRole.AcceptRole)
+                append=box.addButton(ui("Neu"),QMessageBox.ButtonRole.ActionRole)
+                box.addButton(ui("Abbrechen"),QMessageBox.ButtonRole.RejectRole)
+                box.exec()
+                if box.clickedButton() not in (update,append):
+                    return
+                refresh=box.clickedButton() is update
+            elif QMessageBox.question(owner,title,ui("Verzeichnis am Dokumentende hinzufügen?"))!=QMessageBox.StandardButton.Yes:
                 return
             def change():
-                start=len(doc)
-                add_contents(doc,title,rtl)
+                start=tail if refresh else len(doc)
+                add_contents(doc,title,rtl,refresh)
                 session.page=start
         elif tool==4:
             plan=number_dialog(owner,select)

@@ -1,0 +1,25 @@
+{
+  "version": "1.117.0",
+  "notes": {
+    "de": "Lesezeichen erkennen Überschriften genauer. Eigene Verzeichnisse lassen sich aktualisieren. Die lokale KI begrenzt parallele Modellstarts. Beim Vorlesen wählst du den Textumfang. Messungen berücksichtigen den Zoom. Dieses Fenster zeigt Neuerungen, Updates und den Selbsttest.",
+    "en-US": "More accurate bookmarks and refreshable contents pages. Local AI limits concurrent model loads, reading aloud has a text range selector and measurements account for zoom. This window brings together release notes, updates and diagnostics.",
+    "fr": "Signets plus précis et sommaire actualisable. L’IA locale limite les chargements simultanés du modèle. Choisissez le texte à lire. Les mesures tiennent compte du zoom. Retrouvez ici nouveautés, mises à jour et diagnostic.",
+    "es-ES": "Marcadores más precisos e índice actualizable. La IA local limita las cargas simultáneas del modelo. Elige el texto que se lee en voz alta. Las mediciones tienen en cuenta el zoom. Aquí tienes novedades, actualizaciones y diagnóstico.",
+    "nl": "Nauwkeurigere bladwijzers en een bij te werken inhoudsopgave. De lokale AI beperkt het gelijktijdig laden van modellen. Kies de voorleestekst. Metingen houden rekening met zoom. Hier vind je wijzigingen, updates en de zelftest.",
+    "it": "Segnalibri più precisi e indice aggiornabile. L’IA locale limita i caricamenti simultanei del modello. Scegli il testo da leggere. Le misure tengono conto dello zoom. Qui trovi novità, aggiornamenti e diagnostica.",
+    "pt-PT": "Marcadores mais precisos e índice atualizável. A IA local limita os carregamentos simultâneos do modelo. Escolha o texto a ler. As medições têm em conta o zoom. Aqui encontra novidades, atualizações e diagnóstico.",
+    "pl": "Dokładniejsze zakładki i odświeżanie spisu treści. Lokalna AI ogranicza równoczesne ładowanie modeli. Wybierz tekst do odczytu. Pomiary uwzględniają powiększenie. Tu znajdziesz nowości, aktualizacje i diagnostykę.",
+    "cs": "Přesnější záložky a aktualizace obsahu. Místní AI omezuje souběžné načítání modelů. Vyberte text ke čtení. Měření zohledňuje přiblížení. Zde najdete novinky, aktualizace a diagnostiku.",
+    "da": "Mere præcise bogmærker og opdaterbar indholdsfortegnelse. Lokal AI begrænser samtidig indlæsning af modeller. Vælg oplæsningsteksten. Målinger tager højde for zoom. Her finder du nyheder, opdateringer og selvtest.",
+    "sv-SE": "Mer precisa bokmärken och uppdateringsbar innehållsförteckning. Lokal AI begränsar samtidig modellinläsning. Välj text för uppläsning. Mätningar tar hänsyn till zoom. Här finns nyheter, uppdateringar och självtest.",
+    "nb-NO": "Mer presise bokmerker og oppdaterbar innholdsfortegnelse. Lokal KI begrenser samtidig lasting av modeller. Velg tekst for opplesning. Målinger tar hensyn til zoom. Her finner du nyheter, oppdateringer og selvtest.",
+    "fi": "Tarkemmat kirjanmerkit ja päivitettävä sisällysluettelo. Paikallinen tekoäly rajoittaa mallien yhtäaikaista lataamista. Valitse luettava teksti. Mittaukset huomioivat zoomauksen. Tästä löydät uutuudet, päivitykset ja itsetestin.",
+    "tr": "Daha doğru yer imleri ve güncellenebilir içindekiler. Yerel yapay zekâ eş zamanlı model yüklemelerini sınırlar. Okunacak metni seçin. Ölçümler yakınlaştırmayı dikkate alır. Yenilikler, güncellemeler ve tanılama burada.",
+    "uk": "Точніші закладки й оновлення змісту. Локальний ШІ обмежує одночасне завантаження моделей. Виберіть текст для читання. Вимірювання враховують масштаб. Тут є новини, оновлення та діагностика.",
+    "el": "Ακριβέστεροι σελιδοδείκτες και ανανεώσιμα περιεχόμενα. Η τοπική ΤΝ περιορίζει την ταυτόχρονη φόρτωση μοντέλων. Επιλέξτε το κείμενο για ανάγνωση. Οι μετρήσεις λαμβάνουν υπόψη το ζουμ. Εδώ θα βρείτε νέα, ενημερώσεις και διαγνωστικά.",
+    "ja": "しおりの精度が向上し、目次を更新できるようになりました。ローカルAIの同時読み込みを制限します。読み上げ範囲の選択と倍率に応じた測定に対応しました。新機能、更新、診断をここで確認できます。",
+    "ko": "책갈피가 더 정확해지고 목차를 갱신할 수 있습니다. 로컬 AI의 동시 모델 로딩을 제한합니다. 읽어 줄 범위를 선택할 수 있고 측정에 확대 비율이 반영됩니다. 새 기능, 업데이트, 진단을 여기에서 확인하세요.",
+    "ar": "إشارات مرجعية أدق وفهرس قابل للتحديث. يحد الذكاء الاصطناعي المحلي من تحميل النموذج بالتزامن. اختر النص للقراءة الصوتية. تراعي القياسات مستوى التكبير. هنا تجد المستجدات والتحديثات والتشخيص.",
+    "he": "סימניות מדויקות יותר ותוכן עניינים שניתן לעדכן. הבינה המקומית מגבילה טעינה במקביל של המודל. ניתן לבחור טקסט להקראה. המדידות מתחשבות בהגדלה. כאן מוצגים החידושים, העדכונים והאבחון."
+  }
+}

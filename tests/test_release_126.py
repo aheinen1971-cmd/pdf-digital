@@ -40,6 +40,8 @@ with TemporaryDirectory(ignore_cleanup_errors=True) as temporary:
     window.measurement_store = lambda: root / "Ursprung"
     window.error = lambda exc: (_ for _ in ()).throw(AssertionError(exc))
     session = window.open_path(str(path))
+    window.zoom=1.0
+    window.render()
     plan = window.current_plan(create=True)
     plan.scale = 0.05
     line = ring((40, 200), (140, 200))

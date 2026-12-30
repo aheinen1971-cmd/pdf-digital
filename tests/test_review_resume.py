@@ -146,6 +146,11 @@ with TemporaryDirectory() as folder:
    assert view.extraSelections()
    p.reply(state='Paused',id=generation,position=0,length=5);assert view.extraSelections()
    p.reply(state='Ready');assert not view.extraSelections()
+   from PySide6.QtWidgets import QComboBox
+   scope=dialog.findChild(QComboBox,'readingScope')
+   assert scope.currentText()==window.ui('Auswahl')
+   scope.setCurrentIndex(0)
+   assert scope.currentText()==window.ui('Gesamter Text')
    button(dialog,window,'Vorlesen').click();assert p.commands[-1]['text']=='😀 Hallo العربية עברית 日本語'
    return QDialog.DialogCode.Rejected
   with patch.object(QtCore,'QProcess',Fake),patch.object(QDialog,'exec',inspect):speech.show_reader(window,'😀 Hallo العربية עברית 日本語')

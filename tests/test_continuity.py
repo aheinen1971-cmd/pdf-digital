@@ -122,7 +122,7 @@ print('Fresh process restored saved tabs and active page.')
         a.doc[0].insert_text((30,90),'saved during close');a.changed=True
         copy=root/'saved-copy.pdf'
         with patch.object(QMessageBox,'question',return_value=QMessageBox.StandardButton.Save), \
-                patch.object(QFileDialog,'getSaveFileName',return_value=(str(copy),'')):
+                patch.object(window,'choose_pdf_target',return_value=str(copy)):
             event=QCloseEvent();window.closeEvent(event);assert event.isAccepted()
         assert json.loads(target.value('session/tabs'))[0]['path']==str(copy)
         with pdf.open(copy) as doc:assert 'saved during close' in doc[0].get_text()

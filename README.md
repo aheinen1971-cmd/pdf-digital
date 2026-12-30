@@ -1,4 +1,12 @@
-# PDF Digital 1.116.0 für Windows
+# PDF Digital 1.117.0 für Windows
+
+## PDF Digital 1.117.0 · Lesen und Prüfen
+
+Im Infofenster stehen Versionshinweise, eine lokale Komponentenprüfung und der Zugang zum Update. Für neue Pakete müssen Version und alle 20 Texte in release_notes.json zusammenpassen. Die Prüfung kontrolliert die Verfügbarkeit wichtiger Dateien und startet keine Downloads.
+
+Vorlesen bietet die Wahl zwischen Auswahl und gesamtem Vorschautext. Bei kleinem Zoom ist der Fangradius für Messpunkte begrenzt. Die lokale KI begrenzt gleichzeitige Modellstarts im selben Windows-Profil und gibt ein ungenutztes Modell nach 45 Sekunden frei.
+
+Datums- und Mengenangaben werden seltener als Lesezeichen vorgeschlagen. Unveränderte, seit 1.117.0 erstellte Verzeichnisse am Dokumentende lassen sich aktualisieren, solange keine Verzeichnisseiten entfernt werden müssten. Für ältere oder bearbeitete Verzeichnisse wird nur das Anhängen eines neuen angeboten.
 
 ## PDF Digital 1.116.0 · Dokumentwerkzeuge
 

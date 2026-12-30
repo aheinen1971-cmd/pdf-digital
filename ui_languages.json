@@ -1658,7 +1658,10 @@
     "Auf die Stelle für den Stempel klicken.": "Click where to place the stamp.",
     "Mögliche doppelte Seite": "Possible duplicate page",
     "Abweichende Rechnungsdaten": "Conflicting invoice dates",
-    "Doppelte Seiten": "Duplicate pages"
+    "Doppelte Seiten": "Duplicate pages",
+    "Gesamter Text": "Full text",
+    "Automatischer Selbsttest": "Automatic self-test",
+    "Komponenten prüfen": "Check components"
   },
   "fr": {
     "Offene PDFs: {0}. Mit ungespeicherten Änderungen: {1}. Sitzung wiederherstellen?": "PDF ouverts : {0}. Avec des modifications non enregistrées : {1}. Restaurer la session ?",
@@ -3319,7 +3322,10 @@
     "Auf die Stelle für den Stempel klicken.": "Cliquez à l’emplacement du tampon.",
     "Mögliche doppelte Seite": "Page potentiellement dupliquée",
     "Abweichende Rechnungsdaten": "Dates de facture contradictoires",
-    "Doppelte Seiten": "Pages en double"
+    "Doppelte Seiten": "Pages en double",
+    "Gesamter Text": "Texte intégral",
+    "Automatischer Selbsttest": "Autotest automatique",
+    "Komponenten prüfen": "Vérifier les composants"
   },
   "es-ES": {
     "Offene PDFs: {0}. Mit ungespeicherten Änderungen: {1}. Sitzung wiederherstellen?": "PDF abiertos: {0}. Con cambios sin guardar: {1}. ¿Restaurar la sesión?",
@@ -4980,7 +4986,10 @@
     "Auf die Stelle für den Stempel klicken.": "Haz clic donde quieras el sello.",
     "Mögliche doppelte Seite": "Posible página duplicada",
     "Abweichende Rechnungsdaten": "Fechas de factura contradictorias",
-    "Doppelte Seiten": "Páginas duplicadas"
+    "Doppelte Seiten": "Páginas duplicadas",
+    "Gesamter Text": "Texto completo",
+    "Automatischer Selbsttest": "Autodiagnóstico automático",
+    "Komponenten prüfen": "Revisar componentes"
   },
   "nl": {
     "Offene PDFs: {0}. Mit ungespeicherten Änderungen: {1}. Sitzung wiederherstellen?": "Geopende pdf’s: {0}. Met niet-opgeslagen wijzigingen: {1}. Sessie herstellen?",
@@ -6641,7 +6650,10 @@
     "Auf die Stelle für den Stempel klicken.": "Klik op de plek voor de stempel.",
     "Mögliche doppelte Seite": "Mogelijk dubbele pagina",
     "Abweichende Rechnungsdaten": "Tegenstrijdige factuurdatums",
-    "Doppelte Seiten": "Dubbele pagina’s"
+    "Doppelte Seiten": "Dubbele pagina’s",
+    "Gesamter Text": "Volledige tekst",
+    "Automatischer Selbsttest": "Automatische zelftest",
+    "Komponenten prüfen": "Onderdelen controleren"
   },
   "it": {
     "Offene PDFs: {0}. Mit ungespeicherten Änderungen: {1}. Sitzung wiederherstellen?": "PDF aperti: {0}. Con modifiche non salvate: {1}. Ripristinare la sessione?",
@@ -8302,7 +8314,10 @@
     "Auf die Stelle für den Stempel klicken.": "Fai clic dove inserire il timbro.",
     "Mögliche doppelte Seite": "Possibile pagina duplicata",
     "Abweichende Rechnungsdaten": "Date di fattura discordanti",
-    "Doppelte Seiten": "Pagine duplicate"
+    "Doppelte Seiten": "Pagine duplicate",
+    "Gesamter Text": "Testo completo",
+    "Automatischer Selbsttest": "Autodiagnosi automatica",
+    "Komponenten prüfen": "Verifica componenti"
   },
   "pt-PT": {
     "Offene PDFs: {0}. Mit ungespeicherten Änderungen: {1}. Sitzung wiederherstellen?": "PDF abertos: {0}. Com alterações por guardar: {1}. Restaurar a sessão?",
@@ -9963,7 +9978,10 @@
     "Auf die Stelle für den Stempel klicken.": "Clique onde colocar o carimbo.",
     "Mögliche doppelte Seite": "Possível página duplicada",
     "Abweichende Rechnungsdaten": "Datas de fatura incompatíveis",
-    "Doppelte Seiten": "Páginas duplicadas"
+    "Doppelte Seiten": "Páginas duplicadas",
+    "Gesamter Text": "Texto completo",
+    "Automatischer Selbsttest": "Autoteste automático",
+    "Komponenten prüfen": "Verificar componentes"
   },
   "pl": {
     "Offene PDFs: {0}. Mit ungespeicherten Änderungen: {1}. Sitzung wiederherstellen?": "Otwarte pliki PDF: {0}. Z niezapisanymi zmianami: {1}. Przywrócić sesję?",
@@ -11624,7 +11642,10 @@
     "Auf die Stelle für den Stempel klicken.": "Kliknij miejsce na stempel.",
     "Mögliche doppelte Seite": "Możliwy duplikat strony",
     "Abweichende Rechnungsdaten": "Sprzeczne daty faktury",
-    "Doppelte Seiten": "Powielone strony"
+    "Doppelte Seiten": "Powielone strony",
+    "Gesamter Text": "Cały tekst",
+    "Automatischer Selbsttest": "Automatyczny autotest",
+    "Komponenten prüfen": "Sprawdź składniki"
   },
   "cs": {
     "Offene PDFs: {0}. Mit ungespeicherten Änderungen: {1}. Sitzung wiederherstellen?": "Otevřené soubory PDF: {0}. S neuloženými změnami: {1}. Obnovit relaci?",
@@ -13285,7 +13306,10 @@
     "Auf die Stelle für den Stempel klicken.": "Klikněte na místo pro razítko.",
     "Mögliche doppelte Seite": "Možná duplicitní stránka",
     "Abweichende Rechnungsdaten": "Rozdílná data faktury",
-    "Doppelte Seiten": "Duplicitní stránky"
+    "Doppelte Seiten": "Duplicitní stránky",
+    "Gesamter Text": "Celý text",
+    "Automatischer Selbsttest": "Automatický test",
+    "Komponenten prüfen": "Zkontrolovat součásti"
   },
   "da": {
     "Offene PDFs: {0}. Mit ungespeicherten Änderungen: {1}. Sitzung wiederherstellen?": "Åbne PDF-filer: {0}. Med ændringer, der ikke er gemt: {1}. Gendan sessionen?",
@@ -14946,7 +14970,10 @@
     "Auf die Stelle für den Stempel klicken.": "Klik på stedet til stemplet.",
     "Mögliche doppelte Seite": "Mulig dubletside",
     "Abweichende Rechnungsdaten": "Modstridende fakturadatoer",
-    "Doppelte Seiten": "Dubletsider"
+    "Doppelte Seiten": "Dubletsider",
+    "Gesamter Text": "Hele teksten",
+    "Automatischer Selbsttest": "Automatisk selvtest",
+    "Komponenten prüfen": "Kontrollér komponenter"
   },
   "sv-SE": {
     "Offene PDFs: {0}. Mit ungespeicherten Änderungen: {1}. Sitzung wiederherstellen?": "Öppna PDF-filer: {0}. Med osparade ändringar: {1}. Återställ sessionen?",
@@ -16607,7 +16634,10 @@
     "Auf die Stelle für den Stempel klicken.": "Klicka där stämpeln ska sitta.",
     "Mögliche doppelte Seite": "Möjlig dubblettsida",
     "Abweichende Rechnungsdaten": "Motstridiga fakturadatum",
-    "Doppelte Seiten": "Dubblettsidor"
+    "Doppelte Seiten": "Dubblettsidor",
+    "Gesamter Text": "Hela texten",
+    "Automatischer Selbsttest": "Automatiskt självtest",
+    "Komponenten prüfen": "Kontrollera komponenter"
   },
   "nb-NO": {
     "Offene PDFs: {0}. Mit ungespeicherten Änderungen: {1}. Sitzung wiederherstellen?": "Åpne PDF-filer: {0}. Med ulagrede endringer: {1}. Gjenopprette økten?",
@@ -18268,7 +18298,10 @@
     "Auf die Stelle für den Stempel klicken.": "Klikk der stempelet skal stå.",
     "Mögliche doppelte Seite": "Mulig duplikatside",
     "Abweichende Rechnungsdaten": "Motstridende fakturadatoer",
-    "Doppelte Seiten": "Duplikatsider"
+    "Doppelte Seiten": "Duplikatsider",
+    "Gesamter Text": "Hele teksten",
+    "Automatischer Selbsttest": "Automatisk selvtest",
+    "Komponenten prüfen": "Kontroller komponenter"
   },
   "fi": {
     "Offene PDFs: {0}. Mit ungespeicherten Änderungen: {1}. Sitzung wiederherstellen?": "Avoimia PDF-tiedostoja: {0}. Tallentamattomia muutoksia sisältäviä: {1}. Palautetaanko istunto?",
@@ -19929,7 +19962,10 @@
     "Auf die Stelle für den Stempel klicken.": "Napsauta leiman paikkaa.",
     "Mögliche doppelte Seite": "Mahdollinen sivun kaksoiskappale",
     "Abweichende Rechnungsdaten": "Ristiriitaiset laskupäivät",
-    "Doppelte Seiten": "Sivujen kaksoiskappaleet"
+    "Doppelte Seiten": "Sivujen kaksoiskappaleet",
+    "Gesamter Text": "Koko teksti",
+    "Automatischer Selbsttest": "Automaattinen itsetesti",
+    "Komponenten prüfen": "Tarkista osat"
   },
   "tr": {
     "Offene PDFs: {0}. Mit ungespeicherten Änderungen: {1}. Sitzung wiederherstellen?": "Açık PDF sayısı: {0}. Kaydedilmemiş değişiklik içeren: {1}. Oturum geri yüklensin mi?",
@@ -21590,7 +21626,10 @@
     "Auf die Stelle für den Stempel klicken.": "Damga konumuna tıklayın.",
     "Mögliche doppelte Seite": "Olası yinelenen sayfa",
     "Abweichende Rechnungsdaten": "Çelişen fatura tarihleri",
-    "Doppelte Seiten": "Yinelenen sayfalar"
+    "Doppelte Seiten": "Yinelenen sayfalar",
+    "Gesamter Text": "Tüm metin",
+    "Automatischer Selbsttest": "Otomatik öz sınama",
+    "Komponenten prüfen": "Bileşenleri kontrol et"
   },
   "uk": {
     "Offene PDFs: {0}. Mit ungespeicherten Änderungen: {1}. Sitzung wiederherstellen?": "Відкриті PDF: {0}. З незбереженими змінами: {1}. Відновити сеанс?",
@@ -23251,7 +23290,10 @@
     "Auf die Stelle für den Stempel klicken.": "Клацніть місце для штампа.",
     "Mögliche doppelte Seite": "Можливий дублікат сторінки",
     "Abweichende Rechnungsdaten": "Суперечливі дати рахунка",
-    "Doppelte Seiten": "Дублікати сторінок"
+    "Doppelte Seiten": "Дублікати сторінок",
+    "Gesamter Text": "Увесь текст",
+    "Automatischer Selbsttest": "Автоматична самоперевірка",
+    "Komponenten prüfen": "Перевірити компоненти"
   },
   "el": {
     "Offene PDFs: {0}. Mit ungespeicherten Änderungen: {1}. Sitzung wiederherstellen?": "Ανοιχτά PDF: {0}. Με μη αποθηκευμένες αλλαγές: {1}. Επαναφορά συνεδρίας;",
@@ -24912,7 +24954,10 @@
     "Auf die Stelle für den Stempel klicken.": "Κάντε κλικ στη θέση της σφραγίδας.",
     "Mögliche doppelte Seite": "Πιθανή διπλότυπη σελίδα",
     "Abweichende Rechnungsdaten": "Αντικρουόμενες ημερομηνίες τιμολογίου",
-    "Doppelte Seiten": "Διπλότυπες σελίδες"
+    "Doppelte Seiten": "Διπλότυπες σελίδες",
+    "Gesamter Text": "Όλο το κείμενο",
+    "Automatischer Selbsttest": "Αυτόματος αυτοέλεγχος",
+    "Komponenten prüfen": "Έλεγχος στοιχείων"
   },
   "ja": {
     "Offene PDFs: {0}. Mit ungespeicherten Änderungen: {1}. Sitzung wiederherstellen?": "開いていた PDF：{0} 件。未保存の変更がある PDF：{1} 件。セッションを復元しますか？",
@@ -26573,7 +26618,10 @@
     "Auf die Stelle für den Stempel klicken.": "スタンプの位置をクリックしてください。",
     "Mögliche doppelte Seite": "重複ページの可能性",
     "Abweichende Rechnungsdaten": "請求日の不一致",
-    "Doppelte Seiten": "重複ページ"
+    "Doppelte Seiten": "重複ページ",
+    "Gesamter Text": "全文",
+    "Automatischer Selbsttest": "自動セルフテスト",
+    "Komponenten prüfen": "構成要素を確認"
   },
   "ko": {
     "Offene PDFs: {0}. Mit ungespeicherten Änderungen: {1}. Sitzung wiederherstellen?": "열린 PDF: {0}개. 저장하지 않은 변경 사항이 있는 PDF: {1}개. 세션을 복원할까요?",
@@ -28234,7 +28282,10 @@
     "Auf die Stelle für den Stempel klicken.": "스탬프 위치를 클릭하세요.",
     "Mögliche doppelte Seite": "중복 페이지 의심",
     "Abweichende Rechnungsdaten": "청구일 불일치",
-    "Doppelte Seiten": "중복 페이지"
+    "Doppelte Seiten": "중복 페이지",
+    "Gesamter Text": "전체 텍스트",
+    "Automatischer Selbsttest": "자동 자체 검사",
+    "Komponenten prüfen": "구성 요소 확인"
   },
   "ar": {
     "Offene PDFs: {0}. Mit ungespeicherten Änderungen: {1}. Sitzung wiederherstellen?": "ملفات PDF المفتوحة: {0}. الملفات التي تحتوي على تغييرات غير محفوظة: {1}. هل تريد استعادة الجلسة؟",
@@ -29895,7 +29946,10 @@
     "Auf die Stelle für den Stempel klicken.": "انقر على موضع الختم.",
     "Mögliche doppelte Seite": "صفحة مكررة محتملة",
     "Abweichende Rechnungsdaten": "تواريخ فاتورة متعارضة",
-    "Doppelte Seiten": "صفحات مكررة"
+    "Doppelte Seiten": "صفحات مكررة",
+    "Gesamter Text": "النص الكامل",
+    "Automatischer Selbsttest": "اختبار ذاتي تلقائي",
+    "Komponenten prüfen": "فحص المكونات"
   },
   "he": {
     "Offene PDFs: {0}. Mit ungespeicherten Änderungen: {1}. Sitzung wiederherstellen?": "קובצי PDF פתוחים: {0}. עם שינויים שלא נשמרו: {1}. לשחזר את ההפעלה?",
@@ -31556,6 +31610,9 @@
     "Auf die Stelle für den Stempel klicken.": "יש ללחוץ על מיקום החותמת.",
     "Mögliche doppelte Seite": "עמוד כפול אפשרי",
     "Abweichende Rechnungsdaten": "תאריכי חשבונית סותרים",
-    "Doppelte Seiten": "עמודים כפולים"
+    "Doppelte Seiten": "עמודים כפולים",
+    "Gesamter Text": "כל הטקסט",
+    "Automatischer Selbsttest": "בדיקה עצמית אוטומטית",
+    "Komponenten prüfen": "בדיקת רכיבים"
   }
 }

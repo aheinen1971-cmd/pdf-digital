@@ -48,7 +48,8 @@ def phase(root, stage):
 
     def interrupted(run):
         if run.records.get("3", {}).get("done"):
-            os._exit(37)
+            import ctypes
+            ctypes.windll.kernel32.TerminateProcess(ctypes.c_void_p(-1), 37)
         write(run)
 
     write = FormRun.write

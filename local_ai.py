@@ -9,7 +9,7 @@ import secrets
 import socket
 import time
 
-from PySide6.QtCore import QIODevice, QObject, QSaveFile, QStandardPaths, QTimer, QUrl, Signal
+from PySide6.QtCore import QLockFile, QIODevice, QObject, QSaveFile, QStandardPaths, QTimer, QUrl, Signal
 from PySide6.QtNetwork import QNetworkAccessManager, QNetworkProxy, QNetworkReply, QNetworkRequest
 
 
@@ -295,6 +295,13 @@ class _Runner(QObject):
         self.process = None
         self.watch = QTimer(self, interval=500)
         self.watch.timeout.connect(self.check_exit)
+        # Coordinate separate application instances sharing this local profile.
+        folder = Path(os.environ["LOCALAPPDATA"]) / "PDF Werkbank"
+        folder.mkdir(exist_ok=True, parents=True)
+        self.model_lock = QLockFile(str(folder / "inference.lock"))
+        self.model_lock.setStaleLockTime(0)
+        self.retry_slot = QTimer(self, singleShot=True, interval=500)
+        self.retry_slot.timeout.connect(self.acquire_slot)
         atexit.register(self.terminate_child)
         self.manager = QNetworkAccessManager(self)
         self.manager.setProxy(QNetworkProxy(QNetworkProxy.ProxyType.NoProxy))
@@ -313,6 +320,22 @@ class _Runner(QObject):
         if self.ready and self.running():
             self.complete_text()
             return
+        self.wait_until = time.monotonic() + 180
+        self.acquire_slot()
+
+    def acquire_slot(self):
+        if not self.active:
+            return
+        if self.running() or (not self.model_lock.isLocked() and not self.model_lock.tryLock(0)):
+            if time.monotonic() >= self.wait_until:
+                self.fail("Das lokale Modell konnte nicht rechtzeitig geladen werden.")
+                return
+            if not getattr(self,"slot_notice",False):
+                self.status.emit("Wartet")
+                self.slot_notice=True
+            self.retry_slot.start()
+            return
+        self.slot_notice=False
         try:
             with socket.socket() as reservation:
                 reservation.bind(("127.0.0.1", 0))
@@ -396,6 +419,8 @@ class _Runner(QObject):
     def fail(self, message):
         self.timer.stop()
         self.active = False
+        if not self.ready:
+            self.terminate_child()
         self.failed.emit(message)
 
     def running(self):
@@ -403,14 +428,22 @@ class _Runner(QObject):
 
     def terminate_child(self):
         if self.running():
-            self.process.kill()
-            self.process.wait(timeout=5)
+            try:
+                self.process.kill()
+                self.process.wait(timeout=5)
+            except (OSError, subprocess.TimeoutExpired):
+                if self.running():
+                    # Keep ownership while the OS is still releasing the model.
+                    return
         self.process = None
+        if self.model_lock.isLocked():
+            self.model_lock.unlock()
 
     def check_exit(self):
         if self.running():
             return
         self.watch.stop()
+        self.terminate_child()
         self.ready = False
         if self.active:
             self.stop()
@@ -422,8 +455,11 @@ class _Runner(QObject):
         self.timer.stop()
         if self.pending is not None:
             self.pending.abort()
+        self.retry_slot.stop()
         self.watch.stop()
         self.terminate_child()
+        if self.running():
+            self.watch.start()
 
 
 

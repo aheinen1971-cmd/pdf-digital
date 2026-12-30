@@ -89,7 +89,7 @@ from plan_measure import (EPSILON, MAX_VERTICES, MEASURE_MODES, METRES_PER_POINT
                           alignment, decode_project, encode_project, measurement_group_totals, measurement_rows, snap_point, vector_geometry,
                           CountedSymbol, add_cutout, move_vertex, numbered_symbols, polygon_perimeter)
 
-VERSION = (1, 116, 0)
+VERSION = (1, 117, 0)
 APP_TITLE = "PDF Digital"
 APP_SLOGAN = "Alles finden und bearbeiten"
 UI_LANGUAGES = {
@@ -1367,6 +1367,42 @@ class ScanFieldPreview(QLabel):
             self.setCursor(Qt.CursorShape.OpenHandCursor)
 
 
+def component_check(root):
+    """Read only bundled files. Never read a document or start the AI."""
+    from ocr_languages import LANGUAGES
+    problems=[]
+    notes={}
+    for filename in ["document_tools.py", "local_ai.py", "shared_ai.py", "read_aloud.exe",
+                     "pdf-werkbank.ico", "LICENSE", "ki/runtime/llama-server.exe",
+                     *("tessdata/"+code+".traineddata" for code in LANGUAGES)]:
+        try:
+            if not (root/filename).is_file() or (root/filename).stat().st_size==0:
+                problems.append(filename)
+        except OSError:
+            problems.append(filename)
+    for filename in ("ui_languages.json","release_notes.json"):
+        try:
+            data=json.loads((root/filename).read_bytes())
+            if not isinstance(data,dict):
+                raise ValueError
+            news = filename=="release_notes.json"
+            if news:
+                if data.get("version")!=".".join(map(str,VERSION)) or not isinstance(data.get("notes"),dict):
+                    raise ValueError
+                data=data["notes"]
+            for lang in UI_LANGUAGES:
+                if lang=="de" and not news:
+                    continue
+                entry=data.get(lang)
+                if news and isinstance(entry,str) and entry.strip():
+                    notes[lang]=entry
+                elif news or not isinstance(entry,dict) or not entry.get("Automatischer Selbsttest"):
+                    problems.append(filename+" ("+lang+")")
+        except (OSError,ValueError,TypeError):
+            problems.append(filename)
+    return notes, problems
+
+
 class Window(QMainWindow):
     def __init__(self):
         super().__init__()
@@ -1625,6 +1661,9 @@ class Window(QMainWindow):
             action.setShortcut(key)
             action.triggered.connect(callback)
             self.addAction(action)
+        self.release_texts, self.component_issues = component_check(Path(__file__).parent)
+        if self.component_issues:
+            self.statusBar().showMessage(self.ui("Komponenten prüfen")+" · "+", ".join(self.component_issues),15000)
 
     @property
     def current(self):
@@ -4144,7 +4183,10 @@ class Window(QMainWindow):
         if not page.rect.contains(display):
             return None
         point = display * page.derotation_matrix
-        snapped = snap_point(point, self.measurement_geometry(), 9 / self.scale)
+        if self.measure_assist == "Aus":
+            return point
+        # Avoid pulling remote vertices onto the pointer at small zoom levels.
+        snapped = snap_point(point, self.measurement_geometry(), min(18,9 / self.scale))
         if snapped is not None and page.rect.contains(snapped * page.rotation_matrix):
             if hover:
                 self.measure_snap_hit = True
@@ -13397,12 +13439,29 @@ class Window(QMainWindow):
         title.setStyleSheet("font-size: 20px; font-weight: bold;")
         layout.addWidget(title)
         layout.addWidget(QLabel(self.ui(APP_SLOGAN)))
-        details = QLabel(self.ui("PDFs bearbeiten, scannen, prüfen, messen und drucken.\n"
-                         "Quellcode unter AGPL-3.0-only.\n\n"
-                         "Neu in dieser Version: Scan-Dubletten prüfen und aus fertigen PDFs "
-                         "zum Originalscan oder zur Excel-Zelle springen."))
+        self.release_texts, self.component_issues = component_check(Path(__file__).parent)
+        heading = QLabel(self.ui("Was ist neu?"))
+        heading.setStyleSheet("font-weight:600; margin-top:10px")
+        layout.addWidget(heading)
+        details = QLabel(self.release_texts.get(self.ui_language, self.ui("Komponenten prüfen")))
+        details.setObjectName("releaseNotes")
+        details.setTextFormat(Qt.TextFormat.PlainText)
         details.setWordWrap(True)
         layout.addWidget(details)
+        health = QLabel(self.ui("Automatischer Selbsttest")+" · "+(
+            self.ui("Komponenten prüfen")+" · "+", ".join(self.component_issues)
+            if self.component_issues else self.ui("Keine Hinweise gefunden.")))
+        health.setObjectName("componentHealth")
+        health.setWordWrap(True)
+        health.setStyleSheet("padding:10px; border-left:4px solid "+
+                            ("#ce8435" if self.component_issues else "#259466"))
+        layout.addWidget(health)
+        update = QPushButton(self.ui("Update"))
+        update.setObjectName("infoUpdate")
+        update.clicked.connect(dialog.accept)
+        layout.addWidget(update)
+        license_note=QLabel("AGPL-3.0-only")
+        layout.addWidget(license_note)
         buttons = QDialogButtonBox(QDialogButtonBox.StandardButton.Close)
         buttons.button(QDialogButtonBox.StandardButton.Close).setText(self.ui("Schließen"))
         buttons.addButton(self.ui("Lizenz anzeigen"), QDialogButtonBox.ButtonRole.ActionRole).clicked.connect(
@@ -13411,8 +13470,9 @@ class Window(QMainWindow):
             lambda: QDesktopServices.openUrl(QUrl("https://github.com/aheinen1971-cmd/pdf-digital")))
         buttons.rejected.connect(dialog.reject)
         layout.addWidget(buttons)
-        dialog.resize(550, 260)
-        dialog.exec()
+        dialog.resize(560, 370)
+        if dialog.exec()==QDialog.DialogCode.Accepted:
+            self.open_update_center()
 
     def show_program_license(self, parent):
         try:

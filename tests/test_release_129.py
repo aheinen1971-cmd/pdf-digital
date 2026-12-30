@@ -112,21 +112,21 @@ with TemporaryDirectory(ignore_cleanup_errors=True) as temporary:
     window.tools.setCurrentIndex(index)
     widgets = [window.ribbon.itemAt(row).widget() for row in range(window.ribbon.count())]
     version = ".".join(map(str, VERSION))
-    assert any(isinstance(widget, QLabel) and version in widget.text() for widget in widgets)
-    button = next(widget for widget in widgets if isinstance(widget, QPushButton) and widget.text() == "Info zu PDF Werkbank")
+    assert version in window.windowTitle()
+    button = next(widget for widget in widgets if isinstance(widget, QPushButton) and widget.text() == "Info")
     visited = []
     def info_dialog(dialog):
         visited.append(dialog.windowTitle())
-        if dialog.windowTitle() == "Info zu PDF Werkbank":
+        if dialog.windowTitle() == "Info zu PDF Digital":
             assert any(version in label.text() for label in dialog.findChildren(QLabel))
-            assert any(button.text() == "Update-Info" for button in dialog.findChildren(QPushButton))
+            assert any(button.text() == "Update" for button in dialog.findChildren(QPushButton))
             next(button for button in dialog.findChildren(QPushButton) if button.text() == "Lizenz anzeigen").click()
         else:
             assert "GNU AFFERO GENERAL PUBLIC LICENSE" in dialog.findChild(QPlainTextEdit).toPlainText()
         return QDialog.DialogCode.Rejected
     with patch.object(QDialog, "exec", info_dialog):
-        button.click()
-    assert visited == ["Info zu PDF Werkbank", "Lizenz · PDF Werkbank"]
+        next(a for a in button.menu().actions() if a.text()=="Info zu PDF Digital").trigger()
+    assert visited == ["Info zu PDF Digital", "Lizenz · PDF Digital"]
     window.close_tab(0)
 
 print("Raum- und Gewerkezuweisung, alte Projekte, numerische Excel-Gruppensummen und Info-Bereich geprüft.")

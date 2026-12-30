@@ -95,7 +95,7 @@ class Service(QObject):
         self.waiting = deque()
         self.current = None
         self.closing = False
-        self.idle = QTimer(self, singleShot=True, interval=180000)
+        self.idle = QTimer(self, singleShot=True, interval=45000)
         self.idle.timeout.connect(runner.stop)
         self.server = QTcpServer(self)
         self.server.newConnection.connect(self.accept)
@@ -151,7 +151,9 @@ class Service(QObject):
             self.current.status.emit(text)
 
     def submit(self, client, body):
-        if self.closing or len(self.waiting) >= 8:
+        self.waiting = deque(job for job in self.waiting if isValid(job[0]))
+        if (self.closing or len(self.waiting) >= 8 or self.current is client
+                or any(c is client for c, _ in self.waiting)):
             return False
         self.idle.stop()
         self.waiting.append((client, body))
