@@ -286,6 +286,9 @@ class InvoiceReview:
         rows = [(1, ui("Angabe nicht gefunden") + " · " + ui(k))
                 for k in self.required if k not in self.fields]
         issued, due = self.dates.values()
+        if len(set(issued) - {None}) > 1:
+            rows.extend((page, ui("Abweichende Rechnungsdaten"))
+                        for page in sorted({p for d,p in issued.items() if d is not None}))
         if len(issued)==len(due)==1 and None not in issued and None not in due:
             if min(due) < min(issued):
                 for page in sorted(set(issued.values()) | set(due.values())):

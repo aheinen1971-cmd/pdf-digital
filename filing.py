@@ -10,20 +10,23 @@ from pathlib import Path
 import pymupdf as pdf
 
 
+def visual_key(page):
+    import hashlib
+    size = page.rect
+    scale = min(1.5, 1200 / max(size.width, size.height, 1))
+    raster = page.get_pixmap(matrix=pdf.Matrix(scale, scale), alpha=False, annots=True)
+    return (size.width, size.height, hashlib.sha256(raster.samples_mv).digest())
+
+
 def duplicate_pages(doc, progress=lambda index: True):
     """Compare rendered pages, keeping only fixed-size digests. Never remove pages."""
-    import hashlib
     seen = {}
     pairs = []
     for index in range(len(doc)):
         if not progress(index):
             return None
         page = doc[index]
-        size = page.rect
-        scale = min(1.5, 1200 / max(size.width, size.height, 1))
-        raster = page.get_pixmap(matrix=pdf.Matrix(scale, scale), alpha=False, annots=True)
-        key = (size.width, size.height, hashlib.sha256(raster.samples_mv).digest())
-        del raster
+        key = visual_key(page)
         first = seen.setdefault(key, index)
         if first != index:
             pairs.append((first, index))

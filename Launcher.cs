@@ -512,6 +512,7 @@ internal static class Launcher
                     CopyResource("assistants.py", Path.Combine(app, "assistants.py"));
                     CopyResource("recovery.py", Path.Combine(app, "recovery.py"));
                     CopyResource("pdf_standards.py", Path.Combine(app, "pdf_standards.py"));
+                    CopyResource("document_tools.py", Path.Combine(app, "document_tools.py"));
                     CopyResource("document_review.py", Path.Combine(app, "document_review.py"));
                     CopyResource("filing.py", Path.Combine(app, "filing.py"));
                     CopyResource("preferences.py", Path.Combine(app, "preferences.py"));

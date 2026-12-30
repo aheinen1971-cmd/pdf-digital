@@ -1475,7 +1475,7 @@ class Window(QMainWindow):
                               ("Scan-Posteingang", self.scan_inbox), ("Rechnungseingang", self.invoice_review), ("Rechnungsordner", self.invoice_folder), ("Seite zuschneiden", lambda: self.set_mode("Zuschneiden")),
                               ("Bild verschieben", lambda: self.set_mode("Bild verschieben")), ("Bild ersetzen", lambda: self.set_mode("Bild ersetzen")),
                               ("Bild positionieren", lambda: self.set_mode("Bild positionieren"))]),
-            ("Dokument", [("Lesezeichen", self.bookmarks), ("Link einfügen", lambda: self.set_mode("Link")),
+            ("Dokument", [("Dokumentwerkzeuge", self.document_tools), ("Lesezeichen", self.bookmarks), ("Link einfügen", lambda: self.set_mode("Link")),
                            ("Textbausteine", self.text_snippets),
                            ("Seitenzahlen", self.add_page_numbers), ("Kopf- und Fußzeilen", self.headers_and_footers),
                            ("Anlagen", self.manage_attachments), ("Stempel", lambda: self.set_mode("Stempel"))]),
@@ -5262,6 +5262,10 @@ class Window(QMainWindow):
         label_groups()
         return ranges() if dialog.exec() == QDialog.DialogCode.Accepted else []
 
+    def document_tools(self, checked=False):
+        from document_tools import choose
+        choose(self, save_copy, page_selection)
+
     def bookmarks(self):
         session = self.current
         if not session:
@@ -5670,12 +5674,22 @@ class Window(QMainWindow):
 
     def put_stamp(self, page, point):
         settings = QSettings("PDF Werkbank", "PDF Werkbank")
+        from document_tools import stamp_choices, draw_stamp
+        dynamic = stamp_choices(self.ui, self.ui_language)
         entries = settings.value("stamp_presets", ["GEPRÜFT", "EINGEGANGEN"], list)
         value, ok = QInputDialog.getItem(self, self.ui("Stempel"), self.ui("Stempel wählen oder eigenen Text eingeben"),
-                                         [str(entry) for entry in entries], editable=True)
+                                         dynamic + [str(entry) for entry in entries], editable=True)
         value = value.strip()
         if not ok or not value:
             return False
+        if value in dynamic or value.encode("cp1252", "ignore").decode("cp1252") != value:
+            self.current.checkpoint("Stempel einfügen")
+            try:
+                draw_stamp(page, point, value, self.ui_language in ("he", "ar"))
+            except Exception:
+                self.current.undo()
+                raise
+            return True
         value.encode("cp1252")
         width = pdf.get_text_length(value, fontname="hebo", fontsize=12) + 16
         rectangle = pdf.Rect(point.x, point.y, point.x + width, point.y + 25)
@@ -9788,7 +9802,7 @@ class Window(QMainWindow):
         except Exception as exc:
             self.error(exc)
 
-    def document_assistant(self, checked=False, *, initial_tab=0):
+    def document_assistant(self, checked=False, *, initial_tab=0, full_review=False):
         from document_assistant import Assistant, explanation_ok
         from PySide6.QtWidgets import QTabWidget, QMenu
         import assistant_actions as actions
@@ -9895,6 +9909,9 @@ class Window(QMainWindow):
         findings = QListWidget()
         findings.setObjectName("reviewFindings")
         review_layout.addWidget(review_hint)
+        duplicates = QCheckBox(ui("Doppelte Seiten"))
+        duplicates.setChecked(full_review)
+        review_layout.addWidget(duplicates)
         review_layout.addWidget(review_start)
         privacy = QPushButton(ui("Persönliche Daten im Text suchen"))
         privacy.setObjectName("assistantPrivateText")
@@ -9932,12 +9949,15 @@ class Window(QMainWindow):
         review_timer = QTimer(dialog)
         reviewed = 0
 
+        seen_pages = {}
         invoice_check = None
         def start_review():
             nonlocal reviewed, invoice_check
             from document_assistant import InvoiceReview
             review_ai.hide()
             review_text.hide()
+            seen_pages.clear()
+            duplicates.setEnabled(False)
             invoice_check = InvoiceReview()
             findings.clear()
             reviewed = 0
@@ -9954,6 +9974,11 @@ class Window(QMainWindow):
             try:
                 page = session.doc[reviewed]
                 issues = review_page(page)
+                if duplicates.isChecked():
+                    from filing import visual_key
+                    first = seen_pages.setdefault(visual_key(page), reviewed+1)
+                    if first != reviewed+1:
+                        fill(findings, [(reviewed+1, ui("Mögliche doppelte Seite")+" · "+ui("Seite")+f" {first}")])
                 invoice_check.add(page.get_text(), reviewed+1)
             except Exception:
                 issues = ["Prüfung unvollständig"]
@@ -9963,6 +9988,7 @@ class Window(QMainWindow):
             if reviewed == len(session.doc):
                 review_timer.stop()
                 review_start.setEnabled(not engine.active)
+                duplicates.setEnabled(True)
                 fill(findings, invoice_check.findings(ui))
                 if not findings.count():
                     findings.addItem(ui("Keine Hinweise gefunden."))
@@ -10086,6 +10112,8 @@ class Window(QMainWindow):
                     filing.setText(ui("Unterordner") + " · " + " / ".join(parts))
                     filing.show()
                 review_start.setEnabled(True)
+                if full_review:
+                    start_review()
                 extra.setEnabled(True)
             except Exception as exc:
                 timer.stop()
