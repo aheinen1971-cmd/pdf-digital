@@ -1,4 +1,12 @@
-# PDF Digital 1.115.0 für Windows
+# PDF Digital 1.116.0 für Windows
+
+## PDF Digital 1.116.0 · Dokumentwerkzeuge
+
+Unter Dokument → Dokumentwerkzeuge finden Sie neun Werkzeuge. Aus erkannten Überschriften können Sie Lesezeichen auswählen und daraus ein anklickbares Inhaltsverzeichnis am Ende der PDF erstellen. Die geteilte Ansicht zeigt zwei Stellen unabhängig voneinander. Das bewegliche Lupenfenster und die Farbfilter erleichtern das Lesen, ohne das Original zu verändern.
+
+Datierte Stempel und fortlaufende Aktennummern erleichtern die Ablage. Kommentare lassen sich mit Seitennummer und Bildausschnitt als eigene PDF sichern. Der Dokumentenprüfer weist unter anderem auf mögliche Duplikate, leere Formularfelder und widersprüchliche Rechnungsdaten hin. Hinweise bitte am Original prüfen. Eine Signaturprüfung ersetzt er nicht.
+
+Alle neun Werkzeuge funktionieren lokal, kostenlos und ohne automatische Wasserzeichen. Beim ersten Online-Setup werden erforderliche Original-Laufzeitpakete einmalig heruntergeladen.
 
 ## Neu in 1.115.0 – Neujahrsedition
 
