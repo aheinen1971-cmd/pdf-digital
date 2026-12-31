@@ -1661,7 +1661,18 @@
     "Doppelte Seiten": "Duplicate pages",
     "Gesamter Text": "Full text",
     "Automatischer Selbsttest": "Automatic self-test",
-    "Komponenten prüfen": "Check components"
+    "Komponenten prüfen": "Check components",
+    "Bilder & Fotos": "Images & Photos",
+    "Fotos hinzufügen": "Add photos",
+    "Zwischenablage": "Clipboard",
+    "Drehwinkel": "Rotation",
+    "Helligkeit": "Brightness",
+    "Zurücksetzen": "Reset",
+    "Dateiformat": "File format",
+    "Qualität": "Quality",
+    "Dateigröße prüfen": "Check file size",
+    "Kein Bild in der Zwischenablage.": "No image on the clipboard.",
+    "Fotos hier ablegen. Kopien ohne GPS-Daten. GIF: erstes Bild. SVG: Rasterbild.": "Drop photos here. Copies omit GPS data. GIF: first frame. SVG: raster image."
   },
   "fr": {
     "Offene PDFs: {0}. Mit ungespeicherten Änderungen: {1}. Sitzung wiederherstellen?": "PDF ouverts : {0}. Avec des modifications non enregistrées : {1}. Restaurer la session ?",
@@ -3325,7 +3336,18 @@
     "Doppelte Seiten": "Pages en double",
     "Gesamter Text": "Texte intégral",
     "Automatischer Selbsttest": "Autotest automatique",
-    "Komponenten prüfen": "Vérifier les composants"
+    "Komponenten prüfen": "Vérifier les composants",
+    "Bilder & Fotos": "Images et photos",
+    "Fotos hinzufügen": "Ajouter des photos",
+    "Zwischenablage": "Presse-papiers",
+    "Drehwinkel": "Rotation",
+    "Helligkeit": "Luminosité",
+    "Zurücksetzen": "Réinitialiser",
+    "Dateiformat": "Format du fichier",
+    "Qualität": "Qualité",
+    "Dateigröße prüfen": "Vérifier la taille",
+    "Kein Bild in der Zwischenablage.": "Aucune image dans le presse-papiers.",
+    "Fotos hier ablegen. Kopien ohne GPS-Daten. GIF: erstes Bild. SVG: Rasterbild.": "Déposez vos photos ici. Copies sans GPS. GIF : première image. SVG : image matricielle."
   },
   "es-ES": {
     "Offene PDFs: {0}. Mit ungespeicherten Änderungen: {1}. Sitzung wiederherstellen?": "PDF abiertos: {0}. Con cambios sin guardar: {1}. ¿Restaurar la sesión?",
@@ -4989,7 +5011,18 @@
     "Doppelte Seiten": "Páginas duplicadas",
     "Gesamter Text": "Texto completo",
     "Automatischer Selbsttest": "Autodiagnóstico automático",
-    "Komponenten prüfen": "Revisar componentes"
+    "Komponenten prüfen": "Revisar componentes",
+    "Bilder & Fotos": "Imágenes y fotos",
+    "Fotos hinzufügen": "Añadir fotos",
+    "Zwischenablage": "Portapapeles",
+    "Drehwinkel": "Rotación",
+    "Helligkeit": "Brillo",
+    "Zurücksetzen": "Restablecer",
+    "Dateiformat": "Formato de archivo",
+    "Qualität": "Calidad",
+    "Dateigröße prüfen": "Comprobar tamaño",
+    "Kein Bild in der Zwischenablage.": "No hay imágenes en el portapapeles.",
+    "Fotos hier ablegen. Kopien ohne GPS-Daten. GIF: erstes Bild. SVG: Rasterbild.": "Suelta fotos aquí. Copias sin datos GPS. GIF: primer fotograma. SVG: imagen rasterizada."
   },
   "nl": {
     "Offene PDFs: {0}. Mit ungespeicherten Änderungen: {1}. Sitzung wiederherstellen?": "Geopende pdf’s: {0}. Met niet-opgeslagen wijzigingen: {1}. Sessie herstellen?",
@@ -6653,7 +6686,18 @@
     "Doppelte Seiten": "Dubbele pagina’s",
     "Gesamter Text": "Volledige tekst",
     "Automatischer Selbsttest": "Automatische zelftest",
-    "Komponenten prüfen": "Onderdelen controleren"
+    "Komponenten prüfen": "Onderdelen controleren",
+    "Bilder & Fotos": "Afbeeldingen en foto's",
+    "Fotos hinzufügen": "Foto's toevoegen",
+    "Zwischenablage": "Klembord",
+    "Drehwinkel": "Draaihoek",
+    "Helligkeit": "Helderheid",
+    "Zurücksetzen": "Herstellen",
+    "Dateiformat": "Bestandsindeling",
+    "Qualität": "Kwaliteit",
+    "Dateigröße prüfen": "Grootte controleren",
+    "Kein Bild in der Zwischenablage.": "Geen afbeelding op het klembord.",
+    "Fotos hier ablegen. Kopien ohne GPS-Daten. GIF: erstes Bild. SVG: Rasterbild.": "Sleep foto's hierheen. Kopieën zonder gps-gegevens. GIF: eerste beeld. SVG: rasterafbeelding."
   },
   "it": {
     "Offene PDFs: {0}. Mit ungespeicherten Änderungen: {1}. Sitzung wiederherstellen?": "PDF aperti: {0}. Con modifiche non salvate: {1}. Ripristinare la sessione?",
@@ -8317,7 +8361,18 @@
     "Doppelte Seiten": "Pagine duplicate",
     "Gesamter Text": "Testo completo",
     "Automatischer Selbsttest": "Autodiagnosi automatica",
-    "Komponenten prüfen": "Verifica componenti"
+    "Komponenten prüfen": "Verifica componenti",
+    "Bilder & Fotos": "Immagini e foto",
+    "Fotos hinzufügen": "Aggiungi foto",
+    "Zwischenablage": "Appunti",
+    "Drehwinkel": "Rotazione",
+    "Helligkeit": "Luminosità",
+    "Zurücksetzen": "Ripristina",
+    "Dateiformat": "Formato file",
+    "Qualität": "Qualità",
+    "Dateigröße prüfen": "Verifica dimensioni",
+    "Kein Bild in der Zwischenablage.": "Nessuna immagine negli appunti.",
+    "Fotos hier ablegen. Kopien ohne GPS-Daten. GIF: erstes Bild. SVG: Rasterbild.": "Trascina le foto qui. Copie senza dati GPS. GIF: primo fotogramma. SVG: immagine raster."
   },
   "pt-PT": {
     "Offene PDFs: {0}. Mit ungespeicherten Änderungen: {1}. Sitzung wiederherstellen?": "PDF abertos: {0}. Com alterações por guardar: {1}. Restaurar a sessão?",
@@ -9981,7 +10036,18 @@
     "Doppelte Seiten": "Páginas duplicadas",
     "Gesamter Text": "Texto completo",
     "Automatischer Selbsttest": "Autoteste automático",
-    "Komponenten prüfen": "Verificar componentes"
+    "Komponenten prüfen": "Verificar componentes",
+    "Bilder & Fotos": "Imagens e fotografias",
+    "Fotos hinzufügen": "Adicionar fotografias",
+    "Zwischenablage": "Área de transferência",
+    "Drehwinkel": "Rotação",
+    "Helligkeit": "Brilho",
+    "Zurücksetzen": "Repor",
+    "Dateiformat": "Formato do ficheiro",
+    "Qualität": "Qualidade",
+    "Dateigröße prüfen": "Verificar tamanho",
+    "Kein Bild in der Zwischenablage.": "Não há imagens na área de transferência.",
+    "Fotos hier ablegen. Kopien ohne GPS-Daten. GIF: erstes Bild. SVG: Rasterbild.": "Largue fotografias aqui. Cópias sem dados GPS. GIF: primeiro fotograma. SVG: imagem rasterizada."
   },
   "pl": {
     "Offene PDFs: {0}. Mit ungespeicherten Änderungen: {1}. Sitzung wiederherstellen?": "Otwarte pliki PDF: {0}. Z niezapisanymi zmianami: {1}. Przywrócić sesję?",
@@ -11645,7 +11711,18 @@
     "Doppelte Seiten": "Powielone strony",
     "Gesamter Text": "Cały tekst",
     "Automatischer Selbsttest": "Automatyczny autotest",
-    "Komponenten prüfen": "Sprawdź składniki"
+    "Komponenten prüfen": "Sprawdź składniki",
+    "Bilder & Fotos": "Obrazy i zdjęcia",
+    "Fotos hinzufügen": "Dodaj zdjęcia",
+    "Zwischenablage": "Schowek",
+    "Drehwinkel": "Kąt obrotu",
+    "Helligkeit": "Jasność",
+    "Zurücksetzen": "Resetuj",
+    "Dateiformat": "Format pliku",
+    "Qualität": "Jakość",
+    "Dateigröße prüfen": "Sprawdź rozmiar",
+    "Kein Bild in der Zwischenablage.": "Brak obrazu w schowku.",
+    "Fotos hier ablegen. Kopien ohne GPS-Daten. GIF: erstes Bild. SVG: Rasterbild.": "Upuść zdjęcia tutaj. Kopie bez danych GPS. GIF: pierwsza klatka. SVG: obraz rastrowy."
   },
   "cs": {
     "Offene PDFs: {0}. Mit ungespeicherten Änderungen: {1}. Sitzung wiederherstellen?": "Otevřené soubory PDF: {0}. S neuloženými změnami: {1}. Obnovit relaci?",
@@ -13309,7 +13386,18 @@
     "Doppelte Seiten": "Duplicitní stránky",
     "Gesamter Text": "Celý text",
     "Automatischer Selbsttest": "Automatický test",
-    "Komponenten prüfen": "Zkontrolovat součásti"
+    "Komponenten prüfen": "Zkontrolovat součásti",
+    "Bilder & Fotos": "Obrázky a fotografie",
+    "Fotos hinzufügen": "Přidat fotografie",
+    "Zwischenablage": "Schránka",
+    "Drehwinkel": "Úhel otočení",
+    "Helligkeit": "Jas",
+    "Zurücksetzen": "Obnovit",
+    "Dateiformat": "Formát souboru",
+    "Qualität": "Kvalita",
+    "Dateigröße prüfen": "Zjistit velikost",
+    "Kein Bild in der Zwischenablage.": "Ve schránce není obrázek.",
+    "Fotos hier ablegen. Kopien ohne GPS-Daten. GIF: erstes Bild. SVG: Rasterbild.": "Sem přetáhněte fotografie. Kopie bez údajů GPS. GIF: první snímek. SVG: rastrový obrázek."
   },
   "da": {
     "Offene PDFs: {0}. Mit ungespeicherten Änderungen: {1}. Sitzung wiederherstellen?": "Åbne PDF-filer: {0}. Med ændringer, der ikke er gemt: {1}. Gendan sessionen?",
@@ -14973,7 +15061,18 @@
     "Doppelte Seiten": "Dubletsider",
     "Gesamter Text": "Hele teksten",
     "Automatischer Selbsttest": "Automatisk selvtest",
-    "Komponenten prüfen": "Kontrollér komponenter"
+    "Komponenten prüfen": "Kontrollér komponenter",
+    "Bilder & Fotos": "Billeder og fotos",
+    "Fotos hinzufügen": "Tilføj fotos",
+    "Zwischenablage": "Udklipsholder",
+    "Drehwinkel": "Drejning",
+    "Helligkeit": "Lysstyrke",
+    "Zurücksetzen": "Nulstil",
+    "Dateiformat": "Filformat",
+    "Qualität": "Kvalitet",
+    "Dateigröße prüfen": "Tjek filstørrelse",
+    "Kein Bild in der Zwischenablage.": "Intet billede i udklipsholderen.",
+    "Fotos hier ablegen. Kopien ohne GPS-Daten. GIF: erstes Bild. SVG: Rasterbild.": "Slip fotos her. Kopier uden GPS-data. GIF: første billede. SVG: rasterbillede."
   },
   "sv-SE": {
     "Offene PDFs: {0}. Mit ungespeicherten Änderungen: {1}. Sitzung wiederherstellen?": "Öppna PDF-filer: {0}. Med osparade ändringar: {1}. Återställ sessionen?",
@@ -16637,7 +16736,18 @@
     "Doppelte Seiten": "Dubblettsidor",
     "Gesamter Text": "Hela texten",
     "Automatischer Selbsttest": "Automatiskt självtest",
-    "Komponenten prüfen": "Kontrollera komponenter"
+    "Komponenten prüfen": "Kontrollera komponenter",
+    "Bilder & Fotos": "Bilder och foton",
+    "Fotos hinzufügen": "Lägg till foton",
+    "Zwischenablage": "Urklipp",
+    "Drehwinkel": "Rotation",
+    "Helligkeit": "Ljusstyrka",
+    "Zurücksetzen": "Återställ",
+    "Dateiformat": "Filformat",
+    "Qualität": "Kvalitet",
+    "Dateigröße prüfen": "Kontrollera storlek",
+    "Kein Bild in der Zwischenablage.": "Ingen bild i urklipp.",
+    "Fotos hier ablegen. Kopien ohne GPS-Daten. GIF: erstes Bild. SVG: Rasterbild.": "Släpp foton här. Kopior utan GPS-data. GIF: första bildrutan. SVG: rasterbild."
   },
   "nb-NO": {
     "Offene PDFs: {0}. Mit ungespeicherten Änderungen: {1}. Sitzung wiederherstellen?": "Åpne PDF-filer: {0}. Med ulagrede endringer: {1}. Gjenopprette økten?",
@@ -18301,7 +18411,18 @@
     "Doppelte Seiten": "Duplikatsider",
     "Gesamter Text": "Hele teksten",
     "Automatischer Selbsttest": "Automatisk selvtest",
-    "Komponenten prüfen": "Kontroller komponenter"
+    "Komponenten prüfen": "Kontroller komponenter",
+    "Bilder & Fotos": "Bilder og foto",
+    "Fotos hinzufügen": "Legg til bilder",
+    "Zwischenablage": "Utklippstavle",
+    "Drehwinkel": "Rotasjon",
+    "Helligkeit": "Lysstyrke",
+    "Zurücksetzen": "Tilbakestill",
+    "Dateiformat": "Filformat",
+    "Qualität": "Kvalitet",
+    "Dateigröße prüfen": "Sjekk filstørrelse",
+    "Kein Bild in der Zwischenablage.": "Ingen bilder på utklippstavlen.",
+    "Fotos hier ablegen. Kopien ohne GPS-Daten. GIF: erstes Bild. SVG: Rasterbild.": "Slipp bilder her. Kopier uten GPS-data. GIF: første bilde. SVG: rasterbilde."
   },
   "fi": {
     "Offene PDFs: {0}. Mit ungespeicherten Änderungen: {1}. Sitzung wiederherstellen?": "Avoimia PDF-tiedostoja: {0}. Tallentamattomia muutoksia sisältäviä: {1}. Palautetaanko istunto?",
@@ -19965,7 +20086,18 @@
     "Doppelte Seiten": "Sivujen kaksoiskappaleet",
     "Gesamter Text": "Koko teksti",
     "Automatischer Selbsttest": "Automaattinen itsetesti",
-    "Komponenten prüfen": "Tarkista osat"
+    "Komponenten prüfen": "Tarkista osat",
+    "Bilder & Fotos": "Kuvat ja valokuvat",
+    "Fotos hinzufügen": "Lisää kuvia",
+    "Zwischenablage": "Leikepöytä",
+    "Drehwinkel": "Kiertokulma",
+    "Helligkeit": "Kirkkaus",
+    "Zurücksetzen": "Palauta",
+    "Dateiformat": "Tiedostomuoto",
+    "Qualität": "Laatu",
+    "Dateigröße prüfen": "Tarkista koko",
+    "Kein Bild in der Zwischenablage.": "Leikepöydällä ei ole kuvaa.",
+    "Fotos hier ablegen. Kopien ohne GPS-Daten. GIF: erstes Bild. SVG: Rasterbild.": "Pudota kuvat tähän. Kopiot ilman GPS-tietoja. GIF: ensimmäinen ruutu. SVG: rasterikuva."
   },
   "tr": {
     "Offene PDFs: {0}. Mit ungespeicherten Änderungen: {1}. Sitzung wiederherstellen?": "Açık PDF sayısı: {0}. Kaydedilmemiş değişiklik içeren: {1}. Oturum geri yüklensin mi?",
@@ -21629,7 +21761,18 @@
     "Doppelte Seiten": "Yinelenen sayfalar",
     "Gesamter Text": "Tüm metin",
     "Automatischer Selbsttest": "Otomatik öz sınama",
-    "Komponenten prüfen": "Bileşenleri kontrol et"
+    "Komponenten prüfen": "Bileşenleri kontrol et",
+    "Bilder & Fotos": "Resimler ve fotoğraflar",
+    "Fotos hinzufügen": "Fotoğraf ekle",
+    "Zwischenablage": "Pano",
+    "Drehwinkel": "Döndürme açısı",
+    "Helligkeit": "Parlaklık",
+    "Zurücksetzen": "Sıfırla",
+    "Dateiformat": "Dosya biçimi",
+    "Qualität": "Kalite",
+    "Dateigröße prüfen": "Boyutu denetle",
+    "Kein Bild in der Zwischenablage.": "Panoda resim yok.",
+    "Fotos hier ablegen. Kopien ohne GPS-Daten. GIF: erstes Bild. SVG: Rasterbild.": "Fotoğrafları buraya bırakın. Kopyalarda GPS verisi yoktur. GIF: ilk kare. SVG: raster görüntü."
   },
   "uk": {
     "Offene PDFs: {0}. Mit ungespeicherten Änderungen: {1}. Sitzung wiederherstellen?": "Відкриті PDF: {0}. З незбереженими змінами: {1}. Відновити сеанс?",
@@ -23293,7 +23436,18 @@
     "Doppelte Seiten": "Дублікати сторінок",
     "Gesamter Text": "Увесь текст",
     "Automatischer Selbsttest": "Автоматична самоперевірка",
-    "Komponenten prüfen": "Перевірити компоненти"
+    "Komponenten prüfen": "Перевірити компоненти",
+    "Bilder & Fotos": "Зображення та фото",
+    "Fotos hinzufügen": "Додати фото",
+    "Zwischenablage": "Буфер обміну",
+    "Drehwinkel": "Кут повороту",
+    "Helligkeit": "Яскравість",
+    "Zurücksetzen": "Скинути",
+    "Dateiformat": "Формат файлу",
+    "Qualität": "Якість",
+    "Dateigröße prüfen": "Перевірити розмір",
+    "Kein Bild in der Zwischenablage.": "У буфері обміну немає зображення.",
+    "Fotos hier ablegen. Kopien ohne GPS-Daten. GIF: erstes Bild. SVG: Rasterbild.": "Перетягніть фото сюди. Копії без GPS-даних. GIF: перший кадр. SVG: растрове зображення."
   },
   "el": {
     "Offene PDFs: {0}. Mit ungespeicherten Änderungen: {1}. Sitzung wiederherstellen?": "Ανοιχτά PDF: {0}. Με μη αποθηκευμένες αλλαγές: {1}. Επαναφορά συνεδρίας;",
@@ -24957,7 +25111,18 @@
     "Doppelte Seiten": "Διπλότυπες σελίδες",
     "Gesamter Text": "Όλο το κείμενο",
     "Automatischer Selbsttest": "Αυτόματος αυτοέλεγχος",
-    "Komponenten prüfen": "Έλεγχος στοιχείων"
+    "Komponenten prüfen": "Έλεγχος στοιχείων",
+    "Bilder & Fotos": "Εικόνες και φωτογραφίες",
+    "Fotos hinzufügen": "Προσθήκη φωτογραφιών",
+    "Zwischenablage": "Πρόχειρο",
+    "Drehwinkel": "Γωνία περιστροφής",
+    "Helligkeit": "Φωτεινότητα",
+    "Zurücksetzen": "Επαναφορά",
+    "Dateiformat": "Μορφή αρχείου",
+    "Qualität": "Ποιότητα",
+    "Dateigröße prüfen": "Έλεγχος μεγέθους",
+    "Kein Bild in der Zwischenablage.": "Δεν υπάρχει εικόνα στο πρόχειρο.",
+    "Fotos hier ablegen. Kopien ohne GPS-Daten. GIF: erstes Bild. SVG: Rasterbild.": "Σύρετε φωτογραφίες εδώ. Αντίγραφα χωρίς GPS. GIF: πρώτο καρέ. SVG: εικόνα ράστερ."
   },
   "ja": {
     "Offene PDFs: {0}. Mit ungespeicherten Änderungen: {1}. Sitzung wiederherstellen?": "開いていた PDF：{0} 件。未保存の変更がある PDF：{1} 件。セッションを復元しますか？",
@@ -26621,7 +26786,18 @@
     "Doppelte Seiten": "重複ページ",
     "Gesamter Text": "全文",
     "Automatischer Selbsttest": "自動セルフテスト",
-    "Komponenten prüfen": "構成要素を確認"
+    "Komponenten prüfen": "構成要素を確認",
+    "Bilder & Fotos": "画像と写真",
+    "Fotos hinzufügen": "写真を追加",
+    "Zwischenablage": "クリップボード",
+    "Drehwinkel": "回転角度",
+    "Helligkeit": "明るさ",
+    "Zurücksetzen": "リセット",
+    "Dateiformat": "ファイル形式",
+    "Qualität": "品質",
+    "Dateigröße prüfen": "サイズを確認",
+    "Kein Bild in der Zwischenablage.": "クリップボードに画像がありません。",
+    "Fotos hier ablegen. Kopien ohne GPS-Daten. GIF: erstes Bild. SVG: Rasterbild.": "ここに写真をドロップ。コピーにはGPS情報を含めません。GIFは最初のフレーム、SVGはラスター画像です。"
   },
   "ko": {
     "Offene PDFs: {0}. Mit ungespeicherten Änderungen: {1}. Sitzung wiederherstellen?": "열린 PDF: {0}개. 저장하지 않은 변경 사항이 있는 PDF: {1}개. 세션을 복원할까요?",
@@ -28285,7 +28461,18 @@
     "Doppelte Seiten": "중복 페이지",
     "Gesamter Text": "전체 텍스트",
     "Automatischer Selbsttest": "자동 자체 검사",
-    "Komponenten prüfen": "구성 요소 확인"
+    "Komponenten prüfen": "구성 요소 확인",
+    "Bilder & Fotos": "이미지 및 사진",
+    "Fotos hinzufügen": "사진 추가",
+    "Zwischenablage": "클립보드",
+    "Drehwinkel": "회전 각도",
+    "Helligkeit": "밝기",
+    "Zurücksetzen": "초기화",
+    "Dateiformat": "파일 형식",
+    "Qualität": "품질",
+    "Dateigröße prüfen": "크기 확인",
+    "Kein Bild in der Zwischenablage.": "클립보드에 이미지가 없습니다.",
+    "Fotos hier ablegen. Kopien ohne GPS-Daten. GIF: erstes Bild. SVG: Rasterbild.": "여기에 사진을 놓으세요. 사본에서 GPS 정보를 제거합니다. GIF는 첫 프레임, SVG는 래스터 이미지로 처리합니다."
   },
   "ar": {
     "Offene PDFs: {0}. Mit ungespeicherten Änderungen: {1}. Sitzung wiederherstellen?": "ملفات PDF المفتوحة: {0}. الملفات التي تحتوي على تغييرات غير محفوظة: {1}. هل تريد استعادة الجلسة؟",
@@ -29949,7 +30136,18 @@
     "Doppelte Seiten": "صفحات مكررة",
     "Gesamter Text": "النص الكامل",
     "Automatischer Selbsttest": "اختبار ذاتي تلقائي",
-    "Komponenten prüfen": "فحص المكونات"
+    "Komponenten prüfen": "فحص المكونات",
+    "Bilder & Fotos": "الصور واللقطات",
+    "Fotos hinzufügen": "إضافة صور",
+    "Zwischenablage": "الحافظة",
+    "Drehwinkel": "زاوية التدوير",
+    "Helligkeit": "السطوع",
+    "Zurücksetzen": "إعادة ضبط",
+    "Dateiformat": "تنسيق الملف",
+    "Qualität": "الجودة",
+    "Dateigröße prüfen": "فحص الحجم",
+    "Kein Bild in der Zwischenablage.": "لا توجد صورة في الحافظة.",
+    "Fotos hier ablegen. Kopien ohne GPS-Daten. GIF: erstes Bild. SVG: Rasterbild.": "أفلت الصور هنا. نسخ بلا بيانات GPS. ‏GIF: الإطار الأول. ‏SVG: صورة نقطية."
   },
   "he": {
     "Offene PDFs: {0}. Mit ungespeicherten Änderungen: {1}. Sitzung wiederherstellen?": "קובצי PDF פתוחים: {0}. עם שינויים שלא נשמרו: {1}. לשחזר את ההפעלה?",
@@ -31613,6 +31811,17 @@
     "Doppelte Seiten": "עמודים כפולים",
     "Gesamter Text": "כל הטקסט",
     "Automatischer Selbsttest": "בדיקה עצמית אוטומטית",
-    "Komponenten prüfen": "בדיקת רכיבים"
+    "Komponenten prüfen": "בדיקת רכיבים",
+    "Bilder & Fotos": "תמונות ותצלומים",
+    "Fotos hinzufügen": "הוספת תמונות",
+    "Zwischenablage": "לוח העריכה",
+    "Drehwinkel": "זווית סיבוב",
+    "Helligkeit": "בהירות",
+    "Zurücksetzen": "איפוס",
+    "Dateiformat": "תבנית קובץ",
+    "Qualität": "איכות",
+    "Dateigröße prüfen": "בדיקת גודל",
+    "Kein Bild in der Zwischenablage.": "אין תמונה בלוח העריכה.",
+    "Fotos hier ablegen. Kopien ohne GPS-Daten. GIF: erstes Bild. SVG: Rasterbild.": "גררו תמונות לכאן. עותקים ללא נתוני GPS. ‏GIF: מסגרת ראשונה. ‏SVG: תמונת מפת סיביות."
   }
 }

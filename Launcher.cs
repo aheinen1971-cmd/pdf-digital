@@ -526,6 +526,7 @@ internal static class Launcher
                     CopyResource("offline_readiness.py", Path.Combine(app, "offline_readiness.py"));
                     CopyResource("office_export.py", Path.Combine(app, "office_export.py"));
                     CopyResource("intake.py", Path.Combine(app, "intake.py"));
+                    CopyResource("photos.py", Path.Combine(app, "photos.py"));
                     CopyResource("invoice_validation.py", Path.Combine(app, "invoice_validation.py"));
                     CopyResource("invoice_watch.py", Path.Combine(app, "invoice_watch.py"));
                     CopyResource("plan_measure.py", Path.Combine(app, "plan_measure.py"));

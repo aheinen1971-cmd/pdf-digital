@@ -1463,7 +1463,7 @@ class Window(QMainWindow):
         self.tools.setDrawBase(False)
         self.tools.setExpanding(False)
         self.groups = [
-            ("Datei", [("Häufige Aufgaben", self.common_tasks), ("Öffnen", self.open_files), ("Kopie speichern", self.save), ("Drucken", self.print_dialog),
+            ("Datei", [("Häufige Aufgaben", self.common_tasks), ("Bilder & Fotos", self.photos), ("Öffnen", self.open_files), ("Kopie speichern", self.save), ("Drucken", self.print_dialog),
                        ("Vergleichen und speichern", self.compare_and_save),
                        ("Einstellungen übertragen", self.transfer_preferences), ("Arbeitsstand sichern", self.work_backup), ("Explorer-Befehle einrichten", self.configure_explorer),
                        ("Umzugsassistent", self.project_move_dialog),
@@ -2550,6 +2550,7 @@ class Window(QMainWindow):
         self.advanced_action.triggered.connect(lambda: self.set_simple_view(False))
         self.more_menu.addAction(self.tool_search_action)
         self.more_menu.addAction(self.common_tasks_action)
+        self.more_menu.addAction(self.ui("Bilder & Fotos").replace("&", "&&")).triggered.connect(self.photos)
         self.more_menu.addSeparator()
         for title, commands in self.groups:
             menu = self.more_menu.addMenu(self.ui(title))
@@ -2593,7 +2594,7 @@ class Window(QMainWindow):
             update.clicked.connect(self.open_update_center)
             self.ribbon.addWidget(update)
         for name, callback in ([] if group == "Info" else commands):
-            button = QPushButton(self.ui(name))
+            button = QPushButton(self.ui(name).replace("&", "&&"))
             button.clicked.connect(lambda checked=False, run=callback: run())
             self.ribbon.addWidget(button)
         if group == "Ansicht":
@@ -2659,6 +2660,17 @@ class Window(QMainWindow):
                 self.open_files()
             if self.current:
                 chosen[0]()
+
+    def photos(self):
+        try:
+            from photos import Photos
+            dialog = Photos(self, recognize_page)
+            try:
+                dialog.exec()
+            finally:
+                dialog.deleteLater()
+        except Exception as exc:
+            self.error(exc)
 
     def open_files(self):
         paths, _ = QFileDialog.getOpenFileNames(self, self.ui("PDF öffnen"), "", self.ui("PDF-Dateien (*.pdf)"))

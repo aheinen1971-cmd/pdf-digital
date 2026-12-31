@@ -46,3 +46,15 @@ bleiben unter tesserocr-2.12.0.dist-info/licenses in der Installation erhalten.
 Quelle: https://pypi.org/project/tesserocr/2.12.0/
 Die feste SHA-256-Prüfsumme und Downloadadresse stehen in DEPENDENCIES.tsv.
 Die bereits vorhandenen 20 tessdata_fast-Sprachmodelle werden wiederverwendet.
+
+## Bilder & Fotos
+
+Die zusätzlichen Originalpakete werden bei der Einrichtung wie die übrigen
+Laufzeitpakete anhand von DEPENDENCIES.tsv geprüft. Die Bildbearbeitung
+arbeitet danach lokal. Ein vollständiger Offline-Datenträger braucht auch
+diese vier Pakete einschließlich ihrer Lizenzdateien.
+
+- Pillow 13.0.0, HPND, https://pypi.org/project/pillow/13.0.0/
+- pillow-heif 1.9.0, Quellcode BSD-3-Clause, Windows-Wheel laut LICENSES_bundled.txt GPLv2 inklusive x265, https://pypi.org/project/pillow-heif/1.9.0/
+- pillow-jxl-plugin 1.3.8, GPL-3.0-or-later, https://pypi.org/project/pillow-jxl-plugin/1.3.8/
+- packaging 26.4, Apache-2.0 oder BSD-2-Clause, https://pypi.org/project/packaging/26.4/
