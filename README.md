@@ -1,4 +1,10 @@
-# PDF Digital 1.117.0 für Windows
+# PDF Digital 1.118.0 für Windows
+
+## Bilder & Fotos
+
+Mit „Bilder & Fotos“ erstellst du aus Fotos eine durchsuchbare PDF oder speicherst PDF-Seiten als Bilder. Du kannst zuschneiden, drehen und die Dateigröße prüfen. Kopien enthalten keine GPS-Daten.
+
+Unter Datei oder Weitere findest du Bilder & Fotos. JPG, PNG, BMP, TIFF, WebP, HEIC/HEIF, AVIF, GIF, SVG und JPEG XL werden lokal verarbeitet. GIF nutzt das erste Bild, SVG wird als Rasterbild gespeichert. Fotos bis 40 Megapixel und 128 MiB. Bei der Einrichtung kommen vier Bibliotheken hinzu.
 
 ## PDF Digital 1.117.0 · Lesen und Prüfen
 
