@@ -1703,12 +1703,17 @@ class Window(QMainWindow):
         lead.setAlignment(Qt.AlignmentFlag.AlignCenter)
         box.addWidget(lead)
         from PySide6.QtCore import QDate, QTimer
-        greeting = QLabel(self.ui("Frohes neues Jahr 2027!"), objectName="newYearGreeting")
+        from html import escape
+        wishes = self.ui("Danke, dass du PDF Digital nutzt. Ich wünsche dir für 2027 Gesundheit, Glück und viel Zeit für die Menschen, die dir am Herzen liegen.")
+        heading = self.ui("Frohes neues Jahr 2027!")
+        greeting = QLabel(objectName="newYearGreeting")
+        greeting.setTextFormat(Qt.TextFormat.RichText)
+        greeting.setText(f'<b style="font-size:115%">✦ {escape(heading)} ✦</b><br>{escape(wishes)}')
         greeting.setWordWrap(True)
         greeting.setAlignment(Qt.AlignmentFlag.AlignCenter)
-        font = greeting.font()
-        font.setBold(True)
-        greeting.setFont(font)
+        greeting.setStyleSheet("QLabel#newYearGreeting { color:#65132e; border:1px solid #dcb28d;"
+                              " border-radius:14px; padding:10px 14px;"
+                              " background:qlineargradient(x1:0,y1:0,x2:1,y2:1,stop:0 #fff4dc,stop:1 #ffe3ed); }")
         box.addWidget(greeting)
         clock = QTimer(greeting)
         clock.setSingleShot(True)
