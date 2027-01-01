@@ -1673,7 +1673,12 @@
     "Dateigröße prüfen": "Check file size",
     "Kein Bild in der Zwischenablage.": "No image on the clipboard.",
     "Fotos hier ablegen. Kopien ohne GPS-Daten. GIF: erstes Bild. SVG: Rasterbild.": "Drop photos here. Copies omit GPS data. GIF: first frame. SVG: raster image.",
-    "Danke, dass du PDF Digital nutzt. Ich wünsche dir für 2027 Gesundheit, Glück und viel Zeit für die Menschen, die dir am Herzen liegen.": "Thank you for using PDF Digital. I wish you good health, happiness and plenty of time with the people you love in 2027."
+    "Danke, dass du PDF Digital nutzt. Ich wünsche dir für 2027 Gesundheit, Glück und viel Zeit für die Menschen, die dir am Herzen liegen.": "Thank you for using PDF Digital. I wish you good health, happiness and plenty of time with the people you love in 2027.",
+    "Vollständigkeit und Fristen": "Completeness and deadlines",
+    "Mögliche Seitenlücke": "Possible page gap",
+    "Keine eindeutige Seitenlücke erkannt": "No clear page gap detected",
+    "Mögliche Frist": "Possible deadline",
+    "Keine Frist im Text erkannt": "No deadline detected in text"
   },
   "fr": {
     "Offene PDFs: {0}. Mit ungespeicherten Änderungen: {1}. Sitzung wiederherstellen?": "PDF ouverts : {0}. Avec des modifications non enregistrées : {1}. Restaurer la session ?",
@@ -3349,7 +3354,12 @@
     "Dateigröße prüfen": "Vérifier la taille",
     "Kein Bild in der Zwischenablage.": "Aucune image dans le presse-papiers.",
     "Fotos hier ablegen. Kopien ohne GPS-Daten. GIF: erstes Bild. SVG: Rasterbild.": "Déposez vos photos ici. Copies sans GPS. GIF : première image. SVG : image matricielle.",
-    "Danke, dass du PDF Digital nutzt. Ich wünsche dir für 2027 Gesundheit, Glück und viel Zeit für die Menschen, die dir am Herzen liegen.": "Merci d’utiliser PDF Digital. Pour 2027, je vous souhaite une bonne santé, du bonheur et beaucoup de temps avec vos proches."
+    "Danke, dass du PDF Digital nutzt. Ich wünsche dir für 2027 Gesundheit, Glück und viel Zeit für die Menschen, die dir am Herzen liegen.": "Merci d’utiliser PDF Digital. Pour 2027, je vous souhaite une bonne santé, du bonheur et beaucoup de temps avec vos proches.",
+    "Vollständigkeit und Fristen": "Intégralité et échéances",
+    "Mögliche Seitenlücke": "Pages potentiellement manquantes",
+    "Keine eindeutige Seitenlücke erkannt": "Aucune lacune évidente détectée",
+    "Mögliche Frist": "Échéance possible",
+    "Keine Frist im Text erkannt": "Aucune échéance détectée dans le texte"
   },
   "es-ES": {
     "Offene PDFs: {0}. Mit ungespeicherten Änderungen: {1}. Sitzung wiederherstellen?": "PDF abiertos: {0}. Con cambios sin guardar: {1}. ¿Restaurar la sesión?",
@@ -5025,7 +5035,12 @@
     "Dateigröße prüfen": "Comprobar tamaño",
     "Kein Bild in der Zwischenablage.": "No hay imágenes en el portapapeles.",
     "Fotos hier ablegen. Kopien ohne GPS-Daten. GIF: erstes Bild. SVG: Rasterbild.": "Suelta fotos aquí. Copias sin datos GPS. GIF: primer fotograma. SVG: imagen rasterizada.",
-    "Danke, dass du PDF Digital nutzt. Ich wünsche dir für 2027 Gesundheit, Glück und viel Zeit für die Menschen, die dir am Herzen liegen.": "Gracias por usar PDF Digital. Te deseo salud, felicidad y mucho tiempo con tus seres queridos en 2027."
+    "Danke, dass du PDF Digital nutzt. Ich wünsche dir für 2027 Gesundheit, Glück und viel Zeit für die Menschen, die dir am Herzen liegen.": "Gracias por usar PDF Digital. Te deseo salud, felicidad y mucho tiempo con tus seres queridos en 2027.",
+    "Vollständigkeit und Fristen": "Integridad y plazos",
+    "Mögliche Seitenlücke": "Posible falta de páginas",
+    "Keine eindeutige Seitenlücke erkannt": "Sin saltos claros de página",
+    "Mögliche Frist": "Posible plazo",
+    "Keine Frist im Text erkannt": "No se detectaron plazos en el texto"
   },
   "nl": {
     "Offene PDFs: {0}. Mit ungespeicherten Änderungen: {1}. Sitzung wiederherstellen?": "Geopende pdf’s: {0}. Met niet-opgeslagen wijzigingen: {1}. Sessie herstellen?",
@@ -6701,7 +6716,12 @@
     "Dateigröße prüfen": "Grootte controleren",
     "Kein Bild in der Zwischenablage.": "Geen afbeelding op het klembord.",
     "Fotos hier ablegen. Kopien ohne GPS-Daten. GIF: erstes Bild. SVG: Rasterbild.": "Sleep foto's hierheen. Kopieën zonder gps-gegevens. GIF: eerste beeld. SVG: rasterafbeelding.",
-    "Danke, dass du PDF Digital nutzt. Ich wünsche dir für 2027 Gesundheit, Glück und viel Zeit für die Menschen, die dir am Herzen liegen.": "Bedankt dat je PDF Digital gebruikt. Ik wens je in 2027 een goede gezondheid, veel geluk en volop tijd voor je dierbaren."
+    "Danke, dass du PDF Digital nutzt. Ich wünsche dir für 2027 Gesundheit, Glück und viel Zeit für die Menschen, die dir am Herzen liegen.": "Bedankt dat je PDF Digital gebruikt. Ik wens je in 2027 een goede gezondheid, veel geluk en volop tijd voor je dierbaren.",
+    "Vollständigkeit und Fristen": "Volledigheid en termijnen",
+    "Mögliche Seitenlücke": "Mogelijk ontbrekende pagina’s",
+    "Keine eindeutige Seitenlücke erkannt": "Geen duidelijke onderbreking gevonden",
+    "Mögliche Frist": "Mogelijke termijn",
+    "Keine Frist im Text erkannt": "Geen termijn in tekst gevonden"
   },
   "it": {
     "Offene PDFs: {0}. Mit ungespeicherten Änderungen: {1}. Sitzung wiederherstellen?": "PDF aperti: {0}. Con modifiche non salvate: {1}. Ripristinare la sessione?",
@@ -8377,7 +8397,12 @@
     "Dateigröße prüfen": "Verifica dimensioni",
     "Kein Bild in der Zwischenablage.": "Nessuna immagine negli appunti.",
     "Fotos hier ablegen. Kopien ohne GPS-Daten. GIF: erstes Bild. SVG: Rasterbild.": "Trascina le foto qui. Copie senza dati GPS. GIF: primo fotogramma. SVG: immagine raster.",
-    "Danke, dass du PDF Digital nutzt. Ich wünsche dir für 2027 Gesundheit, Glück und viel Zeit für die Menschen, die dir am Herzen liegen.": "Grazie per aver scelto PDF Digital. Per il 2027 ti auguro salute, felicità e tanto tempo con le persone che ami."
+    "Danke, dass du PDF Digital nutzt. Ich wünsche dir für 2027 Gesundheit, Glück und viel Zeit für die Menschen, die dir am Herzen liegen.": "Grazie per aver scelto PDF Digital. Per il 2027 ti auguro salute, felicità e tanto tempo con le persone che ami.",
+    "Vollständigkeit und Fristen": "Completezza e scadenze",
+    "Mögliche Seitenlücke": "Possibili pagine mancanti",
+    "Keine eindeutige Seitenlücke erkannt": "Nessuna lacuna evidente",
+    "Mögliche Frist": "Possibile scadenza",
+    "Keine Frist im Text erkannt": "Nessuna scadenza nel testo"
   },
   "pt-PT": {
     "Offene PDFs: {0}. Mit ungespeicherten Änderungen: {1}. Sitzung wiederherstellen?": "PDF abertos: {0}. Com alterações por guardar: {1}. Restaurar a sessão?",
@@ -10053,7 +10078,12 @@
     "Dateigröße prüfen": "Verificar tamanho",
     "Kein Bild in der Zwischenablage.": "Não há imagens na área de transferência.",
     "Fotos hier ablegen. Kopien ohne GPS-Daten. GIF: erstes Bild. SVG: Rasterbild.": "Largue fotografias aqui. Cópias sem dados GPS. GIF: primeiro fotograma. SVG: imagem rasterizada.",
-    "Danke, dass du PDF Digital nutzt. Ich wünsche dir für 2027 Gesundheit, Glück und viel Zeit für die Menschen, die dir am Herzen liegen.": "Obrigado por usar o PDF Digital. Desejo-lhe saúde, felicidade e muito tempo com quem mais ama em 2027."
+    "Danke, dass du PDF Digital nutzt. Ich wünsche dir für 2027 Gesundheit, Glück und viel Zeit für die Menschen, die dir am Herzen liegen.": "Obrigado por usar o PDF Digital. Desejo-lhe saúde, felicidade e muito tempo com quem mais ama em 2027.",
+    "Vollständigkeit und Fristen": "Integridade e prazos",
+    "Mögliche Seitenlücke": "Possível falta de páginas",
+    "Keine eindeutige Seitenlücke erkannt": "Sem lacunas evidentes",
+    "Mögliche Frist": "Possível prazo",
+    "Keine Frist im Text erkannt": "Nenhum prazo detetado no texto"
   },
   "pl": {
     "Offene PDFs: {0}. Mit ungespeicherten Änderungen: {1}. Sitzung wiederherstellen?": "Otwarte pliki PDF: {0}. Z niezapisanymi zmianami: {1}. Przywrócić sesję?",
@@ -11729,7 +11759,12 @@
     "Dateigröße prüfen": "Sprawdź rozmiar",
     "Kein Bild in der Zwischenablage.": "Brak obrazu w schowku.",
     "Fotos hier ablegen. Kopien ohne GPS-Daten. GIF: erstes Bild. SVG: Rasterbild.": "Upuść zdjęcia tutaj. Kopie bez danych GPS. GIF: pierwsza klatka. SVG: obraz rastrowy.",
-    "Danke, dass du PDF Digital nutzt. Ich wünsche dir für 2027 Gesundheit, Glück und viel Zeit für die Menschen, die dir am Herzen liegen.": "Dziękuję za korzystanie z programu PDF Digital. Życzę Ci zdrowia, szczęścia i wielu chwil z bliskimi w 2027 roku."
+    "Danke, dass du PDF Digital nutzt. Ich wünsche dir für 2027 Gesundheit, Glück und viel Zeit für die Menschen, die dir am Herzen liegen.": "Dziękuję za korzystanie z programu PDF Digital. Życzę Ci zdrowia, szczęścia i wielu chwil z bliskimi w 2027 roku.",
+    "Vollständigkeit und Fristen": "Kompletność i terminy",
+    "Mögliche Seitenlücke": "Możliwy brak stron",
+    "Keine eindeutige Seitenlücke erkannt": "Nie wykryto wyraźnych luk",
+    "Mögliche Frist": "Możliwy termin",
+    "Keine Frist im Text erkannt": "Nie wykryto terminu w tekście"
   },
   "cs": {
     "Offene PDFs: {0}. Mit ungespeicherten Änderungen: {1}. Sitzung wiederherstellen?": "Otevřené soubory PDF: {0}. S neuloženými změnami: {1}. Obnovit relaci?",
@@ -13405,7 +13440,12 @@
     "Dateigröße prüfen": "Zjistit velikost",
     "Kein Bild in der Zwischenablage.": "Ve schránce není obrázek.",
     "Fotos hier ablegen. Kopien ohne GPS-Daten. GIF: erstes Bild. SVG: Rasterbild.": "Sem přetáhněte fotografie. Kopie bez údajů GPS. GIF: první snímek. SVG: rastrový obrázek.",
-    "Danke, dass du PDF Digital nutzt. Ich wünsche dir für 2027 Gesundheit, Glück und viel Zeit für die Menschen, die dir am Herzen liegen.": "Děkuji, že používáte PDF Digital. Do roku 2027 vám přeji zdraví, štěstí a spoustu času s vašimi blízkými."
+    "Danke, dass du PDF Digital nutzt. Ich wünsche dir für 2027 Gesundheit, Glück und viel Zeit für die Menschen, die dir am Herzen liegen.": "Děkuji, že používáte PDF Digital. Do roku 2027 vám přeji zdraví, štěstí a spoustu času s vašimi blízkými.",
+    "Vollständigkeit und Fristen": "Úplnost a termíny",
+    "Mögliche Seitenlücke": "Možná chybějící strana",
+    "Keine eindeutige Seitenlücke erkannt": "Bez zjevných mezer",
+    "Mögliche Frist": "Možný termín",
+    "Keine Frist im Text erkannt": "V textu nebyl nalezen termín"
   },
   "da": {
     "Offene PDFs: {0}. Mit ungespeicherten Änderungen: {1}. Sitzung wiederherstellen?": "Åbne PDF-filer: {0}. Med ændringer, der ikke er gemt: {1}. Gendan sessionen?",
@@ -15081,7 +15121,12 @@
     "Dateigröße prüfen": "Tjek filstørrelse",
     "Kein Bild in der Zwischenablage.": "Intet billede i udklipsholderen.",
     "Fotos hier ablegen. Kopien ohne GPS-Daten. GIF: erstes Bild. SVG: Rasterbild.": "Slip fotos her. Kopier uden GPS-data. GIF: første billede. SVG: rasterbillede.",
-    "Danke, dass du PDF Digital nutzt. Ich wünsche dir für 2027 Gesundheit, Glück und viel Zeit für die Menschen, die dir am Herzen liegen.": "Tak, fordi du bruger PDF Digital. Jeg ønsker dig et godt helbred, glæde og masser af tid med dine kære i 2027."
+    "Danke, dass du PDF Digital nutzt. Ich wünsche dir für 2027 Gesundheit, Glück und viel Zeit für die Menschen, die dir am Herzen liegen.": "Tak, fordi du bruger PDF Digital. Jeg ønsker dig et godt helbred, glæde og masser af tid med dine kære i 2027.",
+    "Vollständigkeit und Fristen": "Fuldstændighed og frister",
+    "Mögliche Seitenlücke": "Mulige manglende sider",
+    "Keine eindeutige Seitenlücke erkannt": "Ingen tydelige huller fundet",
+    "Mögliche Frist": "Mulig frist",
+    "Keine Frist im Text erkannt": "Ingen frist fundet i teksten"
   },
   "sv-SE": {
     "Offene PDFs: {0}. Mit ungespeicherten Änderungen: {1}. Sitzung wiederherstellen?": "Öppna PDF-filer: {0}. Med osparade ändringar: {1}. Återställ sessionen?",
@@ -16757,7 +16802,12 @@
     "Dateigröße prüfen": "Kontrollera storlek",
     "Kein Bild in der Zwischenablage.": "Ingen bild i urklipp.",
     "Fotos hier ablegen. Kopien ohne GPS-Daten. GIF: erstes Bild. SVG: Rasterbild.": "Släpp foton här. Kopior utan GPS-data. GIF: första bildrutan. SVG: rasterbild.",
-    "Danke, dass du PDF Digital nutzt. Ich wünsche dir für 2027 Gesundheit, Glück und viel Zeit für die Menschen, die dir am Herzen liegen.": "Tack för att du använder PDF Digital. Jag önskar dig god hälsa, lycka och mycket tid med dina nära och kära under 2027."
+    "Danke, dass du PDF Digital nutzt. Ich wünsche dir für 2027 Gesundheit, Glück und viel Zeit für die Menschen, die dir am Herzen liegen.": "Tack för att du använder PDF Digital. Jag önskar dig god hälsa, lycka och mycket tid med dina nära och kära under 2027.",
+    "Vollständigkeit und Fristen": "Fullständighet och tidsfrister",
+    "Mögliche Seitenlücke": "Möjligen saknade sidor",
+    "Keine eindeutige Seitenlücke erkannt": "Inga tydliga luckor hittades",
+    "Mögliche Frist": "Möjlig tidsfrist",
+    "Keine Frist im Text erkannt": "Ingen tidsfrist hittad i texten"
   },
   "nb-NO": {
     "Offene PDFs: {0}. Mit ungespeicherten Änderungen: {1}. Sitzung wiederherstellen?": "Åpne PDF-filer: {0}. Med ulagrede endringer: {1}. Gjenopprette økten?",
@@ -18433,7 +18483,12 @@
     "Dateigröße prüfen": "Sjekk filstørrelse",
     "Kein Bild in der Zwischenablage.": "Ingen bilder på utklippstavlen.",
     "Fotos hier ablegen. Kopien ohne GPS-Daten. GIF: erstes Bild. SVG: Rasterbild.": "Slipp bilder her. Kopier uten GPS-data. GIF: første bilde. SVG: rasterbilde.",
-    "Danke, dass du PDF Digital nutzt. Ich wünsche dir für 2027 Gesundheit, Glück und viel Zeit für die Menschen, die dir am Herzen liegen.": "Takk for at du bruker PDF Digital. Jeg ønsker deg god helse, glede og god tid med dem du er glad i i 2027."
+    "Danke, dass du PDF Digital nutzt. Ich wünsche dir für 2027 Gesundheit, Glück und viel Zeit für die Menschen, die dir am Herzen liegen.": "Takk for at du bruker PDF Digital. Jeg ønsker deg god helse, glede og god tid med dem du er glad i i 2027.",
+    "Vollständigkeit und Fristen": "Fullstendighet og frister",
+    "Mögliche Seitenlücke": "Mulig manglende side",
+    "Keine eindeutige Seitenlücke erkannt": "Ingen tydelige hull funnet",
+    "Mögliche Frist": "Mulig frist",
+    "Keine Frist im Text erkannt": "Ingen frist funnet i teksten"
   },
   "fi": {
     "Offene PDFs: {0}. Mit ungespeicherten Änderungen: {1}. Sitzung wiederherstellen?": "Avoimia PDF-tiedostoja: {0}. Tallentamattomia muutoksia sisältäviä: {1}. Palautetaanko istunto?",
@@ -20109,7 +20164,12 @@
     "Dateigröße prüfen": "Tarkista koko",
     "Kein Bild in der Zwischenablage.": "Leikepöydällä ei ole kuvaa.",
     "Fotos hier ablegen. Kopien ohne GPS-Daten. GIF: erstes Bild. SVG: Rasterbild.": "Pudota kuvat tähän. Kopiot ilman GPS-tietoja. GIF: ensimmäinen ruutu. SVG: rasterikuva.",
-    "Danke, dass du PDF Digital nutzt. Ich wünsche dir für 2027 Gesundheit, Glück und viel Zeit für die Menschen, die dir am Herzen liegen.": "Kiitos, että käytät PDF Digital-sovellusta. Toivotan sinulle vuodelle 2027 terveyttä, onnea ja paljon aikaa läheistesi kanssa."
+    "Danke, dass du PDF Digital nutzt. Ich wünsche dir für 2027 Gesundheit, Glück und viel Zeit für die Menschen, die dir am Herzen liegen.": "Kiitos, että käytät PDF Digital-sovellusta. Toivotan sinulle vuodelle 2027 terveyttä, onnea ja paljon aikaa läheistesi kanssa.",
+    "Vollständigkeit und Fristen": "Täydellisyys ja määräajat",
+    "Mögliche Seitenlücke": "Mahdollisesti puuttuvia sivuja",
+    "Keine eindeutige Seitenlücke erkannt": "Ei selviä aukkoja",
+    "Mögliche Frist": "Mahdollinen määräaika",
+    "Keine Frist im Text erkannt": "Tekstistä ei löytynyt määräaikaa"
   },
   "tr": {
     "Offene PDFs: {0}. Mit ungespeicherten Änderungen: {1}. Sitzung wiederherstellen?": "Açık PDF sayısı: {0}. Kaydedilmemiş değişiklik içeren: {1}. Oturum geri yüklensin mi?",
@@ -21785,7 +21845,12 @@
     "Dateigröße prüfen": "Boyutu denetle",
     "Kein Bild in der Zwischenablage.": "Panoda resim yok.",
     "Fotos hier ablegen. Kopien ohne GPS-Daten. GIF: erstes Bild. SVG: Rasterbild.": "Fotoğrafları buraya bırakın. Kopyalarda GPS verisi yoktur. GIF: ilk kare. SVG: raster görüntü.",
-    "Danke, dass du PDF Digital nutzt. Ich wünsche dir für 2027 Gesundheit, Glück und viel Zeit für die Menschen, die dir am Herzen liegen.": "PDF Digital kullandığın için teşekkürler. 2027’de sana sağlık, mutluluk ve sevdiklerinle geçireceğin bolca zaman diliyorum."
+    "Danke, dass du PDF Digital nutzt. Ich wünsche dir für 2027 Gesundheit, Glück und viel Zeit für die Menschen, die dir am Herzen liegen.": "PDF Digital kullandığın için teşekkürler. 2027’de sana sağlık, mutluluk ve sevdiklerinle geçireceğin bolca zaman diliyorum.",
+    "Vollständigkeit und Fristen": "Eksiksizlik ve son tarihler",
+    "Mögliche Seitenlücke": "Olası eksik sayfalar",
+    "Keine eindeutige Seitenlücke erkannt": "Belirgin eksik sayfa bulunamadı",
+    "Mögliche Frist": "Olası son tarih",
+    "Keine Frist im Text erkannt": "Metinde son tarih bulunamadı"
   },
   "uk": {
     "Offene PDFs: {0}. Mit ungespeicherten Änderungen: {1}. Sitzung wiederherstellen?": "Відкриті PDF: {0}. З незбереженими змінами: {1}. Відновити сеанс?",
@@ -23461,7 +23526,12 @@
     "Dateigröße prüfen": "Перевірити розмір",
     "Kein Bild in der Zwischenablage.": "У буфері обміну немає зображення.",
     "Fotos hier ablegen. Kopien ohne GPS-Daten. GIF: erstes Bild. SVG: Rasterbild.": "Перетягніть фото сюди. Копії без GPS-даних. GIF: перший кадр. SVG: растрове зображення.",
-    "Danke, dass du PDF Digital nutzt. Ich wünsche dir für 2027 Gesundheit, Glück und viel Zeit für die Menschen, die dir am Herzen liegen.": "Дякую, що користуєтеся PDF Digital. Бажаю вам у 2027 році здоров’я, щастя й багато часу з близькими."
+    "Danke, dass du PDF Digital nutzt. Ich wünsche dir für 2027 Gesundheit, Glück und viel Zeit für die Menschen, die dir am Herzen liegen.": "Дякую, що користуєтеся PDF Digital. Бажаю вам у 2027 році здоров’я, щастя й багато часу з близькими.",
+    "Vollständigkeit und Fristen": "Повнота та строки",
+    "Mögliche Seitenlücke": "Можливо, бракує сторінок",
+    "Keine eindeutige Seitenlücke erkannt": "Явних пропусків не виявлено",
+    "Mögliche Frist": "Можливий строк",
+    "Keine Frist im Text erkannt": "У тексті не виявлено строків"
   },
   "el": {
     "Offene PDFs: {0}. Mit ungespeicherten Änderungen: {1}. Sitzung wiederherstellen?": "Ανοιχτά PDF: {0}. Με μη αποθηκευμένες αλλαγές: {1}. Επαναφορά συνεδρίας;",
@@ -25137,7 +25207,12 @@
     "Dateigröße prüfen": "Έλεγχος μεγέθους",
     "Kein Bild in der Zwischenablage.": "Δεν υπάρχει εικόνα στο πρόχειρο.",
     "Fotos hier ablegen. Kopien ohne GPS-Daten. GIF: erstes Bild. SVG: Rasterbild.": "Σύρετε φωτογραφίες εδώ. Αντίγραφα χωρίς GPS. GIF: πρώτο καρέ. SVG: εικόνα ράστερ.",
-    "Danke, dass du PDF Digital nutzt. Ich wünsche dir für 2027 Gesundheit, Glück und viel Zeit für die Menschen, die dir am Herzen liegen.": "Ευχαριστώ που χρησιμοποιείτε το PDF Digital. Σας εύχομαι υγεία, ευτυχία και άφθονο χρόνο με τους αγαπημένους σας το 2027."
+    "Danke, dass du PDF Digital nutzt. Ich wünsche dir für 2027 Gesundheit, Glück und viel Zeit für die Menschen, die dir am Herzen liegen.": "Ευχαριστώ που χρησιμοποιείτε το PDF Digital. Σας εύχομαι υγεία, ευτυχία και άφθονο χρόνο με τους αγαπημένους σας το 2027.",
+    "Vollständigkeit und Fristen": "Πληρότητα και προθεσμίες",
+    "Mögliche Seitenlücke": "Πιθανό κενό σελίδων",
+    "Keine eindeutige Seitenlücke erkannt": "Δεν εντοπίστηκαν σαφή κενά",
+    "Mögliche Frist": "Πιθανή προθεσμία",
+    "Keine Frist im Text erkannt": "Δεν εντοπίστηκε προθεσμία στο κείμενο"
   },
   "ja": {
     "Offene PDFs: {0}. Mit ungespeicherten Änderungen: {1}. Sitzung wiederherstellen?": "開いていた PDF：{0} 件。未保存の変更がある PDF：{1} 件。セッションを復元しますか？",
@@ -26813,7 +26888,12 @@
     "Dateigröße prüfen": "サイズを確認",
     "Kein Bild in der Zwischenablage.": "クリップボードに画像がありません。",
     "Fotos hier ablegen. Kopien ohne GPS-Daten. GIF: erstes Bild. SVG: Rasterbild.": "ここに写真をドロップ。コピーにはGPS情報を含めません。GIFは最初のフレーム、SVGはラスター画像です。",
-    "Danke, dass du PDF Digital nutzt. Ich wünsche dir für 2027 Gesundheit, Glück und viel Zeit für die Menschen, die dir am Herzen liegen.": "PDF Digital をお使いいただきありがとうございます。2027年が健やかで幸せな一年となり、大切な人とたくさんの時間を過ごせますように。"
+    "Danke, dass du PDF Digital nutzt. Ich wünsche dir für 2027 Gesundheit, Glück und viel Zeit für die Menschen, die dir am Herzen liegen.": "PDF Digital をお使いいただきありがとうございます。2027年が健やかで幸せな一年となり、大切な人とたくさんの時間を過ごせますように。",
+    "Vollständigkeit und Fristen": "ページの欠落と期限",
+    "Mögliche Seitenlücke": "ページ欠落の可能性",
+    "Keine eindeutige Seitenlücke erkannt": "明確な欠落は検出されませんでした",
+    "Mögliche Frist": "期限の候補",
+    "Keine Frist im Text erkannt": "本文に期限は見つかりませんでした"
   },
   "ko": {
     "Offene PDFs: {0}. Mit ungespeicherten Änderungen: {1}. Sitzung wiederherstellen?": "열린 PDF: {0}개. 저장하지 않은 변경 사항이 있는 PDF: {1}개. 세션을 복원할까요?",
@@ -28489,7 +28569,12 @@
     "Dateigröße prüfen": "크기 확인",
     "Kein Bild in der Zwischenablage.": "클립보드에 이미지가 없습니다.",
     "Fotos hier ablegen. Kopien ohne GPS-Daten. GIF: erstes Bild. SVG: Rasterbild.": "여기에 사진을 놓으세요. 사본에서 GPS 정보를 제거합니다. GIF는 첫 프레임, SVG는 래스터 이미지로 처리합니다.",
-    "Danke, dass du PDF Digital nutzt. Ich wünsche dir für 2027 Gesundheit, Glück und viel Zeit für die Menschen, die dir am Herzen liegen.": "PDF Digital을 이용해 주셔서 감사합니다. 2027년에도 건강하고 행복하시며 소중한 분들과 많은 시간을 보내시길 바랍니다."
+    "Danke, dass du PDF Digital nutzt. Ich wünsche dir für 2027 Gesundheit, Glück und viel Zeit für die Menschen, die dir am Herzen liegen.": "PDF Digital을 이용해 주셔서 감사합니다. 2027년에도 건강하고 행복하시며 소중한 분들과 많은 시간을 보내시길 바랍니다.",
+    "Vollständigkeit und Fristen": "누락 페이지 및 기한",
+    "Mögliche Seitenlücke": "페이지 누락 가능성",
+    "Keine eindeutige Seitenlücke erkannt": "명확한 누락 없음",
+    "Mögliche Frist": "기한 후보",
+    "Keine Frist im Text erkannt": "본문에서 기한을 찾지 못함"
   },
   "ar": {
     "Offene PDFs: {0}. Mit ungespeicherten Änderungen: {1}. Sitzung wiederherstellen?": "ملفات PDF المفتوحة: {0}. الملفات التي تحتوي على تغييرات غير محفوظة: {1}. هل تريد استعادة الجلسة؟",
@@ -30165,7 +30250,12 @@
     "Dateigröße prüfen": "فحص الحجم",
     "Kein Bild in der Zwischenablage.": "لا توجد صورة في الحافظة.",
     "Fotos hier ablegen. Kopien ohne GPS-Daten. GIF: erstes Bild. SVG: Rasterbild.": "أفلت الصور هنا. نسخ بلا بيانات GPS. ‏GIF: الإطار الأول. ‏SVG: صورة نقطية.",
-    "Danke, dass du PDF Digital nutzt. Ich wünsche dir für 2027 Gesundheit, Glück und viel Zeit für die Menschen, die dir am Herzen liegen.": "شكرًا لاستخدامك ⁨PDF Digital⁩. أتمنى لك في عام 2027 الصحة والسعادة والكثير من الوقت مع من تحب."
+    "Danke, dass du PDF Digital nutzt. Ich wünsche dir für 2027 Gesundheit, Glück und viel Zeit für die Menschen, die dir am Herzen liegen.": "شكرًا لاستخدامك ⁨PDF Digital⁩. أتمنى لك في عام 2027 الصحة والسعادة والكثير من الوقت مع من تحب.",
+    "Vollständigkeit und Fristen": "اكتمال الصفحات والمواعيد",
+    "Mögliche Seitenlücke": "صفحات قد تكون مفقودة",
+    "Keine eindeutige Seitenlücke erkannt": "لم تُكتشف فجوات واضحة",
+    "Mögliche Frist": "موعد نهائي محتمل",
+    "Keine Frist im Text erkannt": "لم يُكتشف موعد نهائي في النص"
   },
   "he": {
     "Offene PDFs: {0}. Mit ungespeicherten Änderungen: {1}. Sitzung wiederherstellen?": "קובצי PDF פתוחים: {0}. עם שינויים שלא נשמרו: {1}. לשחזר את ההפעלה?",
@@ -31841,6 +31931,11 @@
     "Dateigröße prüfen": "בדיקת גודל",
     "Kein Bild in der Zwischenablage.": "אין תמונה בלוח העריכה.",
     "Fotos hier ablegen. Kopien ohne GPS-Daten. GIF: erstes Bild. SVG: Rasterbild.": "גררו תמונות לכאן. עותקים ללא נתוני GPS. ‏GIF: מסגרת ראשונה. ‏SVG: תמונת מפת סיביות.",
-    "Danke, dass du PDF Digital nutzt. Ich wünsche dir für 2027 Gesundheit, Glück und viel Zeit für die Menschen, die dir am Herzen liegen.": "תודה על השימוש ב־⁨PDF Digital⁩. אני מאחל לך בריאות, אושר והרבה זמן עם האנשים היקרים לך בשנת 2027."
+    "Danke, dass du PDF Digital nutzt. Ich wünsche dir für 2027 Gesundheit, Glück und viel Zeit für die Menschen, die dir am Herzen liegen.": "תודה על השימוש ב־⁨PDF Digital⁩. אני מאחל לך בריאות, אושר והרבה זמן עם האנשים היקרים לך בשנת 2027.",
+    "Vollständigkeit und Fristen": "שלמות ומועדים",
+    "Mögliche Seitenlücke": "ייתכן שחסרים עמודים",
+    "Keine eindeutige Seitenlücke erkannt": "לא זוהו פערים ברורים",
+    "Mögliche Frist": "מועד אפשרי",
+    "Keine Frist im Text erkannt": "לא זוהה מועד בטקסט"
   }
 }

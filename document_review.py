@@ -62,3 +62,50 @@ def attachments(doc):
         for annot in page.annots(types=[pdf.PDF_ANNOT_FILE_ATTACHMENT]):
             info = annot.file_info
             yield "", info.get("ufilename") or info.get("filename") or "Anlage", page.number, annot.xref
+
+
+# Inspect the existing text layer only. Do not infer a due date from a relative term.
+_PAGE_LABELS = ('Seite', 'Page', 'Page', 'Página', 'Pagina', 'Pagina', 'Página', 'Strona', 'Strana', 'Side', 'Sida', 'Side', 'Sivu', 'Sayfa', 'Сторінка', 'Σελίδα', 'ページ', '페이지', 'صفحة', 'עמוד')
+_TERMS = ('Frist', 'fällig', 'spätestens', 'zahlbar bis', 'bis zum', 'innerhalb', 'deadline', 'due', 'pay by', 'within', 'no later than', 'échéance', 'avant le', 'au plus tard', 'délai', 'plazo', 'vence', 'vencimiento', 'antes del', 'termijn', 'uiterlijk', 'vervaldatum', 'binnen', 'scadenza', 'entro', 'termine', 'prazo', 'até', 'vencimento', 'termin', 'do dnia', 'w ciągu', 'termín', 'splatnost', 'nejpozději', 'frist', 'senest', 'forfald', 'tidsfrist', 'senast', 'förfallodag', 'frist', 'senest', 'forfall', 'määräaika', 'viimeistään', 'eräpäivä', 'son tarih', 'en geç', 'vade', 'строк', 'термін', 'не пізніше', 'προθεσμία', 'έως', 'εντός', '期限', 'までに', '締切', '기한', '마감', '까지', 'المهلة', 'آخر موعد', 'في موعد أقصاه', 'خلال', 'מועד', 'עד לתאריך', 'תוך')
+
+
+def check_sequence(doc, advance=lambda n: True):
+    import re
+    labels = "|".join(map(re.escape, _PAGE_LABELS))
+    footer = re.compile(
+        rf"(?:(?:{labels})\s*)?(\d{{1,5}})\s*(?:/|von|of|sur|de|van|di|z|af|av|из|з|από|من|מתוך)\s*(\d{{1,5}})(?:\s*(?:ページ|페이지))?", re.I)
+    terms = re.compile("|".join(re.escape(t) if t in ("期限","までに","締切","기한","마감","까지")
+                                else r"(?<!\w)" + re.escape(t) + r"(?![^\W\d_])" for t in _TERMS), re.I)
+    numbers, deadlines = [], []
+    for index in range(len(doc)):
+        if not advance(index):
+            return None
+        lines = [s.strip() for s in doc[index].get_text("text", sort=True).splitlines() if s.strip()]
+        matches = {tuple(map(int, m.groups())) for line in lines[:2]+lines[-2:]
+                   if (m := footer.fullmatch(line)) and 0 < int(m[1]) <= int(m[2])
+                   and not (int(m[1]) <= 12 and 1900 <= int(m[2]) <= 2100
+                            and re.fullmatch(r"\d+\s*/\s*\d+", line))}
+        if len(matches)==1:
+            number, total = matches.pop()
+            numbers.append((number, total, index))
+        for pos, line in enumerate(lines):
+            match = terms.search(line)
+            if not match:
+                continue
+            excerpt = line[max(0,match.start()-70):match.end()+120]
+            evidence = line[match.start():match.end()+120]
+            if not re.search(r"\d", evidence) and pos+1<len(lines) and re.match(r"\d", lines[pos+1]):
+                evidence += " " + lines[pos+1][:80]
+                excerpt += " " + lines[pos+1][:80]
+            if re.search(r"\d", excerpt if match.group() in ("までに","까지") else evidence):
+                deadlines.append((index, excerpt))
+    gaps = []
+    # Ignore mixed numbering systems, inserts without labels and out-of-order scans.
+    if (len(numbers)==len(doc) and len({n[1] for n in numbers})==1 and
+            all(a[0]<b[0] for a,b in zip(numbers,numbers[1:]))):
+        previous = 0
+        for n, total, index in numbers+[(numbers[-1][1]+1,None,len(doc)-1)]:
+            if n>previous+1:
+                gaps.append((index, str(previous+1) if n==previous+2 else f"{previous+1}–{n-1}"))
+            previous=n
+    return gaps, deadlines

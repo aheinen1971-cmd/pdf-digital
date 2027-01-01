@@ -1523,6 +1523,7 @@ class Window(QMainWindow):
                                 ("PDF/A mit Originaltext", self.archive_vector_copy),
                                 ("PDF/A oder PDF/UA prüfen", self.standard_check), ("Archiv-Check für Ordner", self.archive_check), ("Dubletten prüfen", self.duplicate_check),
                                 ("Mögliche doppelte Seiten", self.check_duplicate_pages),
+                                ("Vollständigkeit und Fristen", self.check_sequence),
                                 ("Lesereihenfolge & Bildbeschreibungen", self.accessible_copy)]),
             ("Signaturen", [("Digital signieren", self.sign_document), ("Signaturen prüfen", self.check_signatures)]),
             ("Formular", [("Feld erstellen", lambda: self.set_mode("Feld")), ("Felder vorschlagen", self.suggest_fields),
@@ -5984,6 +5985,63 @@ class Window(QMainWindow):
         finally:
             progress.close()
         return results
+
+    def check_sequence(self):
+        from document_review import check_sequence
+        if not self.current:
+            return
+        session = self.current
+        title = self.ui("Vollständigkeit und Fristen")
+        progress = QProgressDialog(title, self.ui("Abbrechen"), 0, len(session.doc), self)
+        progress.setWindowModality(Qt.WindowModality.WindowModal)
+        progress.setMinimumDuration(350)
+        def advance(index):
+            progress.setValue(index)
+            return not progress.wasCanceled() and self.current is session
+        try:
+            report = check_sequence(session.doc, advance)
+        except Exception as exc:
+            self.error(str(exc))
+            return
+        finally:
+            progress.close()
+            progress.deleteLater()
+        if report is None:
+            return
+        if self.current is not session:
+            return
+        dialog = QDialog(self)
+        dialog.setWindowTitle(title)
+        layout = QVBoxLayout(dialog)
+        results = QListWidget()
+        results.setAccessibleName(title)
+        results.setWordWrap(True)
+        pages = []
+        for items, label, empty in (
+            (report[0], "Mögliche Seitenlücke", "Keine eindeutige Seitenlücke erkannt"),
+            (report[1], "Mögliche Frist", "Keine Frist im Text erkannt"),
+        ):
+            if not items:
+                layout.addWidget(QLabel(self.ui(empty)))
+            for index, excerpt in items:
+                results.addItem(f"{self.ui(label)} · {excerpt}  →  {self.ui('Seite')} {index+1}")
+                pages.append(index)
+        if pages:
+            layout.addWidget(results)
+            results.setCurrentRow(0)
+            results.itemActivated.connect(lambda *_: dialog.accept())
+            jump = QPushButton(self.ui("Seite") + " →")
+            jump.clicked.connect(dialog.accept)
+            layout.addWidget(jump)
+            dialog.resize(600, 360)
+        close = QPushButton(self.ui("Schließen"))
+        close.clicked.connect(dialog.reject)
+        layout.addWidget(close)
+        try:
+            if dialog.exec() and self.current is session and results.currentRow() >= 0:
+                self.go_page(pages[results.currentRow()])
+        finally:
+            dialog.deleteLater()
 
     def check_duplicate_pages(self):
         from filing import duplicate_pages
